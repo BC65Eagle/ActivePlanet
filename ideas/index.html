@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ideas — Active Planet</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .idea-form { max-width: 40rem; display: grid; gap: 1.1rem; }
+    .idea-form label { display: block; font-weight: 700; color: var(--navy); margin-bottom: 0.35rem; }
+    .idea-form .hint { font-weight: 400; color: var(--muted); font-size: 0.9rem; }
+    .idea-form input, .idea-form textarea {
+      width: 100%;
+      font: inherit;
+      color: var(--text);
+      padding: 0.7rem 0.9rem;
+      border: 1px solid #c9dcef;
+      border-radius: 10px;
+      background: var(--white);
+    }
+    .idea-form textarea { min-height: 9rem; resize: vertical; }
+    .idea-form input:focus, .idea-form textarea:focus { outline: 2px solid var(--sky); border-color: var(--sky); }
+    .idea-form button { border: 0; cursor: pointer; font: inherit; font-weight: 700; justify-self: start; }
+    .form-note { color: var(--muted); font-size: 0.9rem; }
+    .form-error { color: #b3261e; font-weight: 600; min-height: 1.5em; }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="../index.html" aria-label="Active Planet home">
+      <span class="logo-mark" aria-hidden="true"></span>
+      <span class="logo-text">Active <span>Planet</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../index.html#projects">Projects</a></li>
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="banner small">
+    <div class="container">
+      <div class="eyebrow">Ideas inbox</div>
+      <h1>Drop an idea</h1>
+      <p>Jot it down, add a link if there is one, and send it to the ideas list on GitHub.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="container">
+      <form class="idea-form" id="idea-form" novalidate>
+        <div>
+          <label for="title">Title</label>
+          <input id="title" name="title" type="text" maxlength="200" required placeholder="A short name for the idea">
+        </div>
+        <div>
+          <label for="link">Link <span class="hint">(optional)</span></label>
+          <input id="link" name="link" type="url" placeholder="https://">
+        </div>
+        <div>
+          <label for="description">Description</label>
+          <textarea id="description" name="description" maxlength="4000" placeholder="What's the idea, and why is it worth a look?"></textarea>
+        </div>
+        <p class="form-error" id="form-error" role="alert"></p>
+        <button class="btn" type="submit">Open on GitHub</button>
+        <p class="form-note">This opens GitHub's new-issue page in a new tab with everything filled in. Check it, then submit the issue while signed in to GitHub.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>© 2026 Active Planet</span>
+    <span class="footer-credit">Earth imagery: NASA Earth Observatory</span>
+    <span>activeplanet.ca</span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('idea-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var title = document.getElementById('title').value.trim();
+    var link = document.getElementById('link').value.trim();
+    var description = document.getElementById('description').value.trim();
+    var error = document.getElementById('form-error');
+
+    if (!title) {
+      error.textContent = 'Please add a title.';
+      document.getElementById('title').focus();
+      return;
+    }
+    error.textContent = '';
+
+    var body = '## Description\n\n' + (description || '_No description_') +
+               '\n\n## Link\n\n' + (link || '_None_');
+
+    var url = 'https://github.com/BC65Eagle/Collaboration/issues/new' +
+      '?title=' + encodeURIComponent(title) +
+      '&body=' + encodeURIComponent(body) +
+      '&labels=idea';
+
+    window.open(url, '_blank', 'noopener');
+  });
+</script>
+
+<script src="../js/logo.js"></script>
+</body>
+</html>

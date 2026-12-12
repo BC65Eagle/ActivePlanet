@@ -63,6 +63,16 @@ a { color: var(--navy-soft); }
   box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.15);
   flex-shrink: 0;
 }
+/* Animated globe, added by js/logo.js once images/logo-globe.png loads (36 frames in a row, one full turn at 9 fps) */
+.logo-mark.is-globe {
+  background: url("../images/logo-globe.png") 0 0 / calc(34px * 36) 34px no-repeat;
+  box-shadow: none;
+  animation: logo-spin 4s steps(36) infinite;
+}
+@keyframes logo-spin { to { background-position: calc(34px * -36) 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .logo-mark.is-globe { animation: none; }
+}
 .logo-text span { color: var(--green); }
 
 .nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.25rem; }
@@ -93,6 +103,13 @@ a { color: var(--navy-soft); }
     radial-gradient(ellipse 140px 45px at 60% 18%, rgba(255, 255, 255, 0.6) 60%, transparent 62%),
     linear-gradient(180deg, var(--sky) 0%, #8fd0fa 55%, var(--sky-light) 100%);
 }
+.globe {
+  display: block;
+  width: clamp(140px, 26vw, 220px);
+  aspect-ratio: 1;
+  margin: 0 auto 1.25rem;
+}
+.globe[hidden] { display: none; }
 .banner.small { padding: clamp(3rem, 8vw, 4.5rem) 0; }
 .banner h1 {
   font-size: clamp(2rem, 6vw, 3.4rem);
@@ -217,6 +234,7 @@ section { padding: clamp(3rem, 8vw, 5rem) 0; scroll-margin-top: 110px; }
 .site-footer { background: var(--navy); color: #b8c7da; padding: 2rem 0; font-size: 0.9rem; }
 .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
 .site-footer a { color: var(--white); }
+.footer-credit { font-size: 0.8rem; opacity: 0.7; }
 
 /* Phones */
 @media (max-width: 700px) {

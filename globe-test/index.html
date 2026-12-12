@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Globe test — Active Planet</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .stage { background: radial-gradient(ellipse at 50% 30%, #12294b 0%, var(--navy) 55%, #050d1a 100%); color: #d6e6f7; }
+    .stage .section-title { color: var(--white); }
+    .stage .section-intro { color: #a9bdd4; }
+    .compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+    .compare figure {
+      margin: 0;
+      padding: 1.5rem;
+      border: 1px solid rgba(120, 190, 255, 0.2);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.03);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+    .compare figcaption { font-weight: 700; color: var(--white); }
+    .compare canvas { width: min(100%, 280px); aspect-ratio: 1; display: block; }
+    .compare .globe { margin: 0; }
+    .compare [hidden] { display: none; }
+    .controls { width: min(100%, 280px); display: grid; gap: 0.5rem; font-size: 0.9rem; }
+    .controls input { width: 100%; accent-color: var(--sky); }
+    .controls button {
+      justify-self: start;
+      font: inherit;
+      font-weight: 700;
+      color: var(--navy);
+      background: var(--sky);
+      border: 0;
+      border-radius: 999px;
+      padding: 0.4rem 1rem;
+      cursor: pointer;
+    }
+    .missing {
+      width: min(100%, 280px);
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 1.5rem;
+      border: 2px dashed rgba(120, 190, 255, 0.4);
+      border-radius: 50%;
+      color: #a9bdd4;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="../index.html" aria-label="Active Planet home">
+      <span class="logo-mark" aria-hidden="true"></span>
+      <span class="logo-text">Active <span>Planet</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../index.html#projects">Projects</a></li>
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="stage">
+    <div class="container">
+      <h2 class="section-title">Globe test</h2>
+      <p class="section-intro">The coded globe and the sprite-sheet globe side by side, to compare looks.</p>
+
+      <div class="compare">
+        <figure>
+          <canvas class="globe" id="globe" aria-label="Coded globe" hidden></canvas>
+          <figcaption>Coded globe (js/globe.js)</figcaption>
+        </figure>
+
+        <figure>
+          <canvas id="sprite" aria-label="Sprite-sheet globe" hidden></canvas>
+          <p class="missing" id="sprite-missing" hidden>Sprite sheet not found.<br>Save it as images/globe-sprites.png</p>
+          <figcaption>Sprite sheet (images/globe-sprites.png)</figcaption>
+          <div class="controls">
+            <label for="fps">Speed: <span id="fps-value">12</span> frames per second</label>
+            <input id="fps" type="range" min="1" max="30" value="12">
+            <button id="play" type="button">Pause</button>
+          </div>
+        </figure>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>© 2026 Active Planet</span>
+    <span class="footer-credit">Earth imagery: NASA Earth Observatory</span>
+    <span>activeplanet.ca</span>
+  </div>
+</footer>
+
+<script src="../js/globe.js" defer></script>
+<script>
+  // Sprite sheet: 5 columns x 3 rows = 15 frames, with grey gutters between cells
+  (function () {
+    var COLS = 5, ROWS = 3, FRAMES = 15;
+    var INSET = 10; // pixels trimmed from each side of a cell to drop the gutters
+
+    var canvas = document.getElementById('sprite');
+    var ctx = canvas.getContext('2d');
+    var slider = document.getElementById('fps');
+    var label = document.getElementById('fps-value');
+    var button = document.getElementById('play');
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var img = new Image();
+    var frame = 0, playing = !reduce, timer = 0;
+    var sw, sh;
+
+    function drawFrame() {
+      var col = frame % COLS, row = Math.floor(frame / COLS);
+      var sx = col * img.naturalWidth / COLS + INSET, sy = row * img.naturalHeight / ROWS + INSET;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      var scale = Math.min(canvas.width / sw, canvas.height / sh);
+      var dw = sw * scale, dh = sh * scale;
+      ctx.drawImage(img, sx, sy, sw, sh, (canvas.width - dw) / 2, (canvas.height - dh) / 2, dw, dh);
+    }
+    function schedule() {
+      clearInterval(timer);
+      if (playing) timer = setInterval(function () { frame = (frame + 1) % FRAMES; drawFrame(); }, 1000 / slider.value);
+    }
+
+    img.onload = function () {
+      sw = img.naturalWidth / COLS - INSET * 2;
+      sh = img.naturalHeight / ROWS - INSET * 2;
+      canvas.hidden = false;
+      var px = Math.round(canvas.clientWidth * Math.min(window.devicePixelRatio || 1, 2));
+      canvas.width = canvas.height = px;
+      button.textContent = playing ? 'Pause' : 'Play';
+      drawFrame();
+      schedule();
+    };
+    img.onerror = function () {
+      document.getElementById('sprite-missing').hidden = false;
+      document.querySelector('.controls').hidden = true;
+    };
+    img.src = '../images/globe-sprites.png';
+
+    slider.addEventListener('input', function () { label.textContent = slider.value; schedule(); });
+    button.addEventListener('click', function () {
+      playing = !playing;
+      button.textContent = playing ? 'Pause' : 'Play';
+      schedule();
+    });
+  })();
+</script>
+
+<script src="../js/logo.js"></script>
+</body>
+</html>
