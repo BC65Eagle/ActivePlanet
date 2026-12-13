@@ -418,9 +418,10 @@ section.cta-band { background: var(--navy-soft); color: var(--white); padding: 0
 }
 .globe.mini.is-3d { margin: 0; right: calc(var(--globe) * -0.15); }
 @media (max-width: 700px) {
-  .page-head.banner .wrap { --mini: 64px; padding-right: 0; }
+  .page-head.banner .wrap { --mini: 56px; padding-right: 0; }
   .globe.mini { top: 1.4rem; transform: none; }
-  .page-head.banner h1 { font-size: 1.75rem; padding-right: calc(var(--mini) * 1.1 + 0.5rem); }
+  .page-head.banner h1 { font-size: 1.75rem; }
+  .page-head.banner h1, .page-head.banner .lede, .page-head.banner .article-meta { padding-right: calc(var(--mini) * 1.1 + 0.75rem); }
 }
 .all-link { margin-top: 1.5rem; }
 .all-link .more { font-weight: 700; color: var(--navy); }
