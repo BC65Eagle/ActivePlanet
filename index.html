@@ -1,17 +1,21 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-CA">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Active Planet — Projects and experiments</title>
-  <meta name="description" content="Active Planet is a workshop for web projects and experiments. The good ideas become products.">
-  <link rel="stylesheet" href="css/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Active Planet | Practical AI benefits and analysis</title>
+<meta name="description" content="Practical AI benefits and analysis: a plain-language investigation into the fast-changing frontier of AI models, plus projects and experiments.">
+<link rel="canonical" href="https://activeplanet.ca/">
+<meta property="og:title" content="Active Planet | Practical AI benefits and analysis">
+<meta property="og:description" content="Practical AI benefits and analysis: a plain-language investigation into the fast-changing frontier of AI models, plus projects and experiments.">
+<meta property="og:url" content="https://activeplanet.ca/">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="css/style.css?v=20261213h">
 </head>
 <body>
-
+<a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="container header-inner">
-    <!-- Text logo placeholder: swap for the real logo image later -->
     <a class="logo" href="index.html" aria-label="Active Planet home">
       <span class="logo-mark" aria-hidden="true"></span>
       <span class="logo-text">Active <span>Planet</span></span>
@@ -19,101 +23,59 @@
     <nav class="nav" aria-label="Main">
       <ul>
         <li><a href="index.html" aria-current="page">Home</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="ai-consulting.html">AI help</a></li>
+        <li><a href="web-design.html">Websites</a></li>
+        <li><a href="insights/index.html">Insights</a></li>
+        <li><a href="contact.html">Contact</a></li>
       </ul>
     </nav>
   </div>
 </header>
+<main id="main">
+<div class="banner">
+  <div class="container">
+    <canvas class="globe" id="globe" role="img" aria-label="The Earth turning in space, with city lights on its night side" hidden></canvas>
+    <div class="eyebrow">Active Planet</div>
+    <h1>Practical AI Benefits and Analysis</h1>
+    <p>An ongoing investigation into the rapidly changing frontier of AI models. What can each new generation actually do, and what might it mean for humanity: science moving faster, earlier detection of disease, a tutor for every learner, expert advice within everyone's reach? The evidence, examined in plain language.</p>
+    <div class="actions center"><a class="btn" href="insights/index.html">Read the latest analysis</a><a class="btn btn-ghost" href="projects/index.html">See the projects</a></div>
+  </div>
+</div>
 
-<main>
-  <div class="banner">
-    <div class="container">
-      <canvas class="globe" id="globe" aria-hidden="true" hidden></canvas>
-      <div class="eyebrow">Web projects &amp; experiments</div>
-      <h1>Try it here.<br>Build what works.</h1>
-      <p>Active Planet is a workshop for web ideas. Every experiment gets its own page, and the best ones grow into products.</p>
-      <a class="btn" href="#projects">See the projects</a>
+<section class="block alt"><div class="wrap">
+  <div class="section-head"><h2>What you'll find here</h2>
+  <p>Active Planet follows the fast-moving frontier of AI: what the newest models can actually do, what the companies building them say in their own filings, and what it could mean for people.</p></div>
+  <div class="two-up">
+    <div class="offer">
+      <h3>Insights</h3>
+      <p>Plain-language analysis drawn from primary sources such as company filings and research, with the optimistic case and the risks side by side.</p>
+      <a class="more" href="insights/index.html">Read the insights</a>
+    </div>
+    <div class="offer">
+      <h3>Projects &amp; experiments</h3>
+      <p>Small web and AI experiments tried out in the open. The ones that prove useful grow into products.</p>
+      <a class="more" href="projects/index.html">See the projects</a>
     </div>
   </div>
+</div></section>
 
-  <section id="projects">
-    <div class="container">
-      <h2 class="section-title">Projects</h2>
-      <p class="section-intro">Each card is one experiment with its own page. Placeholder cards for now; swap in real projects as they're built.</p>
+<section class="block"><div class="wrap">
+  <div class="section-head"><h2>Latest insights</h2><p>Plain-language reads on what's happening in AI.</p></div>
+  <ol class="post-list"><li><a href="insights/what-anthropics-ipo-filing-says-about-ai.html"><span class="when">Nov 11, 2026</span><div><h3>What Anthropic's IPO Filing Says AI Will Actually Do for Us</h3><p>What Anthropic's IPO filing says AI will do for science, health, education and small business, in plain language.</p></div></a></li><li><a href="insights/anthropic-ipo-risks-explained.html"><span class="when">Nov 11, 2026</span><div><h3>The Risks Anthropic Is Required to Tell You About</h3><p>The biggest risks in Anthropic's IPO prospectus: misbehaving AI, $900B in compute commitments, customer concentration and shareholder control.</p></div></a></li><li><a href="insights/is-anthropic-making-money.html"><span class="when">Nov 11, 2026</span><div><h3>Is Anthropic Actually Making Money? A Plain-Language Look at the Numbers</h3><p>A plain-language look at Anthropic's revenue, losses, cash and valuation from its November 2026 IPO prospectus.</p></div></a></li></ol>
+  <p class="all-link"><a class="more" href="insights/index.html">All insights</a></p>
+</div></section>
 
-      <div class="grid">
-        <article class="card">
-          <div class="card-art" aria-hidden="true">🧪</div>
-          <div class="card-body">
-            <span class="tag">Live demo</span>
-            <h3>Sample Project</h3>
-            <p>A starter page showing how each experiment is laid out: the idea, a demo area, and what's next.</p>
-            <a class="card-link" href="projects/sample-project.html">Open project →</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-art green" aria-hidden="true">🤖</div>
-          <div class="card-body">
-            <span class="tag planned">Planned</span>
-            <h3>AI Tool Experiment</h3>
-            <p>Placeholder for a small AI-powered tool. Replace this text when the project starts.</p>
-            <span class="card-link" aria-disabled="true">Coming soon</span>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-art navy" aria-hidden="true">🎬</div>
-          <div class="card-body">
-            <span class="tag planned">Planned</span>
-            <h3>Video &amp; Content Lab</h3>
-            <p>Placeholder for a video or content experiment. Replace this text when the project starts.</p>
-            <span class="card-link" aria-disabled="true">Coming soon</span>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section id="about" class="section-alt">
-    <div class="container two-col">
-      <div>
-        <h2 class="section-title">About</h2>
-        <p class="section-intro">Active Planet is where new web ideas get tried out in the open. Small experiments go up fast, get tested, and the ones that prove useful are turned into products.</p>
-      </div>
-      <div class="panel">
-        <h3>How it works</h3>
-        <ul>
-          <li>Build a small experiment</li>
-          <li>Give it its own project page</li>
-          <li>Test it and learn from it</li>
-          <li>Turn the good ideas into products</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact">
-    <div class="container">
-      <h2 class="section-title">Contact</h2>
-      <p class="section-intro">Have an idea or want to talk about a project? Contact details are coming soon.</p>
-      <!-- Placeholder: add an email link or form once a contact address is set up -->
-      <a class="btn outline" href="#projects">Browse the projects</a>
-    </div>
-  </section>
 </main>
-
 <footer class="site-footer">
   <div class="container footer-inner">
     <span>© 2026 Active Planet</span>
+    <span><a href="mailto:info@activeplanet.ca">info@activeplanet.ca</a> · <a href="projects/index.html">Projects &amp; experiments</a></span>
     <span class="footer-credit">Earth imagery: NASA Earth Observatory</span>
-    <span>activeplanet.ca</span>
   </div>
 </footer>
-
-<script src="js/globe.js" defer></script>
+<script src="js/stars.js?v=20261213h"></script>
+<script type="module" src="js/globe3d.js?v=20261213h"></script>
+<script nomodule src="js/globe.js?v=20261213h" defer></script>
 <script src="js/logo.js"></script>
 </body>
 </html>
