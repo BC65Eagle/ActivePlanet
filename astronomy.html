@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The browser itself blocks this page from connecting to anywhere else or submitting anything -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Astronomy: the planets in motion | Active Planet</title>
+<meta name="description" content="See where the planets are today, then rewind or run time forward and watch them move, around the Sun or as seen from Earth.">
+<link rel="canonical" href="https://activeplanet.ca/astronomy.html">
+<meta property="og:title" content="Astronomy: the planets in motion | Active Planet">
+<meta property="og:description" content="See where the planets are today, then rewind or run time forward and watch them move, around the Sun or as seen from Earth.">
+<meta property="og:url" content="https://activeplanet.ca/astronomy.html">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="css/style.css?v=20261225a">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="index.html" aria-label="Active Planet home">
+      <span class="logo-mark" aria-hidden="true"></span>
+      <span class="logo-text">Active <span>Planet</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="ai-consulting.html">AI help</a></li>
+        <li><a href="web-design.html">Websites</a></li>
+        <li><a href="insights/index.html">Insights</a></li>
+        <li><a href="astronomy.html" aria-current="page">Astronomy</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<header class="page-head banner"><div class="wrap">
+  <canvas class="globe mini" id="globe" role="img" aria-label="The Earth turning in space" hidden></canvas>
+  <h1>Astronomy: the planets in motion</h1>
+  <p class="lede">See where the planets are today, then rewind or run time forward, up to 100 years either way.</p>
+</div></header>
+<section class="block alt"><div class="wrap">
+  <noscript><p class="note">This page needs JavaScript to draw the planets.</p></noscript>
+  <div class="sky-panel">
+    <div class="sky-controls" role="radiogroup" aria-label="View">
+      <label><input type="radio" name="sky-view" value="sun" checked> Around the Sun</label>
+      <label><input type="radio" name="sky-view" value="earth"> From Earth</label>
+      <button type="button" id="sky-in" aria-label="Zoom in">+</button>
+      <button type="button" id="sky-out" aria-label="Zoom out">&minus;</button>
+      <button type="button" id="sky-reset">Reset view</button>
+    </div>
+    <p class="sky-muted" id="sky-help"></p>
+    <canvas id="sky" tabindex="0" role="img" aria-label="Map of the planets. Arrow keys turn it, plus and minus zoom. Alignments are listed below."></canvas>
+    <p class="sky-muted">Drag to turn. Click the picture, then scroll to zoom, or use the buttons.</p>
+    <p id="sky-date"></p>
+    <input id="sky-time" type="range" step="1" aria-label="Date shown">
+    <div class="sky-ends sky-muted"><span id="sky-from"></span><span id="sky-to"></span></div>
+    <div class="sky-controls">
+      <button type="button" class="main" id="sky-rewind">&#9664; Rewind</button>
+      <button type="button" class="main" id="sky-play">Play &#9654;</button>
+      <button type="button" id="sky-today">Today</button>
+      <label>Speed <select id="sky-speed"><option value="1">1 day a second</option><option value="7">1 week a second</option><option value="30.4375" selected>1 month a second</option><option value="91.3125">3 months a second</option><option value="365.25">1 year a second</option></select></label>
+    </div>
+    <div class="sky-controls">
+      <button type="button" data-years="-1">&minus;1 year</button>
+      <button type="button" data-days="-1">&minus;1 day</button>
+      <button type="button" data-days="1">+1 day</button>
+      <button type="button" data-years="1">+1 year</button>
+      <label>Slider covers <select id="sky-range"><option value="1">1 year each side</option><option value="10" selected>10 years each side</option><option value="100">100 years each side</option></select></label>
+    </div>
+    <div class="sky-controls">
+      <label><input type="checkbox" id="sky-lines" checked> Show alignments</label>
+      <label><input type="checkbox" id="sky-real"> True distances</label>
+      <label id="sky-path-row">Show the path of <select id="sky-path"><option>Jupiter</option><option>Mars</option><option>Mercury</option><option>Venus</option><option>Saturn</option><option>Uranus</option><option>Neptune</option><option>Pluto</option><option value="all">all planets</option><option value="">none</option></select></label>
+    </div>
+    <h2>Alignments as seen from Earth</h2>
+    <p class="sky-muted">Planets within 8&deg; of the same direction along the zodiac (gold lines) or of opposite directions (red dashed lines).</p>
+    <ul id="sky-aligned"></ul>
+    <p class="sky-muted" id="sky-back"></p>
+  </div>
+  <p class="note">Directions are real. Distances are squeezed so the inner planets can be seen, unless you tick "True distances". Planet sizes are never to scale. The Moon appears only in the Earth view, and is left out while playing faster than a week a second, because it circles Earth every month. While playing, the date and list update once a second so you can read them; press Pause for the exact day.</p>
+  <p class="note">Everything is worked out in your browser. Nothing is stored or sent. Positions by <a href="https://github.com/cosinekitty/astronomy" rel="noreferrer">Astronomy Engine</a> (MIT licence).</p>
+</div></section>
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>© 2026 Active Planet</span>
+    <span><a href="mailto:info@activeplanet.ca">info@activeplanet.ca</a> · <a href="projects/index.html">Projects &amp; experiments</a></span>
+    <span class="footer-credit">Earth imagery: NASA Earth Observatory</span>
+  </div>
+</footer>
+<script src="js/stars.js?v=20261225a"></script>
+<script type="module" src="js/globe3d.js?v=20261225a"></script>
+<script nomodule src="js/globe.js?v=20261225a" defer></script>
+<script src="js/logo.js"></script>
+<script src="js/vendor/astronomy-engine/astronomy-engine-2.1.19.min.js"></script>
+<script src="js/sky.js?v=20261225a"></script>
+</body>
+</html>

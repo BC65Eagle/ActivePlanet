@@ -10,6 +10,10 @@ The spinning Earth on this site (the banner globes and the header logo) is made 
 
 Every page footer carries the line "Earth imagery: NASA Earth Observatory".
 
+## Astronomy Engine
+
+Planet positions on the Astronomy page come from [Astronomy Engine](https://github.com/cosinekitty/astronomy) 2.1.19 by Don Cross, MIT licence. The licence text is at the top of `js/vendor/astronomy-engine/astronomy-engine-2.1.19.min.js`.
+
 ## Three.js
 
 The 3D globe is drawn with [Three.js](https://threejs.org/) 0.187.0, MIT licence. The licence is in `js/vendor/three/LICENSE`.

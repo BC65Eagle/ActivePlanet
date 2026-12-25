@@ -1,14 +1,17 @@
-// Spinning Earth for the home banner, drawn with WebGL (Three.js) and a custom day/night shader.
+// Spinning Earth for every canvas.globe (banners, and the small Astronomy globe on the home page), drawn with WebGL (Three.js) and a custom day/night shader.
 // Day: NASA Blue Marble with soft sunlight, ocean shine and clouds. Night: NASA Black Marble city lights.
 // The sun stays fixed (light from the right, about two thirds of the globe lit) while the Earth turns level, west to east, north up.
 // A slightly larger back-side sphere with a Fresnel rim gives the blue atmosphere glow.
 // Where WebGL or Three.js isn't available, js/globe.js (the 2D canvas globe) runs instead.
-const canvas = document.getElementById('globe');
+const canvases = [...document.querySelectorAll('canvas.globe')];
 const here = import.meta.url;
 
-function fallback() {
+let fellBack = false;
+function fallback() {              // globe.js handles every canvas that isn't already 3D, so load it once
+  if (fellBack) return;
+  fellBack = true;
   const s = document.createElement('script');
-  s.src = new URL('globe.js', here).href;
+  s.src = new URL('globe.js' + new URL(here).search, here).href;
   document.body.appendChild(s);
 }
 
@@ -19,12 +22,12 @@ function hasWebGL() {
   } catch (e) { return false; }
 }
 
-if (canvas) {
+if (canvases.length) {
   if (!hasWebGL()) fallback();
-  else start().catch(fallback);
+  else canvases.forEach((c) => start(c).catch(fallback));
 }
 
-async function start() {
+async function start(canvas) {
   const THREE = await import('./vendor/three/three.module.min.js');
 
   const TURN_SECONDS = 50;                 // one full turn

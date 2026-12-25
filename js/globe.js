@@ -1,11 +1,13 @@
-// Spinning Earth for the home banner, built from NASA imagery: Blue Marble for the day side, Black Marble city lights for the night side.
+// Spinning Earth for every canvas.globe that isn't already 3D, built from NASA imagery: Blue Marble for the day side, Black Marble city lights for the night side.
 // The centre longitude moves west over time so land drifts left to right like the real Earth. The sun stays put while the Earth turns, so cities light up as they roll into night. No libraries.
 // Maps: images/earth-day.jpg and images/earth-lights.jpg (made by tools/make_globe_maps.py). Still image when reduced motion is on.
 (function () {
-  var canvas = document.getElementById('globe');
-  if (!canvas || !canvas.getContext) return;
-  var ctx = canvas.getContext('2d');
   var base = new URL('../images/', document.currentScript.src).href;
+  Array.prototype.forEach.call(document.querySelectorAll('canvas.globe:not(.is-3d)'), function (canvas) { spin(canvas, base); });
+
+function spin(canvas, base) {
+  if (!canvas.getContext) return;
+  var ctx = canvas.getContext('2d');
 
   var TURN_SECONDS = 50;                       // one full turn
   var START_LON = -20;                         // first view: the Americas lit up at night, Europe and Africa in daylight
@@ -122,4 +124,5 @@
     });
     play();
   }).catch(function () { canvas.hidden = true; });
+}
 })();
