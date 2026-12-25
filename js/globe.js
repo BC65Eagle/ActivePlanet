@@ -24,13 +24,14 @@ function spin(canvas, base) {
 
   function pixels(img) {
     var c = document.createElement('canvas');
-    c.width = img.naturalWidth; c.height = img.naturalHeight;
+    c.width = img.width; c.height = img.height;
     var g = c.getContext('2d');
     g.drawImage(img, 0, 0);
-    return g.getImageData(0, 0, c.width, c.height).data;   // throws on file:// pages; the banner then just has no globe
+    return g.getImageData(0, 0, c.width, c.height).data;
   }
 
   function load(src) {
+    if (window.localMap) return window.localMap(src, true);   // opened straight from the folder (js/local-preview.js)
     return new Promise(function (ok, fail) {
       var img = new Image();
       img.onload = function () { ok(img); };
@@ -96,8 +97,8 @@ function spin(canvas, base) {
   }
 
   Promise.all([load('earth-day.jpg'), load('earth-lights.jpg')]).then(function (imgs) {
-    day = pixels(imgs[0]); TW = imgs[0].naturalWidth; TH = imgs[0].naturalHeight;
-    lights = pixels(imgs[1]); LW = imgs[1].naturalWidth; LH = imgs[1].naturalHeight;
+    day = pixels(imgs[0]); TW = imgs[0].width; TH = imgs[0].height;
+    lights = pixels(imgs[1]); LW = imgs[1].width; LH = imgs[1].height;
     canvas.hidden = false;
     setup();
 

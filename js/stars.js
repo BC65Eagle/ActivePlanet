@@ -2,6 +2,11 @@
 // with dust, and a few bright stars with a soft glow. Drawn once (and again on resize) on a canvas; no images to load.
 // The plain CSS dots in style.css stay as the fallback, and are hidden once this has drawn.
 (function () {
+  if (location.protocol === 'file:') {         // opened straight from the folder: the globes need a helper there (tools/make_local_preview.py)
+    var helper = document.createElement('script');
+    helper.src = new URL('local-preview.js', document.currentScript.src).href;
+    document.body.appendChild(helper);
+  }
   var banners = document.querySelectorAll('.banner');
   if (!banners.length) return;
 

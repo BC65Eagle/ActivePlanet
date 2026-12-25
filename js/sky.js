@@ -8,10 +8,23 @@
   const mod = x => ((x % 360) + 360) % 360;
   const diff = (a, b) => mod(a - b + 180) - 180;
   const DAY = 864e5, YEAR = 365.25;
-  const PLANETS = {      // colour, dot size (not to scale), orbit in days, days of path shown each side
-    Mercury: ['#c9b79c', 4, 87.97, 180], Venus: ['#ffe0a3', 6, 224.7, 400], Earth: ['#58a6ff', 6, 365.26, 0], Mars: ['#ff8a65', 5, 686.98, 460],
-    Jupiter: ['#e8b98a', 10, 4332.6, 600], Saturn: ['#e3cf8f', 9, 10759, 600], Uranus: ['#8fe3e0', 7, 30688, 800], Neptune: ['#7da2ff', 7, 60195, 800], Pluto: ['#c8a2c8', 4, 90560, 800] };
-  const STYLE = { ...PLANETS, Sun: ['#ffd54a', 12], Moon: ['#d0d7de', 4] };
+  const PLANETS = {      // line colour, size on screen (not to scale), orbit in days, days of path shown each side
+    Mercury: ['#c9b79c', 8, 87.97, 180], Venus: ['#ffe0a3', 11, 224.7, 400], Earth: ['#58a6ff', 12, 365.26, 0], Mars: ['#ff8a65', 10, 686.98, 460],
+    Jupiter: ['#e8b98a', 20, 4332.6, 600], Saturn: ['#e3cf8f', 14, 10759, 600], Uranus: ['#8fe3e0', 14, 30688, 800], Neptune: ['#7da2ff', 14, 60195, 800], Pluto: ['#c8a2c8', 7, 90560, 800] };
+  const STYLE = { ...PLANETS, Sun: ['#ffd54a', 22], Moon: ['#d0d7de', 6] };
+  // NASA pictures cut out on one sheet (tools/make_planet_images.py): a row of globes, then Saturn, two cells wide, underneath. Coloured dots show until it loads.
+  const CELLS = ['Sun', 'Mercury', 'Venus', 'Earth', 'Moon', 'Mars', 'Jupiter', 'Uranus', 'Neptune', 'Pluto'], RINGS = 2.514;   // ring width / globe width
+  const sheets = [];     // full size, then halves, so small planets stay smooth
+  const photo = new Image();
+  photo.onload = () => {
+    let from = photo, w = photo.naturalWidth, h = photo.naturalHeight;
+    for (let i = 0; i < 4; i++) {
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      c.getContext('2d').drawImage(from, 0, 0, w, h); sheets.push(c); from = c; w /= 2; h /= 2;
+    }
+    redraw();
+  };
+  photo.src = 'images/planets.webp';
   const ALIGN = { Conjunction: '#f2cc60', Opposition: '#ff7b72' };
   const ORB = 8;         // degrees
   const LIMIT = 100 * YEAR * DAY;   // how far from today you can go
@@ -119,6 +132,14 @@
       const up = y * sp + p[2] * cp, depth = p[2] * sp - y * cp, f = 1 / (1 - depth * 0.18);
       return [w / 2 + x * size * f, h / 2 - up * size * f, depth];
     };
+    // Planets shrink on small screens and grow a little when zoomed in
+    const grow = (real ? 0.6 : 1) * Math.max(0.5, Math.min(1, Math.min(w, h) / 640)) * Math.max(1, Math.min(2.5, Math.sqrt(cam.zoom)));
+    const sizeOf = b => STYLE[b][1] * grow, wideOf = b => sizeOf(b) * (b === 'Saturn' ? RINGS : 1);
+    const picture = (b, x, y, r) => {
+      const need = r * 2 * dpr, s = sheets.reduce((best, c) => (c.width / CELLS.length >= need ? c : best), sheets[0]), q = s.width / CELLS.length;
+      if (b === 'Saturn') g.drawImage(s, 0, q, q * 2, q, x - r * RINGS, y - r * RINGS / 2, r * RINGS * 2, r * RINGS);
+      else g.drawImage(s, CELLS.indexOf(b) * q, 0, q, q, x - r, y - r, r * 2, r * 2);
+    };
     const stroke = (pts, colour, width, dash, close) => {
       g.beginPath(); pts.forEach((p, i) => (i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])));
       if (close) g.closePath();
@@ -146,7 +167,7 @@
       bodies.push(['Earth', [0, 0, 0]]);
       BODIES.filter(b => !(blur && b === 'Moon')).forEach(b => {
         const v = sky.at[b], r = Math.hypot(...v);
-        bodies.push([b, b === 'Moon' ? v.map(x => x / r * 0.09 / Math.max(1, cam.zoom)) : place(v)]);   // the Moon is too close to show at any scale
+        bodies.push([b, b === 'Moon' ? v.map(x => x / r * (sizeOf('Earth') + sizeOf('Moon') + 7 * grow) / size) : place(v)]);   // the Moon is too close to show at any scale
       });
     } else {
       Object.keys(PLANETS).forEach(b => { stroke(orbit(b).map(v => project(place(R(v)))), STYLE[b][0] + '66', 1, null, true); bodies.push([b, place(R(helio(b, ms)))]); });
@@ -165,15 +186,15 @@
     g.font = '12px system-ui, "Segoe UI", sans-serif'; g.textBaseline = 'middle'; g.textAlign = 'left';
     const order = bodies.map(([b]) => b).sort((a, b) => where[a][2] - where[b][2]);
     order.forEach(b => {
-      const [x, y] = where[b], r = STYLE[b][1];
+      const [x, y] = where[b], r = sizeOf(b), rx = wideOf(b);
       if (b === 'Sun') { const glow = g.createRadialGradient(x, y, r / 2, x, y, r * 2.4); glow.addColorStop(0, '#ffd54acc'); glow.addColorStop(1, '#ffd54a00'); g.fillStyle = glow; g.beginPath(); g.arc(x, y, r * 2.4, 0, 7); g.fill(); }
-      g.fillStyle = STYLE[b][0]; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
-      if (b === 'Saturn') { g.strokeStyle = STYLE[b][0]; g.lineWidth = 2; g.beginPath(); g.ellipse(x, y, r * 1.8, r * 0.6, -0.3, 0, 7); g.stroke(); }
-      boxes.push([x - r, y - r, x + r, y + r]);
+      if (sheets.length) picture(b, x, y, r);
+      else { g.fillStyle = STYLE[b][0]; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }
+      boxes.push([x - rx, y - r, x + rx, y + r]);
     });
     order.reverse().forEach(b => {   // nearest planets get first pick of label space
-      const [x, y] = where[b], r = STYLE[b][1] + (b === 'Saturn' ? 9 : 4), tw = g.measureText(b).width;
-      const spots = [[x + r, y], [x - r - tw, y], [x - tw / 2, y - r - 6], [x - tw / 2, y + r + 6], [x + r, y - 13], [x + r, y + 13], [x - r - tw, y - 13], [x - r - tw, y + 13]];
+      const [x, y] = where[b], r = sizeOf(b) + 4, rx = wideOf(b) + 4, tw = g.measureText(b).width;
+      const spots = [[x + rx, y], [x - rx - tw, y], [x - tw / 2, y - r - 6], [x - tw / 2, y + r + 6], [x + rx, y - 13], [x + rx, y + 13], [x - rx - tw, y - 13], [x - rx - tw, y + 13]];
       const clear = ([l, m]) => l >= 0 && l + tw <= w && !boxes.some(q => l < q[2] && l + tw > q[0] && m - 7 < q[3] && m + 7 > q[1]);
       const kept = lastSpot[b] || 0, at = clear(spots[kept]) ? kept : Math.max(0, spots.findIndex(clear));   // stay put if possible, so names do not jump about
       const free = spots[lastSpot[b] = at];
