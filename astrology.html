@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="css/style.css?v=20261225a">
 <link rel="stylesheet" href="css/astrology.css?v=20261227b">
-<link rel="stylesheet" href="css/flying-star.css?v=20261227d">
+<link rel="stylesheet" href="css/flying-star.css?v=20261227e">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -73,10 +73,13 @@
     <div class="fields">
       <div><label for="first">First name</label><input id="first" type="text"></div>
       <div><label for="last">Last name</label><input id="last" type="text"></div>
-      <div><label for="date">Date of birth</label><input id="date" type="date" min="1900-01-01"></div>
+      <div><label for="date">Date of birth</label><input id="date" type="text" inputmode="numeric" placeholder="yyyy-mm-dd" maxlength="20" autocomplete="off" spellcheck="false" aria-describedby="date-help">
+        <p class="muted hint" id="date-help">Year, month, day. For example, 1971-12-25</p></div>
       <div>
-        <label for="time">Time of birth</label><input id="time" type="text" placeholder="hh:mm AM/PM" maxlength="12" autocapitalize="characters" spellcheck="false" aria-describedby="time-help">
-        <p class="muted hint" id="time-help">For example, 07:30 PM</p>
+        <label for="time">Time of birth</label>
+        <div class="time-row"><input id="time" type="text" inputmode="numeric" placeholder="hh:mm" maxlength="12" autocomplete="off" spellcheck="false" aria-describedby="time-help">
+          <div class="chips" id="ampm" role="group" aria-label="AM or PM"><button type="button" value="AM">AM</button><button type="button" value="PM">PM</button></div></div>
+        <p class="muted hint" id="time-help" role="status">For example, 07:30 then tap PM</p>
         <label class="check"><input id="unknown" type="checkbox"> Time unknown</label>
       </div>
       <div class="wide" id="city-row">
@@ -115,11 +118,13 @@
       <div class="sky-panel">
         <h2 id="reading-title">Reading</h2>
         <p class="chart-label"><strong>This is what astrology traditionally says, not scientific findings.</strong> Controlled tests haven't reliably shown that birth charts describe people. Read it for interest, not for decisions about health, money or relationships.</p>
-        <h3>Summary</h3>
+        <div class="in-short"><h3>Summary</h3><p id="in-short"></p></div>
+        <h3 class="gap-top">The main points</h3>
         <dl id="summary"></dl>
       </div>
       <h2 id="areas-title"></h2>
       <p class="muted" id="areas-note"></p>
+      <div class="chart-actions areas-open"><button type="button" class="plain" id="areas-all">Open all</button></div>
       <div class="areas" id="areas"></div>
     </section>
     <section class="sky-panel" id="motion" aria-labelledby="motion-title">
@@ -195,9 +200,10 @@
 <script src="js/astrology/chart-core.js?v=20261227a"></script>
 <script src="js/astrology/reading.js?v=20261227a"></script>
 <script src="js/astrology/sky-view.js?v=20261227a"></script>
-<script src="js/astrology/page.js?v=20261227c"></script>
+<script src="js/typed-fields.js?v=20261227e"></script>
+<script src="js/astrology/page.js?v=20261227e"></script>
 <script src="js/real-sky.js?v=20261227b"></script>
 <script src="js/astrology/daily-meanings.js?v=20261227b"></script>
-<script src="js/astrology/daily.js?v=20261227b"></script>
+<script src="js/astrology/daily.js?v=20261227e"></script>
 </body>
 </html>

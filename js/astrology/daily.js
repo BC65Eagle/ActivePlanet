@@ -15,18 +15,20 @@
   function readingFor(sign) {
     const house = body => ((signOf(body) - sign + 12) % 12), area = body => AREAS[house(body)][1];     // whole signs counted from the reader's sign
     const ruler = M.ruler[sign], link = links.find(a => a.a === ruler || a.b === ruler) || links[0];
-    const lines = [`The Moon is in ${SIGNS[signOf('Moon')]}, so the mood of the day is said to be ${M.moonMood[signOf('Moon')]}. ${M.moon[house('Moon')]}`, M.sun[house('Sun')]];
-    if (ruler !== 'Sun' && ruler !== 'Moon') lines.push(`Your ruling planet, ${ruler}, is in ${SIGNS[signOf(ruler)]}, which is said to send your ${M.planet[ruler]} toward ${area(ruler)}.${by[ruler].retro ? ' ' + M.retro : ''}`);
+    const short = `Said to be a day that feels ${M.moonMood[signOf('Moon')]}, with the focus on ${area('Moon')}. The bigger theme this month is ${area('Sun')}.`;
+    const lines = [['Mood today', `The Moon is in ${SIGNS[signOf('Moon')]}, so the mood of the day is said to be ${M.moonMood[signOf('Moon')]}. ${M.moon[house('Moon')]}`], ['This month', M.sun[house('Sun')]]];
+    if (ruler !== 'Sun' && ruler !== 'Moon') lines.push([`Your ruling planet: ${ruler}`, `${ruler} is in ${SIGNS[signOf(ruler)]}, which is said to send your ${M.planet[ruler]} toward ${area(ruler)}.${by[ruler].retro ? ' ' + M.retro : ''}`]);
     if (link) {
       const where = house(link.a) === house(link.b) ? `Look for it in ${area(link.a)}.` : `Look for it between ${area(link.a)} on one side and ${area(link.b)} on the other.`;
-      lines.push(`${cap(the(link.a))} and ${the(link.b)} are ${M.aspect[link.name]} (${link.name.toLowerCase()}), linking ${M.planet[link.a]} with ${M.planet[link.b]}. ${where}`);
+      lines.push(['Planets in contact', `${cap(the(link.a))} and ${the(link.b)} are ${M.aspect[link.name]} (${link.name.toLowerCase()}), linking ${M.planet[link.a]} with ${M.planet[link.b]}. ${where}`]);
     }
-    return lines;
+    return { short, lines };
   }
 
   function card(sign) {
-    const a = make('article', '', 'sky-panel area');
-    a.append(make('h3', `${M.glyphs[sign]}\uFE0E ${SIGNS[sign]}`), make('p', M.dates[sign], 'muted'), ...readingFor(sign).map(t => make('p', t)));
+    const a = make('article', '', 'sky-panel area'), r = readingFor(sign), box = make('div', '', 'in-short');
+    box.append(make('h4', 'Summary'), make('p', r.short));
+    a.append(make('h3', `${M.glyphs[sign]}\uFE0E ${SIGNS[sign]}`), make('p', M.dates[sign], 'muted'), box, ...r.lines.flatMap(([h, t]) => [make('h4', h), make('p', t)]));
     return a;
   }
   let all = false, chosen = signOf('Sun');
@@ -54,7 +56,7 @@
     e.preventDefault();
     const year = $('next-year').value;
     if (year && !$('next-year').checkValidity()) { $('next-error').textContent = `Enter a year from 1864 to ${now.getFullYear()}.`; return; }
-    try { sessionStorage.setItem('ap-flying-star', JSON.stringify({ birth: $('date').value, facing: $('next-facing').value, year })); } catch (err) { /* storage blocked: the next page simply opens empty */ }
+    try { sessionStorage.setItem('ap-flying-star', JSON.stringify({ birth: TypedFields.readDate($('date').value), facing: $('next-facing').value, year })); } catch (err) { /* storage blocked: the next page simply opens empty */ }
     location.href = 'flying-star.html';
   };
 })();

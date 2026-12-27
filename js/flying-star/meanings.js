@@ -37,6 +37,17 @@ const StarMeanings = {
     9: ['South, the place of fire', 'Be seen. Said to be a year of success and attention that can feel a little unstable.']
   },
 
+  // Nine Star Ki month by month: Michio Kushi's 1985 rule for where your star sits. kind sets the tile colour
+  months: {
+    S: { kind: 'best', label: 'Very good', note: 'Fire, be seen' },
+    E: { kind: 'start', label: 'Start things', note: 'Sunrise, begin' },
+    W: { kind: 'quiet', label: 'Stay quiet', note: 'Sunset, quiet' },
+    NW: { kind: 'quiet', label: 'Stay quiet', note: 'Sunset, quiet' },
+    N: { kind: 'quiet', label: 'Stay quiet', note: 'Water, rest' },
+    C: { kind: 'own', label: 'Your month', note: 'You, full strength' },
+    NE: { kind: 'okay', label: 'Okay' }, SE: { kind: 'okay', label: 'Okay' }, SW: { kind: 'okay', label: 'Okay' }
+  },
+
   // Star pairs sharing a square. The order does not matter, so the smaller number is first
   pairs: {
     11: ['Double Water', 'Linked with clear thinking, travel and career moves, or with restlessness when overdone.'],

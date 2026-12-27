@@ -49,6 +49,15 @@ const FlyingStar = (function () {
   }
   const placeIn = (star, year) => { const g = fly(yearStar(year), 1), p = PATH.find(k => g[k] === star); return { palace: p, home: HOME[p] }; };
 
+  // January to the next January: when each star month starts, and the star in the centre of its square
+  function months(year) {
+    return Array.from({ length: 13 }, (_, k) => {
+      const month = k ? k - 1 : 11, lon = (315 + 30 * month) % 360;
+      return { index: k, start: Astronomy.SearchSunLongitude(lon, new Date(Date.UTC(year, k, 1)), 12).date.getTime(), centre: monthStar(yearStar(k ? year : year - 1), month) };
+    });
+  }
+  const palaceOf = (star, centre) => { const g = fly(centre, 1); return PATH.find(p => g[p] === star); };
+
   function luck(star, period) {
     if (star === period) return 'current';
     if (star === 5) return 'five';
@@ -57,5 +66,5 @@ const FlyingStar = (function () {
     if (star === wrap(period - 1)) return 'past';
     return 'out';
   }
-  return { PATH, DIRS, NAMES, HOME, fly, segment, periodOf, periodStart, home, solar, yearStar, monthStar, person, placeIn, luck };
+  return { PATH, DIRS, NAMES, HOME, fly, segment, periodOf, periodStart, home, solar, yearStar, monthStar, person, placeIn, months, palaceOf, luck };
 })();

@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="css/style.css?v=20261225a">
 <link rel="stylesheet" href="css/astrology.css?v=20261227b">
-<link rel="stylesheet" href="css/flying-star.css?v=20261227d">
+<link rel="stylesheet" href="css/flying-star.css?v=20261227f">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -54,7 +54,7 @@
       <li>Open this page on your phone and stand just outside your front door, with your back to the home.</li>
       <li>Step a few paces from metal doors, railings and cars. Take off any magnetic case.</li>
       <li>Press Start, then hold the phone flat with its top edge pointing straight away from the home.</li>
-      <li>When the number settles, press Save. Take three readings, moving a step or two each time.</li>
+      <li>When the number settles, press Save. It fills in the home form for you. Take three readings, moving a step or two each time.</li>
     </ol>
     <p class="muted hint">If your door is on the side, face the way the front of the building faces instead.</p>
     <div class="compass-row">
@@ -71,7 +71,7 @@
         <p id="phone-help" class="hint" role="status"></p>
         <ol id="readings" class="how"></ol>
         <p id="reading-result" role="status"></p>
-        <div class="chart-actions"><button type="button" id="use-reading" hidden>Use this direction</button></div>
+        <div class="chart-actions"><button type="button" id="use-reading" hidden></button></div>
       </div>
     </div>
     <p class="muted hint">On a computer, or with no compass? <a href="#home">Set the direction by hand</a>.</p>
@@ -91,7 +91,8 @@
   <section id="person" aria-labelledby="person-title">
     <h2 id="person-title">You: your animal and your star</h2>
     <form class="sky-panel" id="ki-form" autocomplete="off" novalidate>
-      <label for="ki-date">Date of birth</label><input id="ki-date" type="date" min="1900-01-01">
+      <label for="ki-date">Date of birth</label><input id="ki-date" type="text" inputmode="numeric" placeholder="yyyy-mm-dd" maxlength="20" autocomplete="off" spellcheck="false" aria-describedby="ki-date-help">
+      <p class="muted hint" id="ki-date-help">Year, month, day. For example, 1971-12-25</p>
       <p class="muted hint">One date gives both readings. The day matters because neither year starts on January 1: the zodiac year starts at Lunar New Year, in January or February, and the star year starts about February 4.</p>
       <div class="chart-actions"><button type="submit">Find my animal and star</button></div>
       <p id="ki-error" class="error" role="alert"></p>
@@ -103,6 +104,8 @@
         <div class="chips" id="zodiac-kind" role="group" aria-label="Zodiac version"></div>
         <p class="muted" id="zodiac-dates"></p>
         <div id="zodiac-flags"></div>
+        <div class="in-short"><h3>Summary</h3><p id="zodiac-short"></p></div>
+        <h3 class="gap-top">Your character</h3>
         <dl id="zodiac-about"></dl>
         <h3 class="gap-top">Who you pair well with</h3>
         <dl id="zodiac-pairs"></dl>
@@ -115,11 +118,20 @@
         <h2>How it works: your animal and the real sky</h2>
         <p>The calendar is real astronomy. Lunar New Year falls on a new Moon, usually the second one after the December solstice, and this page works it out from the actual Sun and Moon.</p>
         <p>The animal is counting: 12 animals in a fixed order, one a year. The cycle of 12 is often linked with Jupiter, which takes about 11.9 years to go around the Sun. That is close to 12 but not equal, so the two slowly drift apart. No planet's position is used to pick your animal.</p>
-        <table id="zodiac-sky"></table>
+        <details><summary>Compare it with the real sky</summary><table id="zodiac-sky"></table></details>
       </div>
       <div class="sky-panel" id="nine-star">
         <h2 id="ki-title"></h2>
         <div id="ki-flags"></div>
+        <div class="in-short"><h3>Summary</h3><p id="ki-short"></p></div>
+        <h3 class="gap-top" id="month-title"></h3>
+        <p class="month-short" id="month-short"></p>
+        <ol class="months" id="month-grid"></ol>
+        <ul class="month-key" aria-label="What the colours mean">
+          <li><span class="best"></span>Very good (south)</li><li><span class="start"></span>Start things (east)</li><li><span class="quiet"></span>Stay quiet (west, northwest, north)</li><li><span class="own"></span>Your month (centre)</li><li><span class="okay"></span>Okay</li>
+        </ul>
+        <p class="muted hint">The big letters show where your star sits that month, C for the centre. The rule is Michio Kushi's, from a 1985 lecture. As far as we know it has never been tested. Star months start a few days into the calendar month. Dates are in Japan time, so in Canada a month can begin the day before.</p>
+        <h3 class="gap-top">Your two stars</h3>
         <dl id="ki-stars"></dl>
         <h3 class="gap-top">Where your star sits</h3>
         <p class="muted">Each year every star moves one place. The place it lands in is said to colour the year.</p>
@@ -130,7 +142,7 @@
         <h2>How it works: your star and the real sky</h2>
         <p>The main star is simple counting. The numbers run backward from 9 to 1 and start again, one per year, so everyone born in the same star year shares it. No planet is involved.</p>
         <p id="ki-contrast"></p>
-        <table id="ki-sky"></table>
+        <details><summary>Compare the two skies</summary><table id="ki-sky"></table></details>
       </div>
     </div>
   </section>
@@ -161,7 +173,8 @@
         <h2 id="home-title"></h2>
         <p class="muted" id="home-details"></p>
         <div id="home-flags"></div>
-        <p class="gap" id="home-pattern"></p>
+        <div class="in-short"><h3>Summary</h3><p id="home-pattern"></p><dl id="home-short"></dl></div>
+        <h3 class="gap-top">Your chart</h3>
         <div class="lo-shu" id="home-grid" role="img"></div>
         <p class="muted key">South is at the top, as these charts are drawn. In each square the large number is the star of the home's period. <span class="mountain">Left is the back (mountain) star</span>, said to affect people and health. <span class="water">Right is the front (water) star</span>, said to affect money and activity. The small line is this year's visiting star.</p>
       </div>
@@ -173,7 +186,7 @@
       <p id="period-now"></p>
       <p>The chart is built in three layers. The period's star goes in the centre and the rest follow a fixed path around the 3x3 Lo Shu square. Then the stars that land at the back and front of the home each start a layer of their own.</p>
       <p>Despite the name, nothing in it flies overhead. The nine stars are traditionally linked with the Big Dipper, but the reading is arithmetic on a date and a compass direction. The planets below play no part, and only the Sun matters, because its position marks the start of the star year around February 4.</p>
-      <table id="home-sky"></table>
+      <details><summary>See today's real sky</summary><table id="home-sky"></table></details>
     </div>
   </section>
   <p class="note">Star years turn when the Sun reaches 315&deg; along the zodiac, about February 4. Facing directions use the 24 traditional segments of 15&deg; each, without the replacement-star method some schools use near the lines. Meanings are written for this site from the common traditional ones, and teachers differ. Sun and planet positions by <a href="https://github.com/cosinekitty/astronomy" rel="noreferrer">Astronomy Engine</a> (MIT).</p>
@@ -192,10 +205,11 @@
 <script src="js/logo.js"></script>
 <script src="js/vendor/astronomy-engine/astronomy-engine-2.1.19.min.js"></script>
 <script src="js/real-sky.js?v=20261227b"></script>
-<script src="js/flying-star/meanings.js?v=20261227b"></script>
-<script src="js/flying-star/core.js?v=20261227b"></script>
+<script src="js/typed-fields.js?v=20261227e"></script>
+<script src="js/flying-star/meanings.js?v=20261227f"></script>
+<script src="js/flying-star/core.js?v=20261227f"></script>
 <script src="js/flying-star/zodiac-meanings.js?v=20261227d"></script>
-<script src="js/flying-star/zodiac.js?v=20261227d"></script>
-<script src="js/flying-star/page.js?v=20261227d"></script>
+<script src="js/flying-star/zodiac.js?v=20261227e"></script>
+<script src="js/flying-star/page.js?v=20261227f"></script>
 </body>
 </html>

@@ -18,7 +18,8 @@ $('tz').value = 'America/Edmonton';
 if (!$('tz').value) $('tz').selectedIndex = 0;
 
 const now = new Date();
-$('date').max = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+const todayIso = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+const birthDate = TypedFields.date($('date'), $('date-help')), birthTime = TypedFields.time($('time'), $('ampm'), $('time-help'));
 
 function syncForm() {
   $('manual').hidden = !$('use-manual').checked;
@@ -26,24 +27,12 @@ function syncForm() {
 }
 $('use-manual').onchange = syncForm;
 // The time field and the box can't both apply: ticking clears the time, entering a time unticks the box
-$('unknown').onchange = () => { if ($('unknown').checked) $('time').value = ''; };
+$('unknown').onchange = () => { if ($('unknown').checked) birthTime.clear(); };
 $('time').oninput = () => { if ($('time').value) $('unknown').checked = false; };
 $('time').onkeydown = e => { if (/^([0-9ap]|Arrow(Up|Down))$/i.test(e.key)) $('unknown').checked = false; };
 $('form').oninput = () => { Sky.stop(); $('output').hidden = true; $('error').textContent = ''; };   // never leave an old chart beside new details
 $('clear').onclick = () => { Sky.clear(); hideTip(); $('form').reset(); $('tz').value = 'America/Edmonton'; $('error').textContent = ''; $('output').hidden = true; ['title', 'details', 'flags', 'wheel', 'planets', 'houses', 'aspects', 'summary', 'areas'].forEach(id => $(id).replaceChildren()); syncForm(); $('first').focus(); };
 syncForm();
-
-// Reads 7:30 PM, 0730pm, 7 p.m. or 19:30. Gives HH:MM, or '' when it can't be read, or 'ampm' when AM or PM is missing
-function readTime(text) {
-  const m = /^(\d{1,2})(?:[:. ]?(\d\d))?\s*([ap])?\.?\s*(?:m\.?)?$/i.exec(text.trim());
-  if (!m || (m[3] ? false : /m/i.test(text))) return '';
-  let h = +m[1]; const min = +(m[2] || 0);
-  if (min > 59 || h > 23 || (m[3] && (h < 1 || h > 12)) || (!m[3] && !m[2])) return '';
-  if (!m[3] && h >= 1 && h <= 12) return 'ampm';
-  if (m[3]) h = h % 12 + (/p/i.test(m[3]) ? 12 : 0);
-  return `${pad(h)}:${pad(min)}`;
-}
-$('time').onblur = () => { const t = readTime($('time').value), h = +t.slice(0, 2); if (/^\d/.test(t)) $('time').value = `${pad(h % 12 || 12)}:${t.slice(3)} ${h < 12 ? 'AM' : 'PM'}`; };
 
 function readPlace() {
   if ($('use-manual').checked) {
@@ -65,11 +54,11 @@ $('form').onsubmit = e => {
   $('error').textContent = '';
   $('output').hidden = true;
   try {
-    const date = $('date').value, typed = $('time').value.trim(), time = $('unknown').checked ? null : readTime(typed);
-    if (!date) throw 'Enter the full date of birth.';
-    if (date < $('date').min || date > $('date').max) throw 'Enter a date from 1900 up to today.';
-    if (time === 'ampm') throw 'Add AM or PM to the time, for example 07:30 PM.';
-    if (time === '' && typed) throw 'Write the time as hh:mm AM/PM, for example 07:30 PM.';
+    const date = birthDate.value(), typed = $('time').value.trim(), time = $('unknown').checked ? null : birthTime.value();
+    if (!date) throw 'Enter the date of birth as year, month, day, for example 1971-12-25.';
+    if (date < '1900-01-01' || date > todayIso) throw 'Enter a date from 1900 up to today.';
+    if (time === 'ampm') throw 'Tap AM or PM beside the time of birth.';
+    if (time === '' && typed) throw 'Write the time as hh:mm, for example 07:30, then tap AM or PM.';
     if (time === '') throw 'Enter the time of birth, or tick "Time unknown".';
     const place = readPlace();
     show(ChartCore.chart({ date, time, ...place }), { date, time, place });
@@ -118,7 +107,7 @@ function show(c, { date, time, place }) {
   if (time) { $('house-title').textContent = `Houses (${c.houses.system})`; table('houses', ['House', 'Starts at'], c.houses.cusps.map((x, i) => [i + 1, pos(x)])); }
   table('aspects', ['Aspect', 'Between', 'Off by'], c.aspects.map(a => [a.name, `${a.a} and ${a.b}${!time && (a.a === 'Moon' || a.b === 'Moon') ? ' (depends on birth time)' : ''}`, `${a.orb.toFixed(1)}\u00b0`]));
   drawWheel(c);
-  showReading(Reading.reading(c));
+  showReading(Reading.reading(c), c);
   $('output').hidden = false;
   Sky.show(c.utc, place.tz);
   $('title').focus({ preventScroll: true });
@@ -127,21 +116,34 @@ function show(c, { date, time, place }) {
 
 function el(tag, text, cls) { const n = document.createElement(tag); n.textContent = text; if (cls) n.className = cls; return n; }
 function planetReading(p, level) {
-  const out = [el(level, `${GLYPH[p.body]} ${p.title}`), el('p', p.lines.join(' '))];
+  const out = [el(level, `${GLYPH[p.body]} ${p.title}`), ...p.lines.map(t => el('p', t))];
   if (p.aspects.length) { const ul = document.createElement('ul'); ul.append(...p.aspects.map(a => el('li', a))); out.push(ul); }
   return out;
 }
-function showReading(r) {
+// Two or three plain sentences from the Sun, Moon and rising signs
+function inShort(r, c) {
+  const trait = i => Reading.symbol.sign(i)[1].split('described as ')[1].replace(/\.$/, ''), moved = b => (c.changes || []).find(x => x.body === b);
+  const at = b => Math.floor(c.planets.find(p => p.body === b).lon / 30), where = b => (moved(b) ? `${moved(b).before} or ${moved(b).after}` : SIGNS[at(b)]);
+  const rising = c.houses && Math.floor(c.houses.asc / 30), busy = r.summary.find(([t]) => t.startsWith('Busiest area: '));
+  return [`Sun in ${where('Sun')}, Moon in ${where('Moon')}${c.houses ? `, ${SIGNS[rising]} rising` : ''}.`,
+    moved('Sun') ? '' : `At heart you are said to be ${trait(at('Sun'))}.`, moved('Moon') ? '' : `Your feelings are said to be ${trait(at('Moon'))}.`,
+    c.houses ? `First impressions: ${trait(rising)}.` : '', busy ? `The busiest area of your chart is ${busy[0].slice(14)}.` : ''].filter(Boolean).join(' ');
+}
+$('areas-all').onclick = () => { const all = [...$('areas').querySelectorAll('details')], open = all.some(d => !d.open); all.forEach(d => { d.open = open; }); $('areas-all').textContent = open ? 'Close all' : 'Open all'; };
+function showReading(r, c) {
+  $('in-short').textContent = inShort(r, c); $('areas-all').textContent = 'Open all';
   $('summary').replaceChildren(...r.summary.map(([t, d]) => { const w = document.createElement('div'); w.append(el('dt', t), el('dd', d)); return w; }));
   $('areas-title').textContent = r.houses ? 'The 12 houses: areas of your life' : 'Planet by planet';
   $('areas-note').textContent = (r.houses ? '' : 'The 12 life areas (money, home, career and so on) are skipped because they depend on the exact birth time. Links to the Moon are left out for the same reason. ')
-    + 'Up to three of the closest links are explained for each planet. The Aspects table has them all.';
+    + 'Tap a heading to open it. Up to three of the closest links are explained for each planet. The Aspects table has them all.';
   $('areas').replaceChildren(...(r.houses || r.planets).map(x => {
     const a = document.createElement('article'); a.className = 'sky-panel area';
-    if (!r.houses) { a.append(...planetReading(x, 'h3')); return a; }
-    a.append(el('h3', `${x.number}. ${x.name}`), el('p', `${x.sign} on the cusp`, 'muted'), el('p', x.intro));
-    if (x.empty) a.append(el('p', x.empty));
-    x.planets.forEach(p => a.append(...planetReading(p, 'h4')));
+    const d = document.createElement('details'), head = document.createElement('summary'); d.append(head); a.append(d);
+    if (!r.houses) { const [h, ...rest] = planetReading(x, 'h3'); head.append(h); d.append(...rest); return a; }
+    head.append(el('h3', `${x.number}. ${x.name}`), el('span', `${x.sign}${x.planets.length ? ' \u00b7 ' + x.planets.map(p => p.body).join(', ') : ''}`, 'muted'));
+    d.append(el('p', x.intro));
+    if (x.empty) d.append(el('p', x.empty));
+    x.planets.forEach(p => d.append(...planetReading(p, 'h4')));
     return a;
   }));
 }

@@ -41,6 +41,7 @@ const Zodiac = (function () {
   const make = (tag, text, cls) => { const n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; };
   const nice = (day, opts) => new Date(day + 'T12:00Z').toLocaleDateString('en-CA', { timeZone: 'UTC', year: 'numeric', month: 'long', day: 'numeric', ...opts });
   const an = word => (/^[AEIOU]/.test(word) ? 'an ' : 'a ') + word;
+  const todayHere = () => { const now = new Date(); return new Date(now.getTime() - now.getTimezoneOffset() * 60e3).toISOString().slice(0, 10); };
   let viet = false, date = '';
   const animal = i => ({ ...M.animals[i], ...(viet && M.vietnamese[i]) });
   const others = (mine, kind) => M.animals.map((_, i) => i).filter(i => i !== mine && tie(mine, i) === kind).map(i => animal(i).name);
@@ -64,11 +65,13 @@ const Zodiac = (function () {
     $('zodiac-about').replaceChildren(
       row('Character', me.nature), row('Strengths', `Said to be ${me.strengths}.`), row('Watch for', `Tradition warns about ${me.care}.`), row('Work', me.work), row('Love and friendship', me.love),
       row(`Your element, ${el}`, `${M.elements[el]} ${M.polarity[s.yang ? 'yang' : 'yin']}`));
+    const thisSign = [0, 1].map(n => { const y = yearOf(todayHere(), viet) + n; return `${y} is said to be ${M.year[tie(s.animal, sign(y).animal)][0].replace(/^An? /, m => m.toLowerCase()).replace(/^Your/, 'your')}`; });
+    $('zodiac-short').textContent = `Said to be ${me.strengths}. Best matches: ${[...others(s.animal, 'friend'), ...others(s.animal, 'trine')].join(', ')}. ${thisSign.join(', and ')}.`;
     $('zodiac-pairs').replaceChildren(
       row('Closest match', `The ${others(s.animal, 'friend')[0]}, called your secret friend.`), row('Easy company', `The ${others(s.animal, 'trine').join(' and the ')}, who complete your group of three.`),
       row('Takes more effort', `The ${others(s.animal, 'clash')[0]}, your opposite, and the ${others(s.animal, 'harm')[0]}.`));
 
-    const now = new Date(), today = new Date(now.getTime() - now.getTimezoneOffset() * 60e3).toISOString().slice(0, 10), current = yearOf(today, viet);
+    const current = yearOf(todayHere(), viet);
     $('zodiac-years').replaceChildren(...[current, current + 1].map(y => {
       const t = sign(y), a = animal(t.animal), [name, text] = M.year[tie(s.animal, t.animal)], box = make('div');
       box.append(make('h3', `${y}, ${ELEMENTS[t.element]} ${a.name}: ${name.toLowerCase()}`), make('p', `Starts ${nice(starts(y, viet))}`, 'muted'), make('p', text), make('p', M.meets[meets(s.element, t.element)]), make('p', `For everyone, ${an(a.name)} year is said to be about ${a.theme}.`));

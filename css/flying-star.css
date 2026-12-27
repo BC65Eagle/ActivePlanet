@@ -20,6 +20,21 @@
 .chart .two p { margin-top: 0.4rem; }
 .chart form .hint { margin-top: 0.4rem; }
 
+/* Summary box at the top of each reading */
+.chart .in-short { background: #12305a; border-left: 4px solid var(--green); border-radius: 8px; padding: 0.8rem 1rem; margin: 0.8rem 0 1rem; }
+.chart .in-short h3, .chart .in-short h4 { margin: 0 0 0.25rem; font-size: 1rem; color: #7ee2aa; }
+.chart .in-short p { color: var(--white); font-size: 1.02rem; margin: 0; }
+.chart .in-short dl { margin: 0.8rem 0 0; gap: 0.55rem; }
+.chart .area summary h3 { display: inline; }
+.chart .area summary .muted { display: block; font-weight: 400; margin-left: 1.1rem; }
+.chart .area details[open] summary { margin-bottom: 0.5rem; }
+.areas-open { margin: 0 0 1rem; }
+.time-row { display: flex; gap: 0.7rem; align-items: center; }
+.chart .time-row input { flex: 1 1 6rem; min-width: 0; }
+.chart .time-row .chips { margin: 0; flex: none; flex-wrap: nowrap; }
+.chart .time-row .chips button { padding: 0.55rem 1rem; }
+.chart .sky-panel .hint.ok { color: #7ee2aa; font-weight: 600; }
+
 .lo-shu { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; max-width: 460px; margin: 1rem 0; }
 .lo-shu.small { max-width: 270px; margin: 0.7rem 0; }
 .lo-shu .cell { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.15rem; min-height: 118px; padding: 0.4rem 0.2rem; background: #050d1d; border: 1px solid #2a4162; border-radius: 8px; text-align: center; }
@@ -39,6 +54,26 @@
 .badge.good { background: #173f2c; color: #7ee2aa; }
 .badge.plain { background: #2a3a52; color: #d3deeb; }
 .badge.avoid { background: #4a1f1f; color: #ffb3a8; }
+
+/* Nine Star Ki month chart */
+.month-short { font-weight: 700; margin-bottom: 0.8rem; }
+.months { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+.month { position: relative; display: flex; flex-direction: column; align-items: center; min-height: 138px; padding: 0.55rem 0.25rem; border-radius: 10px; text-align: center; color: #14202f; line-height: 1.25; }
+.month-name { font-weight: 700; font-size: 0.95rem; }
+.month-from, .month-note { font-size: 0.75rem; }
+.month strong { font-size: 1.9rem; line-height: 1.3; }
+.month-label { font-weight: 700; font-size: 0.85rem; }
+.month-now { position: absolute; top: -8px; right: 6px; background: var(--sky); color: var(--navy); font-size: 0.7rem; font-weight: 700; border-radius: 999px; padding: 0.05rem 0.5rem; }
+.month.now { outline: 3px solid var(--sky); }
+.month.best, .month-key .best { background: #f2c94c; }
+.month.start, .month-key .start { background: #4fce8a; }
+.month.quiet, .month-key .quiet { background: #9aa8ba; }
+.month.own, .month-key .own { background: #b3332b; }
+.month.own { color: #fff; }
+.month.okay, .month-key .okay { background: #f6efdc; }
+.month-key { list-style: none; margin: 0.9rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.35rem 1.1rem; font-size: 0.88rem; color: #d3deeb; }
+.month-key span { display: inline-block; width: 14px; height: 14px; border-radius: 4px; margin-right: 0.4rem; vertical-align: -2px; }
+@media (max-width: 800px) { .months { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 .compass-row { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 1.5rem; align-items: center; }
 .chart #compass, .chart #live-compass { width: 210px; height: 210px; }
