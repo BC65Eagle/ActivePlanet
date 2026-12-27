@@ -1,0 +1,63 @@
+/* Flying Star page (flying-star.html) and the daily reading on astrology.html. Loads after style.css and astrology.css */
+.chart .chips { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0.8rem 0; }
+.chart .chips button { font: inherit; font-size: 0.9rem; font-weight: 600; color: var(--white); background: var(--navy-soft); border: 1px solid #40587c; border-radius: 999px; padding: 0.4rem 0.85rem; cursor: pointer; }
+.chart .chips button:hover { background: #2a4870; }
+.chart .chips button[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: var(--navy); }
+.chart .areas.one { grid-template-columns: minmax(0, 1fr); }
+.chart .areas { margin-bottom: 1.25rem; }
+.chart section > h2, .chart .part { margin: 2.2rem 0 0.8rem; }
+#home-output > h2 { margin: 2rem 0 0.8rem; }
+.chart section > h2:first-child { margin-top: 0; }
+.chart details { margin-top: 0.4rem; }
+.chart summary { cursor: pointer; font-weight: 700; padding: 0.3rem 0; }
+.chart caption { text-align: left; color: #a9bdd6; font-size: 0.85rem; padding: 0.9rem 0 0.4rem; }
+.chart .sky-panel dl { margin: 0.8rem 0; }
+.chart .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-top: 1.2rem; }
+.chart .three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.zodiac-head { display: flex; align-items: center; gap: 0.6rem; }
+#zodiac-icon { font-size: 2.4rem; line-height: 1; }
+#zodiac, #nine-star { scroll-margin-top: 90px; }
+.chart .two p { margin-top: 0.4rem; }
+.chart form .hint { margin-top: 0.4rem; }
+
+.lo-shu { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; max-width: 460px; margin: 1rem 0; }
+.lo-shu.small { max-width: 270px; margin: 0.7rem 0; }
+.lo-shu .cell { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.15rem; min-height: 118px; padding: 0.4rem 0.2rem; background: #050d1d; border: 1px solid #2a4162; border-radius: 8px; text-align: center; }
+.lo-shu.small .cell { min-height: 78px; }
+.lo-shu .cell.mine, .lo-shu .cell.front { border: 2px solid var(--green); }
+.lo-shu .cell.back { border: 2px solid var(--sky); }
+.lo-shu .dir { font-size: 0.74rem; color: #a9bdd6; }
+.lo-shu strong { font-size: 1.5rem; line-height: 1.2; }
+.lo-shu .pair { display: flex; align-items: baseline; gap: 0.5rem; }
+.lo-shu .mountain, .lo-shu .water { font-weight: 700; font-size: 1.05rem; }
+.lo-shu .mountain, .key .mountain { color: #f2cc60; }
+.lo-shu .water, .key .water { color: #79c0ff; }
+.lo-shu .annual { font-size: 0.74rem; color: #a9bdd6; }
+.lo-shu .you { font-size: 0.72rem; font-weight: 700; color: var(--green); }
+.lo-shu .back .you { color: var(--sky); }
+.badge { display: inline-block; font-size: 0.75rem; font-weight: 700; border-radius: 999px; padding: 0.05rem 0.55rem; white-space: nowrap; }
+.badge.good { background: #173f2c; color: #7ee2aa; }
+.badge.plain { background: #2a3a52; color: #d3deeb; }
+.badge.avoid { background: #4a1f1f; color: #ffb3a8; }
+
+.compass-row { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 1.5rem; align-items: center; }
+.chart #compass, .chart #live-compass { width: 210px; height: 210px; }
+.chart #compass { cursor: pointer; }
+.chart .how { margin: 0 0 0 1.2rem; }
+.chart .how li { margin-top: 0.35rem; }
+.reading { text-align: center; font-size: 1.3rem; font-weight: 700; margin-top: 0.5rem; font-variant-numeric: tabular-nums; }
+.wrap-row { flex-wrap: wrap; }
+.chart-actions button:disabled { opacity: 0.45; cursor: default; }
+#reading-result { margin-top: 0.8rem; }
+#find .compass-row { margin-top: 1.2rem; }
+.hint { margin-top: 0.5rem; }
+#compass .ring, #live-compass .ring { fill: #050d1d; stroke: #5b769f; stroke-width: 2; }
+#compass .tick, #live-compass .tick { stroke: #5b769f; }
+#compass .north, #live-compass .north { fill: #ff9b8e; }
+.chart svg .point:not(.north) { fill: #e6edf3; }
+.chart svg .point { font: 700 13px system-ui, sans-serif; text-anchor: middle; dominant-baseline: central; }
+#compass .needle, #live-compass .needle { fill: var(--green); }
+.chart #facing-slide { padding: 0; border: 0; accent-color: var(--green); }
+#facing-name { font-weight: 700; margin-bottom: 0.4rem; }
+
+@media (max-width: 700px) { #zodiac, #nine-star { scroll-margin-top: 145px; } .chart .two, .compass-row { grid-template-columns: minmax(0, 1fr); } .chart #compass, .chart #live-compass { margin: 0 auto; } .lo-shu .cell { min-height: 104px; } }

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The browser itself blocks this page from connecting to anywhere else or submitting anything -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Astrology: today's reading and your birth chart | Active Planet</title>
+<meta name="description" content="Today's reading for all 12 signs from the real planet positions, and a birth chart from a date, time and place. Worked out in your browser; nothing is saved or sent.">
+<link rel="canonical" href="https://activeplanet.ca/astrology.html">
+<meta property="og:title" content="Astrology: today's reading and your birth chart | Active Planet">
+<meta property="og:description" content="Today's reading for all 12 signs from the real planet positions, and a birth chart from a date, time and place. Worked out in your browser; nothing is saved or sent.">
+<meta property="og:url" content="https://activeplanet.ca/astrology.html">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="css/style.css?v=20261225a">
+<link rel="stylesheet" href="css/astrology.css?v=20261227b">
+<link rel="stylesheet" href="css/flying-star.css?v=20261227d">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="index.html" aria-label="Active Planet home">
+      <span class="logo-mark" aria-hidden="true"></span>
+      <span class="logo-text">Active <span>Planet</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="ai-consulting.html">AI help</a></li>
+        <li><a href="web-design.html">Websites</a></li>
+        <li><a href="insights/index.html">Insights</a></li>
+        <li><a href="astronomy.html" aria-current="page">Astronomy</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<header class="page-head banner"><div class="wrap">
+  <canvas class="globe mini" id="globe" role="img" aria-label="The Earth turning in space" hidden></canvas>
+  <h1>Astrology: today's reading and your birth chart</h1>
+  <p class="lede">See what astrology traditionally says about today for each sign, then draw a chart for any birth date, next to where the planets really are.</p>
+</div></header>
+<section class="block alt"><div class="wrap chart">
+  <p class="breadcrumb"><a href="astronomy.html">&larr; Back to Astronomy</a> &middot; <a href="#birth">Birth chart</a> &middot; <a href="flying-star.html">Chinese zodiac and Flying Star</a></p>
+  <noscript><p class="note">This page needs JavaScript to draw the chart.</p></noscript>
+  <section id="today" aria-labelledby="today-title">
+    <h2 id="today-title">Today's reading</h2>
+    <div class="sky-panel">
+      <h3 id="daily-date"></h3>
+      <p class="muted">Pick your sign. Readings are worked out from where the planets are today, using traditional meanings.</p>
+      <div class="chips" id="daily-signs" role="group" aria-label="Pick a sign"></div>
+      <p class="muted" id="daily-moon"></p>
+      <div class="chart-actions"><button type="button" class="plain" id="daily-all"></button></div>
+    </div>
+    <div class="areas" id="daily-cards" aria-live="polite"></div>
+    <div class="sky-panel">
+      <h2>How it works: the reading and the real sky</h2>
+      <p>The planet positions are real. The meanings are tradition: each sign gets the areas of life the planets pass through, counted from that sign. Controlled tests haven't reliably shown that astrology describes people or predicts days.</p>
+      <p id="daily-count"></p>
+      <details><summary>Compare the signs with the real constellations</summary>
+        <table id="daily-sky"></table>
+        <p class="muted">The signs are tied to the seasons, not the stars. Earth's axis wobbles slowly, so the constellations have drifted about one sign away since the zodiac was set. Astrologers know this, and most Western ones use the seasons on purpose.</p>
+      </details>
+    </div>
+  </section>
+  <h2 class="part" id="birth">Your birth chart</h2>
+  <p class="sky-panel privacy"><strong>Nothing you type is saved or sent anywhere.</strong> The chart is worked out inside this browser tab. There are no accounts, cookies or trackers, and the details are gone when you close or reload the page.</p>
+
+  <form class="sky-panel" id="form" autocomplete="off" novalidate>
+    <div class="fields">
+      <div><label for="first">First name</label><input id="first" type="text"></div>
+      <div><label for="last">Last name</label><input id="last" type="text"></div>
+      <div><label for="date">Date of birth</label><input id="date" type="date" min="1900-01-01"></div>
+      <div>
+        <label for="time">Time of birth</label><input id="time" type="text" placeholder="hh:mm AM/PM" maxlength="12" autocapitalize="characters" spellcheck="false" aria-describedby="time-help">
+        <p class="muted hint" id="time-help">For example, 07:30 PM</p>
+        <label class="check"><input id="unknown" type="checkbox"> Time unknown</label>
+      </div>
+      <div class="wide" id="city-row">
+        <label for="place">Place of birth (city, province or state)</label>
+        <input id="place" type="text" list="places" placeholder="Edmonton, AB"><datalist id="places"></datalist>
+      </div>
+      <div class="wide">
+        <label class="check check-first"><input id="use-manual" type="checkbox"> My place isn't listed, enter latitude and longitude</label>
+        <div class="manual" id="manual" hidden>
+          <div><label for="lat">Latitude (south is minus)</label><input id="lat" type="number" step="any" min="-90" max="90" placeholder="53.546"></div>
+          <div><label for="lon">Longitude (west is minus)</label><input id="lon" type="number" step="any" min="-180" max="180" placeholder="-113.494"></div>
+          <div><label for="tz">Time zone</label><select id="tz"></select></div>
+        </div>
+      </div>
+    </div>
+    <div class="chart-actions"><button type="submit">Draw chart</button><button type="button" class="plain" id="clear">Clear</button></div>
+    <p id="error" role="alert"></p>
+  </form>
+
+  <section id="output" hidden aria-live="polite">
+    <div class="sky-panel">
+      <h2 id="title" tabindex="-1"></h2>
+      <p class="muted" id="details"></p>
+      <p class="gap"><a href="#reading">Go to the reading</a> &middot; <a href="#motion">See the planets move</a> &middot; <a href="#next">Try the Chinese zodiac and Flying Star</a></p>
+      <div id="flags"></div>
+    </div>
+    <div class="result">
+      <div class="sky-panel"><p class="muted">Point at any symbol, or tap it, to see what it means.</p><div id="wheel-box"><div id="wheel"></div><div id="tip" role="status" hidden></div></div><div class="legend" id="legend"></div></div>
+      <div>
+        <div class="sky-panel"><h3>Planets</h3><table id="planets"></table></div>
+        <div class="sky-panel" id="house-card"><h3 id="house-title"></h3><table id="houses"></table></div>
+        <div class="sky-panel"><h3>Aspects</h3><table id="aspects"></table></div>
+      </div>
+    </div>
+    <section id="reading" aria-labelledby="reading-title">
+      <div class="sky-panel">
+        <h2 id="reading-title">Reading</h2>
+        <p class="chart-label"><strong>This is what astrology traditionally says, not scientific findings.</strong> Controlled tests haven't reliably shown that birth charts describe people. Read it for interest, not for decisions about health, money or relationships.</p>
+        <h3>Summary</h3>
+        <dl id="summary"></dl>
+      </div>
+      <h2 id="areas-title"></h2>
+      <p class="muted" id="areas-note"></p>
+      <div class="areas" id="areas"></div>
+    </section>
+    <section class="sky-panel" id="motion" aria-labelledby="motion-title">
+      <h2 id="motion-title">The planets in motion</h2>
+      <p class="muted" id="sky-help"></p>
+      <div class="sky-controls" role="radiogroup" aria-label="View">
+        <label><input type="radio" name="sky-view" value="sun" checked> Around the Sun</label>
+        <label><input type="radio" name="sky-view" value="earth"> From Earth</label>
+        <button type="button" class="plain" id="sky-in" aria-label="Zoom in">+</button>
+        <button type="button" class="plain" id="sky-out" aria-label="Zoom out">&minus;</button>
+        <button type="button" class="plain" id="sky-reset">Reset view</button>
+      </div>
+      <canvas id="sky" tabindex="0" role="img" aria-label="Map of the planets. Arrow keys turn it, plus and minus zoom. Alignments are listed below."></canvas>
+      <p class="muted">Drag to turn. Click the picture, then scroll to zoom, or use the buttons.</p>
+      <p id="sky-date"></p>
+      <input id="sky-time" type="range" step="1" aria-label="Date shown">
+      <div class="sky-ends muted"><span id="sky-from"></span><span id="sky-to"></span></div>
+      <div class="sky-controls">
+        <button type="button" class="main" id="sky-rewind">&#9664; Rewind</button>
+        <button type="button" class="main" id="sky-play">Play &#9654;</button>
+        <label>Speed <select id="sky-speed"><option value="1">1 day a second</option><option value="7">1 week a second</option><option value="30.4375" selected>1 month a second</option><option value="91.3125">3 months a second</option><option value="365.25">1 year a second</option></select></label>
+        <button type="button" class="plain" id="sky-today">Today</button>
+        <button type="button" class="plain" id="sky-birth">Birth date</button>
+      </div>
+      <div class="sky-controls">
+        <button type="button" class="plain" data-step="-365.25">&minus;1 year</button>
+        <button type="button" class="plain" data-step="-1">&minus;1 day</button>
+        <button type="button" class="plain" data-step="1">+1 day</button>
+        <button type="button" class="plain" data-step="365.25">+1 year</button>
+        <label>Slider covers <select id="sky-range"><option value="life">birth to 10 years from now</option><option value="1">1 year each side</option><option value="10">10 years each side</option><option value="100">100 years each side</option></select></label>
+      </div>
+      <div class="sky-controls">
+        <label><input type="checkbox" id="sky-lines" checked> Show alignments</label>
+        <label><input type="checkbox" id="sky-real"> True distances</label>
+        <label id="sky-path-row">Show the path of <select id="sky-path"><option>Jupiter</option><option>Mars</option><option>Mercury</option><option>Venus</option><option>Saturn</option><option>Uranus</option><option>Neptune</option><option>Pluto</option><option value="all">all planets</option><option value="">none</option></select></label>
+      </div>
+      <h3 class="gap-top">Alignments as seen from Earth</h3>
+      <p class="muted">Planets within 8&deg; of the same direction (gold lines) or of opposite directions (red dashed lines).</p>
+      <ul id="sky-aligned"></ul>
+      <p class="muted" id="sky-back"></p>
+      <p class="muted">Directions are real. Distances are squeezed so the inner planets can be seen, unless you tick "True distances". Planet sizes are never to scale. The Moon appears only in the Earth view, and is left out while playing faster than a week a second, because it circles Earth every month. While playing, the date and list update once a second so you can read them; press Pause for the exact day.</p>
+    </section>
+    <section class="sky-panel" id="next" aria-labelledby="next-title">
+      <h2 id="next-title">Next: try the Chinese zodiac and Flying Star</h2>
+      <p>The Eastern traditions, from the same birth date. It carries over to give your zodiac animal and your Nine Star Ki number. Add your home's direction and move-in year for a Flying Star reading, or leave them blank.</p>
+      <form id="next-form" autocomplete="off" novalidate>
+        <div class="fields gap">
+          <div><label for="next-facing">Your home faces</label><select id="next-facing"><option value="">Not sure yet</option><option value="0">North</option><option value="45">Northeast</option><option value="90">East</option><option value="135">Southeast</option><option value="180">South</option><option value="225">Southwest</option><option value="270">West</option><option value="315">Northwest</option></select></div>
+          <div><label for="next-year">Year you moved in</label><input id="next-year" type="number" min="1864" step="1" inputmode="numeric" placeholder="2011"></div>
+        </div>
+        <p class="muted hint">You can fine-tune the direction on the next page. Your answers pass to it inside this browser tab and are erased from the hand-over as soon as it opens.</p>
+        <div class="chart-actions"><button type="submit">Show my Eastern readings</button></div>
+        <p id="next-error" class="error" role="alert"></p>
+      </form>
+    </section>
+    <p class="note">Tropical zodiac (signs tied to the seasons, not the constellations). Aspect orbs: conjunction and opposition 8&deg;, trine and square 7&deg;, sextile 5&deg;. Daylight time comes from your browser's time zone history. Before the 1970s some towns kept their own rules, so check the UTC offset above if the birth was near a change. Positions by <a href="https://github.com/cosinekitty/astronomy" rel="noreferrer">Astronomy Engine</a> (MIT).</p>
+  </section>
+</div></section>
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>© 2026 Active Planet</span>
+    <span><a href="mailto:info@activeplanet.ca">info@activeplanet.ca</a> · <a href="projects/index.html">Projects &amp; experiments</a></span>
+    <span class="footer-credit">Earth imagery: NASA Earth Observatory</span>
+  </div>
+</footer>
+<script src="js/stars.js?v=20261225a"></script>
+<script type="module" src="js/globe3d.js?v=20261225a"></script>
+<script nomodule src="js/globe.js?v=20261225a" defer></script>
+<script src="js/logo.js"></script>
+<script src="js/vendor/astronomy-engine/astronomy-engine-2.1.19.min.js"></script>
+<script src="js/astrology/places.js?v=20261227a"></script>
+<script src="js/astrology/chart-core.js?v=20261227a"></script>
+<script src="js/astrology/reading.js?v=20261227a"></script>
+<script src="js/astrology/sky-view.js?v=20261227a"></script>
+<script src="js/astrology/page.js?v=20261227c"></script>
+<script src="js/real-sky.js?v=20261227b"></script>
+<script src="js/astrology/daily-meanings.js?v=20261227b"></script>
+<script src="js/astrology/daily.js?v=20261227b"></script>
+</body>
+</html>

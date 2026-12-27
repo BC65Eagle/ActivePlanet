@@ -1,0 +1,60 @@
+/* Astrology page (astrology.html). Panels, canvas and controls come from the Astronomy page styles in style.css */
+.chart [hidden] { display: none !important; }
+.chart section:not(.sky-panel) { padding: 0; }
+.chart .sky-panel { margin-bottom: 1.25rem; }
+.chart .sky-panel a { color: var(--sky); }
+.chart .sky-panel h2 { margin: 0 0 0.25rem; font-size: 1.3rem; }
+.chart .sky-panel h3, .chart .sky-panel h4 { color: var(--white); }
+.chart .sky-panel h3 { font-size: 1.05rem; margin-bottom: 0.5rem; }
+.chart .sky-panel h3.gap-top { margin: 1.25rem 0 0.2rem; }
+.chart .muted { color: var(--muted); font-size: 0.9rem; }
+.chart .sky-panel .muted { color: #a9bdd6; }
+.chart .gap { margin-top: 0.5rem; }
+.chart .privacy { border-left: 4px solid var(--green); }
+
+.chart .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.chart .wide { grid-column: 1 / -1; }
+.chart form label { display: block; font-size: 0.9rem; margin-bottom: 0.25rem; }
+.chart form input:not([type=checkbox]), .chart form select { width: 100%; font: inherit; color: #e6edf3; background: #050d1d; border: 1px solid #5b769f; border-radius: 8px; padding: 0.55rem 0.7rem; color-scheme: dark; }
+.chart form .check { display: flex; align-items: center; gap: 0.5rem; margin: 0.5rem 0 0; cursor: pointer; }
+.chart form .check-first { margin: 0 0 0.6rem; }
+.chart form .check input { width: 17px; height: 17px; accent-color: var(--green); }
+.chart .manual { display: grid; grid-template-columns: 1fr 1fr 2fr; gap: 0.75rem; }
+.chart-actions { display: flex; gap: 0.7rem; margin-top: 1.2rem; }
+.chart-actions button { font: inherit; font-weight: 700; padding: 0.6rem 1.4rem; border-radius: 999px; cursor: pointer; border: 1px solid var(--green); background: var(--green); color: var(--navy); }
+.chart-actions button.plain { background: var(--navy-soft); border-color: #40587c; color: var(--white); }
+.chart #error, .chart .error { color: #ff9b8e; margin-top: 0.75rem; }
+.chart .flag { background: #2d2000; border: 1px solid #9e6a03; border-radius: 8px; padding: 0.6rem 0.9rem; margin-top: 0.75rem; font-size: 0.92rem; }
+.chart-label { border-left: 3px solid #d29922; padding-left: 0.75rem; margin: 0.5rem 0 1.1rem; font-size: 0.95rem; }
+
+.chart .result { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+.chart svg { width: 100%; height: auto; display: block; font-family: 'Segoe UI Symbol', 'Apple Symbols', 'Noto Sans Symbols2', 'Noto Sans Symbols', sans-serif; }
+.chart table { width: 100%; border-collapse: collapse; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+.chart th { text-align: left; color: #a9bdd6; font-weight: 600; font-size: 0.8rem; }
+.chart th, .chart td { padding: 0.4rem 0.5rem 0.4rem 0; border-bottom: 1px solid #2a4162; }
+.chart .legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; margin-top: 0.6rem; font-size: 0.85rem; color: #a9bdd6; }
+.chart .legend svg { width: 26px; height: 8px; display: inline-block; margin-right: 5px; vertical-align: middle; }
+
+#wheel-box { position: relative; margin-top: 0.5rem; }
+#wheel [data-tip] { cursor: help; }
+#wheel .on line { stroke-width: 3.5; opacity: 1; }
+#wheel .on text { fill: #fff; }
+#wheel .on .area-hit { fill: rgba(91, 184, 245, 0.14); }
+#tip { position: absolute; z-index: 2; width: max-content; max-width: min(280px, 90%); background: #1c3557; border: 1px solid var(--sky); border-radius: 8px; padding: 0.55rem 0.75rem; font-size: 0.88rem; pointer-events: none; box-shadow: 0 6px 20px #000a; }
+#tip strong { display: block; margin-bottom: 2px; }
+
+.chart dl { display: grid; gap: 0.75rem; }
+.chart dt { font-weight: 700; }
+.chart dd, .chart .area p, .chart .area li { color: #d3deeb; font-size: 0.95rem; }
+#areas-title { margin-top: 2rem; }
+#areas-note { margin: 0.2rem 0 1rem; }
+.chart .areas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.chart .area { margin: 0; }
+.chart .sky-panel.area h3 { margin-bottom: 0.1rem; }
+.chart .area h4 { font-size: 0.98rem; margin: 0.9rem 0 0.1rem; }
+.chart .area p, .chart .area p + p { margin: 0 0 0.4rem; }
+.chart .area ul { margin: 0.25rem 0 0 1.1rem; }
+.chart #motion { margin-top: 1.25rem; }
+@media (max-width: 800px) { .chart .areas, .chart .result { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 700px) { .chart section { scroll-margin-top: 145px; } }
+@media (max-width: 560px) { .chart .fields, .chart .manual { grid-template-columns: 1fr; } }

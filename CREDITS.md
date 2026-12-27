@@ -28,7 +28,7 @@ Every page footer carries the line "Earth imagery: NASA Earth Observatory".
 
 ## Astronomy Engine
 
-Positions and season dates on the Astronomy and Earth, Moon and Sun pages come from [Astronomy Engine](https://github.com/cosinekitty/astronomy) 2.1.19 by Don Cross, MIT licence. The licence text is at the top of `js/vendor/astronomy-engine/astronomy-engine-2.1.19.min.js`.
+Positions and season dates on the Astronomy, Astrology, Flying Star, and Earth, Moon and Sun pages come from [Astronomy Engine](https://github.com/cosinekitty/astronomy) 2.1.19 by Don Cross, MIT licence. The licence text is at the top of `js/vendor/astronomy-engine/astronomy-engine-2.1.19.min.js`.
 
 ## Three.js
 

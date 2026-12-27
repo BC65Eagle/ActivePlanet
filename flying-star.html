@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The browser itself blocks this page from connecting to anywhere else or submitting anything -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Chinese Zodiac, Nine Star Ki and Flying Star | Active Planet</title>
+<meta name="description" content="Find your Chinese or Vietnamese zodiac animal and your Nine Star Ki number, and read your home with Flying Star. See what tradition says, next to the real sky.">
+<link rel="canonical" href="https://activeplanet.ca/flying-star.html">
+<meta property="og:title" content="Chinese Zodiac, Nine Star Ki and Flying Star | Active Planet">
+<meta property="og:description" content="Find your Chinese or Vietnamese zodiac animal and your Nine Star Ki number, and read your home with Flying Star. See what tradition says, next to the real sky.">
+<meta property="og:url" content="https://activeplanet.ca/flying-star.html">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="css/style.css?v=20261225a">
+<link rel="stylesheet" href="css/astrology.css?v=20261227b">
+<link rel="stylesheet" href="css/flying-star.css?v=20261227d">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="index.html" aria-label="Active Planet home">
+      <span class="logo-mark" aria-hidden="true"></span>
+      <span class="logo-text">Active <span>Planet</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="ai-consulting.html">AI help</a></li>
+        <li><a href="web-design.html">Websites</a></li>
+        <li><a href="insights/index.html">Insights</a></li>
+        <li><a href="astronomy.html" aria-current="page">Astronomy</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<header class="page-head banner"><div class="wrap">
+  <canvas class="globe mini" id="globe" role="img" aria-label="The Earth turning in space" hidden></canvas>
+  <h1>Chinese Zodiac, Nine Star Ki and Flying Star</h1>
+  <p class="lede">Three Eastern traditions: two read a person from a birth date, one reads a home. See what each says, next to the real sky.</p>
+</div></header>
+<section class="block alt"><div class="wrap chart">
+  <p class="breadcrumb"><a href="astronomy.html">&larr; Back to Astronomy</a> &middot; <a href="astrology.html">Astrology</a></p>
+  <noscript><p class="note">This page needs JavaScript to work out the stars.</p></noscript>
+
+  <section class="sky-panel" id="find" aria-labelledby="find-title">
+    <h2 id="find-title">Find my home's direction</h2>
+    <p class="muted">Not sure which way your home faces? Check it with your phone instead of guessing.</p>
+    <ol class="how">
+      <li>Open this page on your phone and stand just outside your front door, with your back to the home.</li>
+      <li>Step a few paces from metal doors, railings and cars. Take off any magnetic case.</li>
+      <li>Press Start, then hold the phone flat with its top edge pointing straight away from the home.</li>
+      <li>When the number settles, press Save. Take three readings, moving a step or two each time.</li>
+    </ol>
+    <p class="muted hint">If your door is on the side, face the way the front of the building faces instead.</p>
+    <div class="compass-row">
+      <div>
+        <svg id="live-compass" viewBox="0 0 200 200" role="img" aria-label="Live compass. The direction the phone points is at the top."></svg>
+        <p id="live-reading" class="reading">No reading yet</p>
+      </div>
+      <div>
+        <div class="chart-actions wrap-row">
+          <button type="button" id="phone">Start compass</button>
+          <button type="button" id="save-reading" hidden>Save this reading</button>
+          <button type="button" class="plain" id="clear-readings" hidden>Start over</button>
+        </div>
+        <p id="phone-help" class="hint" role="status"></p>
+        <ol id="readings" class="how"></ol>
+        <p id="reading-result" role="status"></p>
+        <div class="chart-actions"><button type="button" id="use-reading" hidden>Use this direction</button></div>
+      </div>
+    </div>
+    <p class="muted hint">On a computer, or with no compass? <a href="#home">Set the direction by hand</a>.</p>
+  </section>
+
+  <div class="sky-panel">
+    <h2>Which one is which?</h2>
+    <div class="two three">
+      <div><h3>The Chinese zodiac reads a person</h3><p>It uses the lunar year you were born in to give you one of 12 animals and one of 5 elements.</p><p><a href="#person">Find your animal</a></p></div>
+      <div><h3>Nine Star Ki reads a person too</h3><p>It uses your birth year, and month, to give you a star from 1 to 9. Michio Kushi taught this version in the West.</p><p><a href="#person">Find your star</a></p></div>
+      <div><h3>Flying Star reads a home</h3><p>It uses the direction a building faces and when you moved in. Your birth date plays no part. It is a branch of Chinese feng shui.</p><p><a href="#home">Read your home</a></p></div>
+    </div>
+    <p class="chart-label"><strong>These are traditional systems to compare, not proven ones.</strong> We know of no good evidence that zodiac animals or star numbers predict anything. Read them for interest, not for decisions about health, money or moving house.</p>
+    <p class="muted">Nothing you type is saved on a server or sent anywhere. It is all worked out in this browser tab.</p>
+  </div>
+
+  <section id="person" aria-labelledby="person-title">
+    <h2 id="person-title">You: your animal and your star</h2>
+    <form class="sky-panel" id="ki-form" autocomplete="off" novalidate>
+      <label for="ki-date">Date of birth</label><input id="ki-date" type="date" min="1900-01-01">
+      <p class="muted hint">One date gives both readings. The day matters because neither year starts on January 1: the zodiac year starts at Lunar New Year, in January or February, and the star year starts about February 4.</p>
+      <div class="chart-actions"><button type="submit">Find my animal and star</button></div>
+      <p id="ki-error" class="error" role="alert"></p>
+    </form>
+    <div id="ki-output" hidden>
+      <p class="breadcrumb"><a href="#zodiac">Your animal</a> &middot; <a href="#nine-star">Your star</a></p>
+      <div class="sky-panel" id="zodiac">
+        <h2 class="zodiac-head"><span id="zodiac-icon" aria-hidden="true"></span> <span id="zodiac-title" aria-live="polite"></span></h2>
+        <div class="chips" id="zodiac-kind" role="group" aria-label="Zodiac version"></div>
+        <p class="muted" id="zodiac-dates"></p>
+        <div id="zodiac-flags"></div>
+        <dl id="zodiac-about"></dl>
+        <h3 class="gap-top">Who you pair well with</h3>
+        <dl id="zodiac-pairs"></dl>
+        <h3 class="gap-top">The year ahead</h3>
+        <div class="two" id="zodiac-years"></div>
+        <p class="flag">Test it yourself: read two or three other animals before deciding how well yours fits. Everyone in your school year shares one of the same two animals.</p>
+        <p class="muted">The Vietnamese zodiac has the Cat in place of the Rabbit and the Buffalo in place of the Ox. Vietnam has also used its own calendar since 1968, so T&#7871;t sometimes falls on a different day. The South kept the older calendar until after 1975.</p>
+      </div>
+      <div class="sky-panel">
+        <h2>How it works: your animal and the real sky</h2>
+        <p>The calendar is real astronomy. Lunar New Year falls on a new Moon, usually the second one after the December solstice, and this page works it out from the actual Sun and Moon.</p>
+        <p>The animal is counting: 12 animals in a fixed order, one a year. The cycle of 12 is often linked with Jupiter, which takes about 11.9 years to go around the Sun. That is close to 12 but not equal, so the two slowly drift apart. No planet's position is used to pick your animal.</p>
+        <table id="zodiac-sky"></table>
+      </div>
+      <div class="sky-panel" id="nine-star">
+        <h2 id="ki-title"></h2>
+        <div id="ki-flags"></div>
+        <dl id="ki-stars"></dl>
+        <h3 class="gap-top">Where your star sits</h3>
+        <p class="muted">Each year every star moves one place. The place it lands in is said to colour the year.</p>
+        <div class="two" id="ki-years"></div>
+        <p class="flag" id="ki-check"></p>
+      </div>
+      <div class="sky-panel">
+        <h2>How it works: your star and the real sky</h2>
+        <p>The main star is simple counting. The numbers run backward from 9 to 1 and start again, one per year, so everyone born in the same star year shares it. No planet is involved.</p>
+        <p id="ki-contrast"></p>
+        <table id="ki-sky"></table>
+      </div>
+    </div>
+  </section>
+
+  <section id="home" aria-labelledby="home-heading">
+    <h2 id="home-heading">Flying Star: your home</h2>
+    <form class="sky-panel" id="home-form" autocomplete="off" novalidate>
+      <h3>Which way does the home face?</h3>
+      <p class="muted">Stand at the front looking straight out. That is usually the street side or the side with the most windows and light. Feng shui uses a magnetic compass. Directions read from a map use true north, which can differ by 10&deg; or more in parts of Canada.</p>
+      <div class="compass-row">
+        <svg id="compass" viewBox="0 0 200 200" role="img" aria-label="Compass dial. Set the direction with the buttons, slider or number."></svg>
+        <div>
+          <p id="facing-name" aria-live="polite"></p>
+          <div class="chips" id="facing-buttons" role="group" aria-label="Pick a direction"></div>
+          <label for="facing-slide">Fine-tune</label><input id="facing-slide" type="range" min="0" max="359" step="1">
+          <label for="facing">Degrees (0 is north, 90 is east)</label><input id="facing" type="number" min="0" max="359" step="1" inputmode="numeric">
+          <p class="muted hint">A guess? <a href="#find">Check it with your phone's compass</a>.</p>
+        </div>
+      </div>
+      <h3 class="gap-top">When did you move in?</h3>
+      <label for="move-year">Year you moved in</label><input id="move-year" type="number" min="1864" step="1" inputmode="numeric" placeholder="2011">
+      <p class="muted hint">Schools differ. Some use the year the home was built, and many say a major renovation resets it. Try both and see if the reading changes.</p>
+      <div class="chart-actions"><button type="submit">Read my home</button></div>
+      <p id="home-error" class="error" role="alert"></p>
+    </form>
+    <div id="home-output" hidden>
+      <div class="sky-panel">
+        <h2 id="home-title"></h2>
+        <p class="muted" id="home-details"></p>
+        <div id="home-flags"></div>
+        <p class="gap" id="home-pattern"></p>
+        <div class="lo-shu" id="home-grid" role="img"></div>
+        <p class="muted key">South is at the top, as these charts are drawn. In each square the large number is the star of the home's period. <span class="mountain">Left is the back (mountain) star</span>, said to affect people and health. <span class="water">Right is the front (water) star</span>, said to affect money and activity. The small line is this year's visiting star.</p>
+      </div>
+      <h2>Square by square</h2>
+      <div class="areas" id="home-squares"></div>
+    </div>
+    <div class="sky-panel">
+      <h2>How it works: the home reading and the real sky</h2>
+      <p id="period-now"></p>
+      <p>The chart is built in three layers. The period's star goes in the centre and the rest follow a fixed path around the 3x3 Lo Shu square. Then the stars that land at the back and front of the home each start a layer of their own.</p>
+      <p>Despite the name, nothing in it flies overhead. The nine stars are traditionally linked with the Big Dipper, but the reading is arithmetic on a date and a compass direction. The planets below play no part, and only the Sun matters, because its position marks the start of the star year around February 4.</p>
+      <table id="home-sky"></table>
+    </div>
+  </section>
+  <p class="note">Star years turn when the Sun reaches 315&deg; along the zodiac, about February 4. Facing directions use the 24 traditional segments of 15&deg; each, without the replacement-star method some schools use near the lines. Meanings are written for this site from the common traditional ones, and teachers differ. Sun and planet positions by <a href="https://github.com/cosinekitty/astronomy" rel="noreferrer">Astronomy Engine</a> (MIT).</p>
+</div></section>
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>© 2026 Active Planet</span>
+    <span><a href="mailto:info@activeplanet.ca">info@activeplanet.ca</a> · <a href="projects/index.html">Projects &amp; experiments</a></span>
+    <span class="footer-credit">Earth imagery: NASA Earth Observatory</span>
+  </div>
+</footer>
+<script src="js/stars.js?v=20261225a"></script>
+<script type="module" src="js/globe3d.js?v=20261225a"></script>
+<script nomodule src="js/globe.js?v=20261225a" defer></script>
+<script src="js/logo.js"></script>
+<script src="js/vendor/astronomy-engine/astronomy-engine-2.1.19.min.js"></script>
+<script src="js/real-sky.js?v=20261227b"></script>
+<script src="js/flying-star/meanings.js?v=20261227b"></script>
+<script src="js/flying-star/core.js?v=20261227b"></script>
+<script src="js/flying-star/zodiac-meanings.js?v=20261227d"></script>
+<script src="js/flying-star/zodiac.js?v=20261227d"></script>
+<script src="js/flying-star/page.js?v=20261227d"></script>
+</body>
+</html>
