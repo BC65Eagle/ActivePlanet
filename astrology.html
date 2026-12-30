@@ -13,7 +13,7 @@
 <meta property="og:description" content="Today's reading for all 12 signs from the real planet positions, and a birth chart from a date, time and place. Worked out in your browser; nothing is saved or sent.">
 <meta property="og:url" content="https://activeplanet.ca/astrology.html">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="css/style.css?v=20261225a">
+<link rel="stylesheet" href="css/style.css?v=20261227g">
 <link rel="stylesheet" href="css/astrology.css?v=20261227b">
 <link rel="stylesheet" href="css/flying-star.css?v=20261227e">
 </head>
@@ -31,7 +31,14 @@
         <li><a href="ai-consulting.html">AI help</a></li>
         <li><a href="web-design.html">Websites</a></li>
         <li><a href="insights/index.html">Insights</a></li>
-        <li><a href="astronomy.html" aria-current="page">Astronomy</a></li>
+        <li class="topics here">
+          <button type="button" aria-expanded="false" aria-controls="topics-menu">Topics</button>
+          <ul id="topics-menu">
+            <li><a href="astronomy.html">Astronomy</a></li>
+            <li><a href="astrology.html" aria-current="page">Astrology</a></li>
+            <li><a href="weather.html">Weather</a></li>
+          </ul>
+        </li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </nav>
@@ -84,13 +91,13 @@
       </div>
       <div class="wide" id="city-row">
         <label for="place">Place of birth (city, province or state)</label>
-        <input id="place" type="text" list="places" placeholder="Edmonton, AB"><datalist id="places"></datalist>
+        <input id="place" type="text" list="places" placeholder="New York, NY"><datalist id="places"></datalist>
       </div>
       <div class="wide">
         <label class="check check-first"><input id="use-manual" type="checkbox"> My place isn't listed, enter latitude and longitude</label>
         <div class="manual" id="manual" hidden>
-          <div><label for="lat">Latitude (south is minus)</label><input id="lat" type="number" step="any" min="-90" max="90" placeholder="53.546"></div>
-          <div><label for="lon">Longitude (west is minus)</label><input id="lon" type="number" step="any" min="-180" max="180" placeholder="-113.494"></div>
+          <div><label for="lat">Latitude (south is minus)</label><input id="lat" type="number" step="any" min="-90" max="90" placeholder="40.713"></div>
+          <div><label for="lon">Longitude (west is minus)</label><input id="lon" type="number" step="any" min="-180" max="180" placeholder="-74.006"></div>
           <div><label for="tz">Time zone</label><select id="tz"></select></div>
         </div>
       </div>
@@ -195,13 +202,14 @@
 <script type="module" src="js/globe3d.js?v=20261225a"></script>
 <script nomodule src="js/globe.js?v=20261225a" defer></script>
 <script src="js/logo.js"></script>
+<script src="js/menu.js?v=20261227g"></script>
 <script src="js/vendor/astronomy-engine/astronomy-engine-2.1.19.min.js"></script>
-<script src="js/astrology/places.js?v=20261227a"></script>
+<script src="js/astrology/places.js?v=20261227h"></script>
 <script src="js/astrology/chart-core.js?v=20261227a"></script>
 <script src="js/astrology/reading.js?v=20261227a"></script>
 <script src="js/astrology/sky-view.js?v=20261227a"></script>
 <script src="js/typed-fields.js?v=20261227e"></script>
-<script src="js/astrology/page.js?v=20261227e"></script>
+<script src="js/astrology/page.js?v=20261227h"></script>
 <script src="js/real-sky.js?v=20261227b"></script>
 <script src="js/astrology/daily-meanings.js?v=20261227b"></script>
 <script src="js/astrology/daily.js?v=20261227e"></script>

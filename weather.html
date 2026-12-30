@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The browser itself blocks this page from connecting to anywhere else or submitting anything -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Weather: how we know about the past | Active Planet</title>
+<meta name="description" content="How scientists know about past weather, stepping back from weather stations to ship logbooks, tree rings and ice cores.">
+<link rel="canonical" href="https://activeplanet.ca/weather.html">
+<meta property="og:title" content="Weather: how we know about the past | Active Planet">
+<meta property="og:description" content="How scientists know about past weather, stepping back from weather stations to ship logbooks, tree rings and ice cores.">
+<meta property="og:url" content="https://activeplanet.ca/weather.html">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="css/style.css?v=20261227g">
+<link rel="stylesheet" href="css/weather.css?v=20261227g">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="index.html" aria-label="Active Planet home">
+      <span class="logo-mark" aria-hidden="true"></span>
+      <span class="logo-text">Active <span>Planet</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="ai-consulting.html">AI help</a></li>
+        <li><a href="web-design.html">Websites</a></li>
+        <li><a href="insights/index.html">Insights</a></li>
+        <li class="topics here">
+          <button type="button" aria-expanded="false" aria-controls="topics-menu">Topics</button>
+          <ul id="topics-menu">
+            <li><a href="astronomy.html">Astronomy</a></li>
+            <li><a href="astrology.html">Astrology</a></li>
+            <li><a href="weather.html" aria-current="page">Weather</a></li>
+          </ul>
+        </li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<header class="page-head banner"><div class="wrap">
+  <canvas class="globe mini" id="globe" role="img" aria-label="The Earth turning in space" hidden></canvas>
+  <h1>Weather: how we know about the past</h1>
+  <p class="lede">Thermometers only go back so far. Before them, the clues are in ship logbooks, tree rings and ancient ice.</p>
+</div></header>
+<section class="block"><div class="wrap">
+  <div class="reach">
+    <h2>How far back each record reaches</h2>
+    <ul>
+      <li><span class="label"><strong>Weather stations</strong><span>about 175 years in many places</span></span><span class="bar stations"></span></li>
+      <li><span class="label"><strong>Ship logbooks</strong><span>about 275 years</span></span><span class="bar ships"></span></li>
+      <li><span class="label"><strong>Tree rings</strong><span>more than 12,000 years</span></span><span class="bar trees"></span></li>
+      <li><span class="label"><strong>Ice cores</strong><span>about 800,000 years</span></span><span class="bar ice"></span></li>
+    </ul>
+    <p class="hint">The bars are squeezed to fit: each extra sixth of the width means ten times further back. Drawn to true scale, the first two would be too thin to see.</p>
+  </div>
+
+  <ol class="back-steps">
+    <li class="stations">
+      <p class="when">Back to about 1850 in many places</p>
+      <h2>Weather stations</h2>
+      <p>Someone reads a thermometer and a rain gauge at the same place, day after day. The longest near-worldwide records start around 1850, though many towns began later. A few places go back further: the longest, for central England, starts in 1659. So when the news says "the hottest July 1 on record", it means the hottest since that place's records began, not the hottest ever.</p>
+      <dl>
+        <div><dt>What it tells us</dt><dd>Daily temperature, rain and snow, measured directly.</dd></div>
+        <div><dt>Where it falls short</dt><dd>Stations move and cities grow around them. Scientists check for jumps that come from a move and not the weather.</dd></div>
+      </dl>
+    </li>
+    <li class="ships">
+      <p class="when">Back to about 1750</p>
+      <h2>Ship logbooks</h2>
+      <p>Officers wrote down the wind and weather as part of running the ship. A project called CLIWOC turned British, Dutch, French and Spanish logbooks from 1750 to 1850 into a database. Later logs, from the mid-1800s on, often add temperature, air pressure and sea ice. Volunteers with the Old Weather project have been typing those in by hand.</p>
+      <dl>
+        <div><dt>What it tells us</dt><dd>Wind strength and direction far out at sea, where there were no stations.</dd></div>
+        <div><dt>Where it falls short</dt><dd>The early logs are mostly wind described in words, with few instrument readings. In CLIWOC, the Pacific is thinly covered.</dd></div>
+      </dl>
+    </li>
+    <li class="trees">
+      <p class="when">Back more than 12,000 years</p>
+      <h2>Tree rings</h2>
+      <p>In places with seasons, most trees add one ring a year. A wide ring usually means a good growing year, and a narrow one a dry or cold year. By matching the pattern in living trees with older and older wood, scientists build one long calendar. The one for oak and pine in central Europe goes back about 12,460 years.</p>
+      <dl>
+        <div><dt>What it tells us</dt><dd>Which years were good or poor for growing, often to the exact year.</dd></div>
+        <div><dt>Where it falls short</dt><dd>It mostly records the growing season, only on land, and only where trees grow. Few places have wood going back this far.</dd></div>
+      </dl>
+    </li>
+    <li class="ice">
+      <p class="when">Back about 800,000 years</p>
+      <h2>Ice cores</h2>
+      <p>In Antarctica and Greenland, snow piles up and is pressed into ice, layer on layer. Drills bring it up as long cylinders. The bubbles hold samples of old air, and the make-up of the frozen water changes with temperature. Greenland's cores reach back about 123,000 years. Antarctica's reach about 800,000, and ice from a core finished in 2025 is thought to go back about 1.2 million.</p>
+      <dl>
+        <div><dt>What it tells us</dt><dd>Past temperature, plus the actual air of the time, including its carbon dioxide.</dd></div>
+        <div><dt>Where it falls short</dt><dd>It shows long stretches, not single days. Deep down, thousands of years can be squeezed into one metre of ice.</dd></div>
+      </dl>
+    </li>
+  </ol>
+</div></section>
+<section class="block alt"><div class="wrap">
+  <div class="weather-more">
+    <div class="panel">
+      <h2>How we know</h2>
+      <ul>
+        <li><strong>Measured or worked out?</strong> Stations measure the weather. Tree rings and ice are clues that have to be turned into a temperature, so those answers come with a range.</li>
+        <li><strong>The records overlap.</strong> Tree rings from the last century can be checked against thermometers from the same years. That shows how well a clue works before it is used for older times.</li>
+        <li><strong>Different clues are compared.</strong> When separate records from different places agree, scientists trust the result more.</li>
+        <li><strong>Further back means less detail.</strong> We go from days, to years, to centuries or more.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h2>Weather or climate?</h2>
+      <p>Weather is what happens today. Climate is what is usual for a place over many years, often averaged over 30.</p>
+      <p>One cold week in your town is weather. How often your town gets weeks like that, over decades, is climate.</p>
+    </div>
+  </div>
+</div></section>
+<section class="block"><div class="wrap">
+  <h2>Sources and further reading</h2>
+  <ul class="sources">
+    <li><a href="https://en.wikipedia.org/wiki/Old_Weather" rel="noreferrer">Old Weather</a> (Wikipedia): volunteers copying weather out of old ship logbooks</li>
+    <li><a href="https://en.wikipedia.org/wiki/CLIWOC" rel="noreferrer">CLIWOC</a> (Wikipedia): ship logbooks from 1750 to 1850</li>
+    <li><a href="https://www.ncei.noaa.gov/products/paleoclimatology" rel="noreferrer">NOAA paleoclimatology</a>: a large public archive of tree ring, ice core and other long climate records</li>
+  </ul>
+  <p class="note">This page uses no live data. Nothing is stored or sent. Ages are rounded.</p>
+</div></section>
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>© 2026 Active Planet</span>
+    <span><a href="mailto:info@activeplanet.ca">info@activeplanet.ca</a> · <a href="projects/index.html">Projects &amp; experiments</a></span>
+    <span class="footer-credit">Earth imagery: NASA Earth Observatory</span>
+  </div>
+</footer>
+<script src="js/stars.js?v=20261225a"></script>
+<script type="module" src="js/globe3d.js?v=20261225a"></script>
+<script nomodule src="js/globe.js?v=20261225a" defer></script>
+<script src="js/logo.js"></script>
+<script src="js/menu.js?v=20261227g"></script>
+</body>
+</html>

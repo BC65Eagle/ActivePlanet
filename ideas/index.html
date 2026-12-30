@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ideas — Active Planet</title>
   <meta name="robots" content="noindex, nofollow">
-  <link rel="stylesheet" href="../css/style.css?v=20261225a">
+  <link rel="stylesheet" href="../css/style.css?v=20261227g">
   <style>
     .idea-form { max-width: 40rem; display: grid; gap: 1.1rem; }
     .idea-form label { display: block; font-weight: 700; color: var(--navy); margin-bottom: 0.35rem; }
@@ -40,7 +40,14 @@
         <li><a href="../ai-consulting.html">AI help</a></li>
         <li><a href="../web-design.html">Websites</a></li>
         <li><a href="../insights/index.html">Insights</a></li>
-        <li><a href="../astronomy.html">Astronomy</a></li>
+        <li class="topics">
+          <button type="button" aria-expanded="false" aria-controls="topics-menu">Topics</button>
+          <ul id="topics-menu">
+            <li><a href="../astronomy.html">Astronomy</a></li>
+            <li><a href="../astrology.html">Astrology</a></li>
+            <li><a href="../weather.html">Weather</a></li>
+          </ul>
+        </li>
         <li><a href="../contact.html">Contact</a></li>
       </ul>
     </nav>
@@ -116,5 +123,6 @@
 
 <script src="../js/stars.js?v=20261225a"></script>
 <script src="../js/logo.js"></script>
+<script src="../js/menu.js?v=20261227g"></script>
 </body>
 </html>

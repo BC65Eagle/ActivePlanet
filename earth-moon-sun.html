@@ -12,7 +12,7 @@
 <meta property="og:description" content="Watch Earth go around the Sun and the Moon go around Earth, on any date, and see how a 23.4 degree tilt makes the solstices, equinoxes and seasons.">
 <meta property="og:url" content="https://activeplanet.ca/earth-moon-sun.html">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="css/style.css?v=20261225a">
+<link rel="stylesheet" href="css/style.css?v=20261227g">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -28,7 +28,14 @@
         <li><a href="ai-consulting.html">AI help</a></li>
         <li><a href="web-design.html">Websites</a></li>
         <li><a href="insights/index.html">Insights</a></li>
-        <li><a href="astronomy.html" aria-current="page">Astronomy</a></li>
+        <li class="topics here">
+          <button type="button" aria-expanded="false" aria-controls="topics-menu">Topics</button>
+          <ul id="topics-menu">
+            <li><a href="astronomy.html" aria-current="true">Astronomy</a></li>
+            <li><a href="astrology.html">Astrology</a></li>
+            <li><a href="weather.html">Weather</a></li>
+          </ul>
+        </li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </nav>
@@ -101,6 +108,7 @@
 <script type="module" src="js/globe3d.js?v=20261225a"></script>
 <script nomodule src="js/globe.js?v=20261225a" defer></script>
 <script src="js/logo.js"></script>
+<script src="js/menu.js?v=20261227g"></script>
 <script src="js/vendor/astronomy-engine/astronomy-engine-2.1.19.min.js"></script>
 <script src="js/earth.js?v=20261225d"></script>
 </body>

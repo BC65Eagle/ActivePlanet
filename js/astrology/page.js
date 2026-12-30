@@ -13,9 +13,8 @@ const pad = n => String(n).padStart(2, '0');
 const fixed = [];
 for (let m = -720; m <= 840; m += 30) fixed.push(`UTC${m < 0 ? '-' : '+'}${pad(Math.floor(Math.abs(m) / 60))}:${pad(Math.abs(m) % 60)}`);
 const group = (label, items) => { const g = document.createElement('optgroup'); g.label = label; g.append(...items.map(z => new Option(z.replace(/_/g, ' '), z))); return g; };
-$('tz').append(group('Fixed offset (no daylight time)', fixed), group('Zones with daylight time history', Intl.supportedValuesOf('timeZone')));
-$('tz').value = 'America/Edmonton';
-if (!$('tz').value) $('tz').selectedIndex = 0;
+$('tz').append(new Option('Choose a time zone', ''), group('Fixed offset (no daylight time)', fixed), group('Zones with daylight time history', Intl.supportedValuesOf('timeZone')));
+$('tz').value = '';
 
 const now = new Date();
 const todayIso = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
@@ -31,12 +30,13 @@ $('unknown').onchange = () => { if ($('unknown').checked) birthTime.clear(); };
 $('time').oninput = () => { if ($('time').value) $('unknown').checked = false; };
 $('time').onkeydown = e => { if (/^([0-9ap]|Arrow(Up|Down))$/i.test(e.key)) $('unknown').checked = false; };
 $('form').oninput = () => { Sky.stop(); $('output').hidden = true; $('error').textContent = ''; };   // never leave an old chart beside new details
-$('clear').onclick = () => { Sky.clear(); hideTip(); $('form').reset(); $('tz').value = 'America/Edmonton'; $('error').textContent = ''; $('output').hidden = true; ['title', 'details', 'flags', 'wheel', 'planets', 'houses', 'aspects', 'summary', 'areas'].forEach(id => $(id).replaceChildren()); syncForm(); $('first').focus(); };
+$('clear').onclick = () => { Sky.clear(); hideTip(); $('form').reset(); $('tz').value = ''; $('error').textContent = ''; $('output').hidden = true; ['title', 'details', 'flags', 'wheel', 'planets', 'houses', 'aspects', 'summary', 'areas'].forEach(id => $(id).replaceChildren()); syncForm(); $('first').focus(); };
 syncForm();
 
 function readPlace() {
   if ($('use-manual').checked) {
     if (!$('lat').value || !$('lon').value) throw 'Enter both latitude and longitude.';
+    if (!$('tz').value) throw 'Choose the time zone of the place of birth.';
     const p = { lat: +$('lat').value, lon: +$('lon').value, tz: $('tz').value, label: 'Entered location' };
     if (Math.abs(p.lat) > 90 || Math.abs(p.lon) > 180) throw 'Latitude runs from -90 to 90 and longitude from -180 to 180.';
     return p;
