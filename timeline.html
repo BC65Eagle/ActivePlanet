@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The browser itself blocks this page from connecting to anywhere else or submitting anything -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Timeline: everything on one line | Active Planet</title>
+<meta name="description" content="One line of years from the Big Bang to today, bringing together Earth, life, history, religion, culture, languages, science and technology.">
+<link rel="canonical" href="https://activeplanet.ca/timeline.html">
+<meta property="og:title" content="Timeline: everything on one line | Active Planet">
+<meta property="og:description" content="One line of years from the Big Bang to today, bringing together Earth, life, history, religion, culture, languages, science and technology.">
+<meta property="og:url" content="https://activeplanet.ca/timeline.html">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="css/style.css?v=20261231l">
+<link rel="stylesheet" href="css/weather.css?v=20261227g">
+<link rel="stylesheet" href="css/topics.css?v=20261231l">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="index.html" aria-label="Active Planet home">
+      <span class="logo-mark" aria-hidden="true"></span>
+      <span class="logo-text">Active <span>Planet</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="ai-consulting.html">AI help</a></li>
+        <li><a href="web-design.html">Websites</a></li>
+        <li><a href="insights/index.html">Insights</a></li>
+        <li class="topics here">
+          <button type="button" aria-expanded="false" aria-controls="topics-menu">Topics</button>
+          <ul id="topics-menu">
+            <li><a href="astronomy.html">Astronomy</a></li>
+            <li><a href="astrology.html">Astrology</a></li>
+            <li><a href="biographies.html">Biographies</a></li>
+            <li><a href="culture.html">Culture</a></li>
+            <li><a href="earth.html">Earth</a></li>
+            <li><a href="geography.html">Geography</a></li>
+            <li><a href="history.html">History</a></li>
+            <li><a href="languages.html">Languages</a></li>
+            <li><a href="mathematics.html">Mathematics</a></li>
+            <li><a href="philosophy.html">Philosophy</a></li>
+            <li><a href="religion.html">Religion</a></li>
+            <li><a href="science.html">Science</a></li>
+            <li><a href="technology.html">Technology</a></li>
+            <li><a href="timeline.html" aria-current="page">Timeline</a></li>
+            <li><a href="volcanoes.html">Volcanoes</a></li>
+            <li><a href="weather.html">Weather</a></li>
+            <li><a href="xylophones.html">Xylophones</a></li>
+          </ul>
+        </li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<header class="page-head banner"><div class="wrap">
+  <canvas class="globe mini" id="globe" role="img" aria-label="The Earth turning in space" hidden></canvas>
+  <h1>Timeline: everything on one line</h1>
+  <p class="lede">Every topic on a single line of years, from the Big Bang to today.</p>
+</div></header>
+<section class="block top"><div class="wrap">
+  <p class="flag-key"><mark class="unchecked">Yellow highlight</mark> marks dates, figures and claims we haven't checked against a source yet.</p>
+  <nav class="jump spaced" aria-label="On this page"><a href="#world-map">The world map through time</a><a href="#about">How to read the timeline</a><a href="#deep">Deep time</a><a href="#people">The first people</a><a href="#bronze">4000 to 1000 BC</a><a href="#iron">1000 to 1 BC</a><a href="#first">1 to 1000</a><a href="#middle">1000 to 1500</a><a href="#early">1500 to 1800</a><a href="#industrial">1800 to 1900</a><a href="#twentieth">1900 to 2000</a><a href="#today">2000 to today</a><a href="#explore">Explore more</a><a href="#more">Read more</a></nav>
+</div></section>
+<section class="block alt" id="world-map"><div class="wrap">
+  <h2>The world map through time</h2>
+  <p class="text">Watch countries and empires grow, shrink and disappear over more than 5,000 years. Press Play, drag the slider, or tap any coloured area to see who held it.</p>
+  <noscript><p class="note">The moving map needs JavaScript. The timeline itself is all below.</p></noscript>
+  <div class="sky-panel plate-panel" id="plate-panel">
+    <div class="sky-controls">
+      <label><input type="radio" name="sky-view" value="globe" checked> Globe</label>
+      <label><input type="radio" name="sky-view" value="flat"> Flat map</label>
+      <button type="button" id="sky-in" aria-label="Zoom in">+</button>
+      <button type="button" id="sky-out" aria-label="Zoom out">&minus;</button>
+      <button type="button" id="sky-reset">Reset view</button>
+    </div>
+    <div class="plate-stage">
+      <canvas id="sky" tabindex="0" role="img" aria-label="The Earth with countries and empires in colour for the year shown below. Arrow keys turn it, plus and minus zoom."></canvas>
+      <canvas id="plate-names" aria-hidden="true"></canvas>
+    </div>
+    <div>
+      <p id="sky-date"></p>
+      <p class="plate-story"><strong id="plate-title"></strong><br><span id="plate-words"></span></p>
+    </div>
+    <input id="sky-time" type="range" step="1" value="0" aria-label="Year">
+    <div class="sky-ends sky-muted"><span>3400 BC</span><span>2024</span></div>
+    <div class="sky-controls">
+      <button type="button" id="sky-rewind">&#9664; Back</button>
+      <button type="button" class="main" id="sky-play">Play &#9654;</button>
+      <button type="button" id="v-next">Next &#9654;</button>
+      <label>Speed <select id="sky-speed"><option value="1400">Slow</option><option value="700" selected>Medium</option><option value="350">Fast</option></select></label>
+      <label><input type="checkbox" id="plate-labels" checked> Names</label>
+    </div>
+    <p class="sky-muted">Jump to a moment:</p>
+    <div class="sky-controls">
+      <button type="button" data-year="-500" data-lon="50" data-lat="25">Persia, 500 BC</button>
+      <button type="button" data-year="-323" data-lon="50" data-lat="25">Alexander, 323 BC</button>
+      <button type="button" data-year="117" data-lon="60" data-lat="28">Rome and Han, 117</button>
+      <button type="button" data-year="476" data-lon="20" data-lat="35">Rome falls in the west, 476</button>
+      <button type="button" data-year="800" data-lon="40" data-lat="25">Caliphate, 800</button>
+      <button type="button" data-year="1279" data-lon="85" data-lat="35">Mongols, 1279</button>
+      <button type="button" data-year="1492" data-lon="-20" data-lat="15">1492</button>
+      <button type="button" data-year="1700" data-lon="20" data-lat="20">1700</button>
+      <button type="button" data-year="1812" data-lon="15" data-lat="35">Napoleon, 1812</button>
+      <button type="button" data-year="1914" data-lon="20" data-lat="20">1914</button>
+      <button type="button" data-year="1942" data-lon="90" data-lat="25">1942</button>
+      <button type="button" data-year="1960" data-lon="20" data-lat="5">New African countries, 1960</button>
+      <button type="button" data-year="1992" data-lon="60" data-lat="40">After the Soviet Union, 1992</button>
+      <button type="button" data-year="2024" data-lon="20" data-lat="20">2024</button>
+    </div>
+    <p class="sky-muted">Each step is 100 years at the start and 5 years near the end. An empire and its colonies share a colour. Land with no colour had people too, but no state that the map's source shows. That includes some times of civil war, such as Mexico from 1913 to 1919.</p>
+  </div>
+  <img class="plate-plain" id="plate-plain" src="images/earth-day.jpg" width="2048" height="1024" alt="Map of the Earth" hidden>
+  <p class="note">This is one version of the past. Old borders were often vague, historians disagree about many of them, and some of today's are disputed. The map shows its source's choices and doesn't take sides. <mark class="unchecked">The short captions haven't been checked against a source yet.</mark></p>
+  <p class="note">Borders: <a href="https://github.com/Seshat-Global-History-Databank/cliopatria" rel="noreferrer">Cliopatria</a>, from the <a href="https://seshatdatabank.info/" rel="noreferrer">Seshat Global History Databank</a> (<a href="https://doi.org/10.1038/s41597-025-04516-9" rel="noreferrer">2025 paper</a>, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">CC BY 4.0</a>). Changed for this page: drawn at lower detail, as snapshots, and fitted to the coastline. Land: NASA Blue Marble. Nothing is stored or sent.</p>
+</div></section>
+<section class="block" id="about"><div class="wrap">
+  <h2>How to read the timeline</h2>
+  <p class="text">Each entry has a topic label that links to more. The spaces between entries aren't to scale: if the whole story were squeezed into one year, all of written history would fit into about the last <mark class="unchecked">12 seconds</mark>.</p>
+</div></section>
+<section class="block alt" id="deep"><div class="wrap">
+  <h2>Deep time</h2>
+  <ul class="events-list line">
+    <li data-topic="Astronomy"><span class="date"><mark class="unchecked">13.8 billion years ago</mark></span><div><strong>The Big Bang</strong><p>Space, time and matter begin to expand.</p><a class="tag" href="history.html#the-big-bang-and-the-universe">Astronomy</a></div></li>
+    <li data-topic="Astronomy"><span class="date"><mark class="unchecked">4.6 billion years ago</mark></span><div><strong>The Sun and planets form</strong><p>They grow from a spinning cloud of gas and dust.</p><a class="tag" href="astronomy.html">Astronomy</a></div></li>
+    <li data-topic="Astronomy"><span class="date"><mark class="unchecked">4.5 billion years ago</mark></span><div><strong>The Moon</strong><p>It probably forms when a Mars-sized body hits the young Earth.</p><a class="tag" href="earth-moon-sun.html">Astronomy</a></div></li>
+    <li data-topic="Science"><span class="date"><mark class="unchecked">At least 3.5 billion years ago</mark></span><div><strong>Life</strong><p>The first known living things are microbes.</p><a class="tag" href="science.html#biology">Science</a></div></li>
+    <li data-topic="Earth"><span class="date"><mark class="unchecked">About 2.4 billion years ago</mark></span><div><strong>Oxygen fills the air</strong><p>Tiny organisms change the whole planet.</p><a class="tag" href="earth.html">Earth</a></div></li>
+    <li data-topic="Science"><span class="date"><mark class="unchecked">About 540 million years ago</mark></span><div><strong>The Cambrian explosion</strong><p>Most major animal groups appear in the fossil record.</p><a class="tag" href="science.html#biology">Science</a></div></li>
+    <li data-topic="Earth"><span class="date"><mark class="unchecked">About 335 million years ago</mark></span><div><strong>Pangaea</strong><p>Almost all land joins together.</p><a class="tag" href="earth.html#time">Earth</a></div></li>
+    <li data-topic="Volcanoes"><span class="date"><mark class="unchecked">About 252 million years ago</mark></span><div><strong>The Great Dying</strong><p>The worst known mass extinction, linked to vast eruptions in Siberia.</p><a class="tag" href="volcanoes.html">Volcanoes</a></div></li>
+    <li data-topic="History"><span class="date"><mark class="unchecked">About 230 million years ago</mark></span><div><strong>The first dinosaurs</strong><p>They go on to dominate the land for over 130 million years.</p><a class="tag" href="history.html#life-and-the-dinosaurs">History</a></div></li>
+    <li data-topic="History"><span class="date"><mark class="unchecked">66 million years ago</mark></span><div><strong>An asteroid strikes</strong><p>Most dinosaurs die out. Birds survive.</p><a class="tag" href="history.html#life-and-the-dinosaurs">History</a></div></li>
+    <li data-topic="Earth"><span class="date"><mark class="unchecked">About 50 million years ago</mark></span><div><strong>The Himalayas start to rise</strong><p>India runs into Asia.</p><a class="tag" href="earth.html#time">Earth</a></div></li>
+  </ul>
+</div></section>
+<section class="block" id="people"><div class="wrap">
+  <h2>The first people</h2>
+  <ul class="events-list line">
+    <li data-topic="Technology"><span class="date"><mark class="unchecked">About 3.3 million years ago</mark></span><div><strong>The oldest stone tools</strong><p>They come from Kenya.</p><a class="tag" href="technology.html#stone">Technology</a></div></li>
+    <li data-topic="History"><span class="date"><mark class="unchecked">About 300,000 years ago</mark></span><div><strong>Our own species</strong><p>Homo sapiens appears in Africa.</p><a class="tag" href="history.html#human-origins">History</a></div></li>
+    <li data-topic="Languages"><span class="date"><mark class="unchecked">At least 50,000 years ago</mark></span><div><strong>Speech as we know it</strong><p>The date is very uncertain.</p><a class="tag" href="languages.html#origins">Languages</a></div></li>
+    <li data-topic="Culture"><span class="date"><mark class="unchecked">At least 45,000 years ago</mark></span><div><strong>Cave painting</strong><p>People paint animals and hands in Indonesia and Europe.</p><a class="tag" href="culture.html#art">Culture</a></div></li>
+    <li data-topic="Culture"><span class="date"><mark class="unchecked">About 40,000 years ago</mark></span><div><strong>The first known flutes</strong><p>They are made from bird bone and mammoth ivory.</p><a class="tag" href="culture.html#music">Culture</a></div></li>
+    <li data-topic="Weather"><span class="date"><mark class="unchecked">About 20,000 years ago</mark></span><div><strong>The ice age at its coldest</strong><p>Sea level is about 120 m lower.</p><a class="tag" href="weather.html">Weather</a></div></li>
+    <li data-topic="History"><span class="date"><mark class="unchecked">About 10,000 BC</mark></span><div><strong>Farming begins</strong><p>People settle in villages.</p><a class="tag" href="history.html#farming-and-ancient-civilizations">History</a></div></li>
+  </ul>
+</div></section>
+<section class="block alt" id="bronze"><div class="wrap">
+  <h2>4000 to 1000 BC</h2>
+  <ul class="events-list line">
+    <li data-topic="Technology"><span class="date"><mark class="unchecked">About 3500 BC</mark></span><div><strong>The wheel</strong><p>Carts and potter's wheels appear.</p><a class="tag" href="technology.html#ancient">Technology</a></div></li>
+    <li data-topic="Languages"><span class="date"><mark class="unchecked">About 3300 BC</mark></span><div><strong>Writing in Sumer</strong><p>It starts with lists and accounts.</p><a class="tag" href="languages.html#writing">Languages</a></div></li>
+    <li data-topic="History"><span class="date"><mark class="unchecked">About 3100 BC</mark></span><div><strong>Egypt is united</strong><p>One king rules the Nile from delta to cataract.</p><a class="tag" href="history-egypt.html#glance">History</a></div></li>
+    <li data-topic="History"><span class="date"><mark class="unchecked">About 2600 BC</mark></span><div><strong>Cities of the Indus Valley</strong><p>Harappa and Mohenjo-daro have planned streets and drains.</p><a class="tag" href="history-india.html#indus">History</a></div></li>
+    <li data-topic="History"><span class="date"><mark class="unchecked">About 2560 BC</mark></span><div><strong>The Great Pyramid</strong><p>It is built for King Khufu.</p><a class="tag" href="history-egypt.html#old-kingdom">History</a></div></li>
+    <li data-topic="Mathematics"><span class="date"><mark class="unchecked">About 1800 BC</mark></span><div><strong>Babylonian mathematics</strong><p>Clay tablets show knowledge of right triangles.</p><a class="tag" href="mathematics.html">Mathematics</a></div></li>
+    <li data-topic="Religion"><span class="date"><mark class="unchecked">About 1500 BC</mark></span><div><strong>The Rigveda</strong><p>Hymns are composed and learned by heart.</p><a class="tag" href="religion.html#hinduism">Religion</a></div></li>
+    <li data-topic="Languages"><span class="date"><mark class="unchecked">About 1050 BC</mark></span><div><strong>The Phoenician alphabet</strong><p>It is the ancestor of most alphabets used today.</p><a class="tag" href="languages.html#writing">Languages</a></div></li>
+  </ul>
+</div></section>
+<section class="block" id="iron"><div class="wrap">
+  <h2>1000 to 1 BC</h2>
+  <ul class="events-list line">
+    <li data-topic="History"><span class="date"><mark class="unchecked">814 BC</mark></span><div><strong>Carthage is founded</strong><p>This is the traditional date.</p><a class="tag" href="history-carthage.html#beginnings">History</a></div></li>
+    <li data-topic="Culture"><span class="date"><mark class="unchecked">776 BC</mark></span><div><strong>The first recorded Olympic Games</strong><p>They are held at Olympia in Greece.</p><a class="tag" href="culture.html#sport">Culture</a></div></li>
+    <li data-topic="History"><span class="date"><mark class="unchecked">753 BC</mark></span><div><strong>Rome is founded</strong><p>This is the traditional date.</p><a class="tag" href="history-rome.html#kings">History</a></div></li>
+    <li data-topic="Philosophy"><span class="date"><mark class="unchecked">551 to 479 BC</mark></span><div><strong>Confucius</strong><p>His teaching shapes China for over 2,000 years.</p><a class="tag" href="philosophy.html#confucius">Philosophy</a></div></li>
+    <li data-topic="Religion"><span class="date"><mark class="unchecked">About 400s BC</mark></span><div><strong>The Buddha</strong><p>He teaches in northern India.</p><a class="tag" href="religion.html#buddhism">Religion</a></div></li>
+    <li data-topic="Philosophy"><span class="date"><mark class="unchecked">399 BC</mark></span><div><strong>Socrates is put to death</strong><p>Plato writes about the trial.</p><a class="tag" href="philosophy.html#socrates">Philosophy</a></div></li>
+    <li data-topic="Mathematics"><span class="date"><mark class="unchecked">About 300 BC</mark></span><div><strong>Euclid's Elements</strong><p>It is used to teach geometry for over 2,000 years.</p><a class="tag" href="mathematics.html">Mathematics</a></div></li>
+    <li data-topic="History"><span class="date"><mark class="unchecked">261 BC</mark></span><div><strong>Ashoka conquers Kalinga</strong><p>He then turns to Buddhism.</p><a class="tag" href="history-india.html#maurya">History</a></div></li>
+    <li data-topic="Geography"><span class="date"><mark class="unchecked">About 240 BC</mark></span><div><strong>The size of the Earth</strong><p>Eratosthenes works it out from shadows.</p><a class="tag" href="geography.html#what">Geography</a></div></li>
+    <li data-topic="History"><span class="date"><mark class="unchecked">218 BC</mark></span><div><strong>Hannibal crosses the Alps</strong><p>The second war between Carthage and Rome begins.</p><a class="tag" href="history-carthage.html#second-war">History</a></div></li>
+    <li data-topic="History"><span class="date"><mark class="unchecked">146 BC</mark></span><div><strong>Carthage is destroyed</strong><p>Rome controls the western Mediterranean.</p><a class="tag" href="history-carthage.html#third-war">History</a></div></li>
+    <li data-topic="Biographies"><span class="date"><mark class="unchecked">44 BC</mark></span><div><strong>Julius Caesar is murdered</strong><p>Civil war follows.</p><a class="tag" href="biographies.html#julius-caesar">Biographies</a></div></li>
+  </ul>
+</div></section>
+<section class="block alt" id="first"><div class="wrap">
+  <h2>1 to 1000</h2>
+  <ul class="events-list line">
+    <li data-topic="Religion"><span class="date"><mark class="unchecked">About 30</mark></span><div><strong>Jesus is crucified</strong><p>Christianity begins among his followers.</p><a class="tag" href="religion.html#christianity">Religion</a></div></li>
+    <li data-topic="Volcanoes"><span class="date"><mark class="unchecked">79</mark></span><div><strong>Vesuvius erupts</strong><p>It buries Pompeii and Herculaneum.</p><a class="tag" href="volcanoes.html">Volcanoes</a></div></li>
+    <li data-topic="Technology"><span class="date"><mark class="unchecked">About 105</mark></span><div><strong>Paper</strong><p>Cai Lun improves paper-making in China.</p><a class="tag" href="technology.html#ancient">Technology</a></div></li>
+    <li data-topic="Astrology"><span class="date"><mark class="unchecked">About 150</mark></span><div><strong>Ptolemy's books</strong><p>His works guide mapmakers, astronomers and astrologers for centuries.</p><a class="tag" href="astrology.html">Astrology</a></div></li>
+    <li data-topic="History"><span class="date"><mark class="unchecked">476</mark></span><div><strong>The last western Roman emperor</strong><p>The eastern empire lasts almost 1,000 years longer.</p><a class="tag" href="history-rome.html#fall">History</a></div></li>
+    <li data-topic="Religion"><span class="date"><mark class="unchecked">622</mark></span><div><strong>The Hijra</strong><p>Muhammad moves from Mecca to Medina.</p><a class="tag" href="religion.html#islam">Religion</a></div></li>
+    <li data-topic="Mathematics"><span class="date"><mark class="unchecked">628</mark></span><div><strong>Rules for zero</strong><p>Brahmagupta writes them down in India.</p><a class="tag" href="mathematics.html">Mathematics</a></div></li>
+    <li data-topic="Technology"><span class="date"><mark class="unchecked">868</mark></span><div><strong>The Diamond Sutra</strong><p>The oldest dated printed book that survives complete.</p><a class="tag" href="technology.html#printing">Technology</a></div></li>
+  </ul>
+</div></section>
+<section class="block" id="middle"><div class="wrap">
+  <h2>1000 to 1500</h2>
+  <ul class="events-list line">
+    <li data-topic="Culture"><span class="date"><mark class="unchecked">About 1010</mark></span><div><strong>The Tale of Genji</strong><p>Murasaki Shikibu writes what is often called the first novel.</p><a class="tag" href="culture.html#stories">Culture</a></div></li>
+    <li data-topic="Religion"><span class="date"><mark class="unchecked">1054</mark></span><div><strong>Christianity divides</strong><p>The Catholic and Orthodox churches part.</p><a class="tag" href="religion.html#christianity">Religion</a></div></li>
+    <li data-topic="Biographies"><span class="date"><mark class="unchecked">1206</mark></span><div><strong>Genghis Khan</strong><p>He unites the Mongols and begins his conquests.</p><a class="tag" href="biographies.html#genghis-khan">Biographies</a></div></li>
+    <li data-topic="History"><span class="date"><mark class="unchecked">1347 to 1351</mark></span><div><strong>The Black Death</strong><p>It kills perhaps a third to a half of Europe's people.</p><a class="tag" href="history.html#the-medieval-world">History</a></div></li>
+    <li data-topic="Geography"><span class="date"><mark class="unchecked">By about 1300</mark></span><div><strong>New Zealand is settled</strong><p>Polynesian sailors reach the last large habitable land without people.</p><a class="tag" href="geography.html#oceania">Geography</a></div></li>
+    <li data-topic="Languages"><span class="date"><mark class="unchecked">1443</mark></span><div><strong>Hangul</strong><p>King Sejong introduces Korea's alphabet.</p><a class="tag" href="languages.html#writing">Languages</a></div></li>
+    <li data-topic="Technology"><span class="date"><mark class="unchecked">About 1450</mark></span><div><strong>Gutenberg's press</strong><p>Books become cheap in Europe.</p><a class="tag" href="technology.html#printing">Technology</a></div></li>
+    <li data-topic="History"><span class="date"><mark class="unchecked">1453</mark></span><div><strong>Constantinople falls</strong><p>The Ottomans end the eastern Roman Empire.</p><a class="tag" href="history-ottomans.html#rise">History</a></div></li>
+    <li data-topic="Geography"><span class="date"><mark class="unchecked">1492</mark></span><div><strong>Columbus reaches the Caribbean</strong><p>Crops, people and diseases start to cross the Atlantic.</p><a class="tag" href="geography.html#borders">Geography</a></div></li>
+  </ul>
+</div></section>
+<section class="block alt" id="early"><div class="wrap">
+  <h2>1500 to 1800</h2>
+  <ul class="events-list line">
+    <li data-topic="Religion"><span class="date"><mark class="unchecked">1517</mark></span><div><strong>The Reformation</strong><p>Martin Luther challenges the Catholic Church.</p><a class="tag" href="religion.html#christianity">Religion</a></div></li>
+    <li data-topic="History"><span class="date"><mark class="unchecked">1526</mark></span><div><strong>The Mughal Empire</strong><p>Babur wins at Panipat in northern India.</p><a class="tag" href="history-india.html#mughal">History</a></div></li>
+    <li data-topic="Astronomy"><span class="date"><mark class="unchecked">1543</mark></span><div><strong>The Sun at the centre</strong><p>Copernicus publishes his model.</p><a class="tag" href="astronomy.html">Astronomy</a></div></li>
+    <li data-topic="Philosophy"><span class="date"><mark class="unchecked">1637</mark></span><div><strong>"I think, therefore I am"</strong><p>René Descartes looks for certainty.</p><a class="tag" href="philosophy.html#ren-descartes">Philosophy</a></div></li>
+    <li data-topic="Mathematics"><span class="date"><mark class="unchecked">1660s to 1680s</mark></span><div><strong>Calculus</strong><p>Newton and Leibniz each develop it.</p><a class="tag" href="mathematics.html">Mathematics</a></div></li>
+    <li data-topic="Science"><span class="date"><mark class="unchecked">1687</mark></span><div><strong>Newton's Principia</strong><p>It explains motion and gravity.</p><a class="tag" href="science.html#physics">Science</a></div></li>
+    <li data-topic="History"><span class="date"><mark class="unchecked">1776 and 1789</mark></span><div><strong>Two revolutions</strong><p>The United States declares independence, then France overthrows its old order.</p><a class="tag" href="history-wars.html#american-revolutionary-war">History</a></div></li>
+    <li data-topic="Science"><span class="date"><mark class="unchecked">1789</mark></span><div><strong>The modern list of elements</strong><p>Antoine Lavoisier publishes it in France.</p><a class="tag" href="science.html#chemistry">Science</a></div></li>
+  </ul>
+</div></section>
+<section class="block" id="industrial"><div class="wrap">
+  <h2>1800 to 1900</h2>
+  <ul class="events-list line">
+    <li data-topic="Volcanoes"><span class="date"><mark class="unchecked">1815</mark></span><div><strong>Tambora erupts</strong><p>The next year is called the "year without a summer".</p><a class="tag" href="volcanoes.html">Volcanoes</a></div></li>
+    <li data-topic="Languages"><span class="date"><mark class="unchecked">1822</mark></span><div><strong>Hieroglyphs are read</strong><p>Champollion uses the Rosetta Stone.</p><a class="tag" href="languages.html#decoding">Languages</a></div></li>
+    <li data-topic="Science"><span class="date"><mark class="unchecked">1859</mark></span><div><strong>On the Origin of Species</strong><p>Darwin explains evolution by natural selection.</p><a class="tag" href="science.html#biology">Science</a></div></li>
+    <li data-topic="Science"><span class="date"><mark class="unchecked">1869</mark></span><div><strong>The periodic table</strong><p>Mendeleev leaves gaps for elements not yet found.</p><a class="tag" href="science.html#chemistry">Science</a></div></li>
+    <li data-topic="Weather"><span class="date"><mark class="unchecked">1870s on</mark></span><div><strong>Worldwide weather records</strong><p>Shared measurements start to cover much of the globe.</p><a class="tag" href="weather.html">Weather</a></div></li>
+    <li data-topic="Xylophones"><span class="date"><mark class="unchecked">1874</mark></span><div><strong>The xylophone joins the orchestra</strong><p>Saint-Saëns uses it for dancing skeletons in Danse macabre.</p><a class="tag" href="xylophones.html">Xylophones</a></div></li>
+    <li data-topic="Technology"><span class="date"><mark class="unchecked">1876</mark></span><div><strong>The telephone</strong><p>Alexander Graham Bell receives the patent.</p><a class="tag" href="technology.html#industrial">Technology</a></div></li>
+    <li data-topic="Geography"><span class="date"><mark class="unchecked">1884 to 1885</mark></span><div><strong>The Berlin Conference</strong><p>European powers set rules for dividing Africa.</p><a class="tag" href="geography.html#borders">Geography</a></div></li>
+    <li data-topic="History"><span class="date"><mark class="unchecked">1899 to 1902</mark></span><div><strong>The Boer War</strong><p>Britain fights the Boer republics in southern Africa.</p><a class="tag" href="history-boer-war.html">History</a></div></li>
+  </ul>
+</div></section>
+<section class="block alt" id="twentieth"><div class="wrap">
+  <h2>1900 to 2000</h2>
+  <ul class="events-list line">
+    <li data-topic="Technology"><span class="date"><mark class="unchecked">1903</mark></span><div><strong>Powered flight</strong><p>The Wright brothers fly for 12 seconds.</p><a class="tag" href="technology.html#century">Technology</a></div></li>
+    <li data-topic="Science"><span class="date"><mark class="unchecked">1905 and 1915</mark></span><div><strong>Relativity</strong><p>Einstein changes how we see space, time and gravity.</p><a class="tag" href="science.html#physics">Science</a></div></li>
+    <li data-topic="Earth"><span class="date"><mark class="unchecked">1912</mark></span><div><strong>Continental drift</strong><p>Alfred Wegener proposes it, and few believe him.</p><a class="tag" href="earth.html#discovery">Earth</a></div></li>
+    <li data-topic="History"><span class="date"><mark class="unchecked">1914 to 1918</mark></span><div><strong>The First World War</strong><p>Millions die and four empires fall.</p><a class="tag" href="history-ww1.html">History</a></div></li>
+    <li data-topic="History"><span class="date"><mark class="unchecked">1922 to 1923</mark></span><div><strong>The end of the Ottoman Empire</strong><p>The sultanate is abolished and Turkey becomes a republic.</p><a class="tag" href="history-ottomans.html#end">History</a></div></li>
+    <li data-topic="History"><span class="date"><mark class="unchecked">1939 to 1945</mark></span><div><strong>The Second World War</strong><p>It is the deadliest war in history.</p><a class="tag" href="history-ww2.html">History</a></div></li>
+    <li data-topic="Philosophy"><span class="date"><mark class="unchecked">1943</mark></span><div><strong>Being and Nothingness</strong><p>Jean-Paul Sartre's book helps to make existentialism famous.</p><a class="tag" href="philosophy.html#existentialism">Philosophy</a></div></li>
+    <li data-topic="History"><span class="date"><mark class="unchecked">1947</mark></span><div><strong>India and Pakistan</strong><p>British rule ends with partition.</p><a class="tag" href="history-india.html#independence">History</a></div></li>
+    <li data-topic="Technology"><span class="date"><mark class="unchecked">1950</mark></span><div><strong>Can machines think?</strong><p>Alan Turing proposes his test.</p><a class="tag" href="technology.html#ai">Technology</a></div></li>
+    <li data-topic="Biographies"><span class="date"><mark class="unchecked">1953</mark></span><div><strong>The shape of DNA</strong><p>It is published with the help of Rosalind Franklin's images.</p><a class="tag" href="biographies.html#rosalind-franklin">Biographies</a></div></li>
+    <li data-topic="Geography"><span class="date"><mark class="unchecked">1960</mark></span><div><strong>The Year of Africa</strong><p>17 African countries become independent.</p><a class="tag" href="geography.html#borders">Geography</a></div></li>
+    <li data-topic="Technology"><span class="date"><mark class="unchecked">1969</mark></span><div><strong>People on the Moon</strong><p>Apollo 11 lands.</p><a class="tag" href="technology.html#century">Technology</a></div></li>
+    <li data-topic="Technology"><span class="date"><mark class="unchecked">1989 to 1991</mark></span><div><strong>The Web and the end of the Cold War</strong><p>The Berlin Wall falls, the Soviet Union breaks up and the World Wide Web opens.</p><a class="tag" href="technology.html#computers">Technology</a></div></li>
+  </ul>
+</div></section>
+<section class="block" id="today"><div class="wrap">
+  <h2>2000 to today</h2>
+  <ul class="events-list line">
+    <li data-topic="Earth"><span class="date"><mark class="unchecked">2004</mark></span><div><strong>Indian Ocean tsunami</strong><p>It kills over 200,000 people in 14 countries.</p><a class="tag" href="earth.html#fire">Earth</a></div></li>
+    <li data-topic="Technology"><span class="date"><mark class="unchecked">2007</mark></span><div><strong>The iPhone</strong><p>The smartphone takes its modern form.</p><a class="tag" href="technology.html#computers">Technology</a></div></li>
+    <li data-topic="Geography"><span class="date"><mark class="unchecked">2011</mark></span><div><strong>South Sudan</strong><p>It joins the United Nations as its newest member.</p><a class="tag" href="geography.html#borders">Geography</a></div></li>
+    <li data-topic="Astronomy"><span class="date"><mark class="unchecked">2015</mark></span><div><strong>Gravitational waves are detected</strong><p>They come from two black holes that collided over a billion years ago.</p><a class="tag" href="astronomy.html">Astronomy</a></div></li>
+    <li data-topic="History"><span class="date"><mark class="unchecked">2020</mark></span><div><strong>The COVID-19 pandemic</strong><p>Daily life shuts down around the world.</p><a class="tag" href="history.html#today">History</a></div></li>
+    <li data-topic="Technology"><span class="date"><mark class="unchecked">2022</mark></span><div><strong>ChatGPT</strong><p>AI chat reaches the public.</p><a class="tag" href="technology.html#ai">Technology</a></div></li>
+  </ul>
+</div></section>
+<section class="block alt" id="explore"><div class="wrap">
+  <h2>Explore more</h2>
+  <p class="text">Free sites worth a visit.</p>
+  <ul class="sources">
+    <li><a href="https://historicborders.app/" rel="noreferrer">Historic Borders</a>: 53 world maps of countries, empires and peoples, from early prehistory to 2010. Move along the timeline to watch the borders change.</li>
+    <li><a href="https://dinosaurpictures.org/ancient-earth" rel="noreferrer">Ancient Earth globe</a>: spin the planet and see where land and sea were, step by step, over hundreds of millions of years. You can type in a city to see where it was.</li>
+    <li><a href="https://histography.io/" rel="noreferrer">Histography</a>: 14 billion years as moving dots, one for each event, up to 2015</li>
+  </ul>
+</div></section>
+<section class="block" id="more"><div class="wrap">
+  <h2>Read more</h2>
+  <p class="read"><a href="https://en.wikipedia.org/wiki/Timeline_of_human_history" rel="noreferrer">Timeline of human history (Wikipedia)</a> · <a href="https://en.wikipedia.org/wiki/Chronology_of_the_universe" rel="noreferrer">Chronology of the universe (Wikipedia)</a> · <a href="history.html">History: from the Big Bang to today</a></p>
+</div></section>
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>© 2026 Active Planet</span>
+    <span><a href="mailto:info@activeplanet.ca">info@activeplanet.ca</a> · <a href="projects/index.html">Projects &amp; experiments</a></span>
+    <span class="footer-credit">Earth imagery: NASA Earth Observatory</span>
+  </div>
+</footer>
+<script src="js/stars.js?v=20261225a"></script>
+<script type="module" src="js/globe3d.js?v=20261225a"></script>
+<script nomodule src="js/globe.js?v=20261225a" defer></script>
+<script src="js/logo.js"></script>
+<script src="js/menu.js?v=20261227g"></script>
+<script src="js/plates-data.js?v=20261231e"></script>
+<script src="js/borders-data.js?v=20261231e"></script>
+<script src="js/earth-view.js?v=20261231e"></script>
+<script src="js/borders.js?v=20261231e"></script>
+<script src="js/timeline.js?v=20261231e"></script>
+</body>
+</html>

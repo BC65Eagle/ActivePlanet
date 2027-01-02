@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The browser itself blocks this page from connecting to anywhere else or submitting anything -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Mathematics: from counting to calculus | Active Planet</title>
+<meta name="description" content="The path from first numbers to advanced calculus, stage by stage, with worked examples, how each part is taught, common sticking points and free lessons.">
+<link rel="canonical" href="https://activeplanet.ca/mathematics.html">
+<meta property="og:title" content="Mathematics: from counting to calculus | Active Planet">
+<meta property="og:description" content="The path from first numbers to advanced calculus, stage by stage, with worked examples, how each part is taught, common sticking points and free lessons.">
+<meta property="og:url" content="https://activeplanet.ca/mathematics.html">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="css/style.css?v=20261231l">
+<link rel="stylesheet" href="css/weather.css?v=20261227g">
+<link rel="stylesheet" href="css/topics.css?v=20261231l">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="index.html" aria-label="Active Planet home">
+      <span class="logo-mark" aria-hidden="true"></span>
+      <span class="logo-text">Active <span>Planet</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="ai-consulting.html">AI help</a></li>
+        <li><a href="web-design.html">Websites</a></li>
+        <li><a href="insights/index.html">Insights</a></li>
+        <li class="topics here">
+          <button type="button" aria-expanded="false" aria-controls="topics-menu">Topics</button>
+          <ul id="topics-menu">
+            <li><a href="astronomy.html">Astronomy</a></li>
+            <li><a href="astrology.html">Astrology</a></li>
+            <li><a href="biographies.html">Biographies</a></li>
+            <li><a href="culture.html">Culture</a></li>
+            <li><a href="earth.html">Earth</a></li>
+            <li><a href="geography.html">Geography</a></li>
+            <li><a href="history.html">History</a></li>
+            <li><a href="languages.html">Languages</a></li>
+            <li><a href="mathematics.html" aria-current="page">Mathematics</a></li>
+            <li><a href="philosophy.html">Philosophy</a></li>
+            <li><a href="religion.html">Religion</a></li>
+            <li><a href="science.html">Science</a></li>
+            <li><a href="technology.html">Technology</a></li>
+            <li><a href="timeline.html">Timeline</a></li>
+            <li><a href="volcanoes.html">Volcanoes</a></li>
+            <li><a href="weather.html">Weather</a></li>
+            <li><a href="xylophones.html">Xylophones</a></li>
+          </ul>
+        </li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<header class="page-head banner"><div class="wrap">
+  <canvas class="globe mini" id="globe" role="img" aria-label="The Earth turning in space" hidden></canvas>
+  <h1>Mathematics: from counting to calculus</h1>
+  <p class="lede">Eight stages from first numbers to advanced calculus, with worked examples, how each one is usually taught, and where to learn it free.</p>
+</div></header>
+<section class="block top"><div class="wrap">
+  <p class="flag-key"><mark class="unchecked">Yellow highlight</mark> marks dates, figures and claims we haven't checked against a source yet.</p>
+  <nav class="jump spaced" aria-label="On this page"><a href="#path">The whole path</a><a href="#counting">Stage 1: Counting and number sense</a><a href="#arithmetic">Stage 2: Arithmetic</a><a href="#pre-algebra">Stage 3: Pre-algebra</a><a href="#algebra">Stage 4: Algebra</a><a href="#geometry">Stage 5: Geometry</a><a href="#precalculus">Stage 6: Trigonometry and precalculus</a><a href="#calculus">Stage 7: Calculus</a><a href="#advanced">Stage 8: Advanced calculus</a><a href="#branches">Two branches alongside</a><a href="#history">A short history</a><a href="#uses">Where it gets used</a><a href="#relearn">Coming back to math as an adult</a><a href="#explore">Learn it free</a></nav>
+</div></section>
+<section class="block alt" id="path"><div class="wrap">
+  <h2>The whole path</h2>
+  <p class="text">Mathematics builds on itself. When something feels impossible, the trouble is often a gap one or two stages back, so it helps to see the whole path.</p>
+  <ul class="facts"><li><strong>1. Counting and number sense:</strong> How many? Which is more?</li><li><strong>2. Arithmetic:</strong> Add, subtract, multiply, divide, then fractions, decimals, percents and negatives</li><li><strong>3. Pre-algebra:</strong> Ratios, powers, order of operations, and letters that stand for numbers</li><li><strong>4. Algebra:</strong> Solving for the unknown, and drawing equations as graphs</li><li><strong>5. Geometry:</strong> Shapes, angles, area, volume and proof</li><li><strong>6. Trigonometry and precalculus:</strong> Triangles, waves, growth and the toolbox for calculus</li><li><strong>7. Calculus:</strong> How things change, and how small pieces add up</li><li><strong>8. Advanced calculus:</strong> The same ideas in many dimensions, and the proofs behind them</li></ul>
+  <p class="text">Two other branches run alongside: statistics and probability, and linear algebra.</p>
+</div></section>
+<section class="block" id="counting"><div class="wrap">
+  <h2>Stage 1: Counting and number sense</h2>
+  <div class="two-up deep">
+    <div class="offer">
+      <h3>Counting</h3>
+      <p class="dates">The first idea</p>
+      <dl class="rows"><div><dt>The idea</dt><dd>Each object gets one number, and the last number you say is how many there are</dd></div><div><dt>Example</dt><dd>Seven apples are still seven if you spread them out or count from the other end</dd></div><div><dt>Why it matters</dt><dd>Everything after this rests on it</dd></div></dl>
+    </div>
+    <div class="offer" id="place-value">
+      <h3>Place value</h3>
+      <p class="dates">Why 352 isn't 3 + 5 + 2</p>
+      <dl class="rows"><div><dt>The idea</dt><dd>Where a digit sits decides what it is worth</dd></div><div><dt>Example</dt><dd>352 = 300 + 50 + 2</dd></div><div><dt>Why it matters</dt><dd>It lets ten symbols write any number. Zero holds the empty places, as in 302.</dd></div></dl>
+    </div>
+    <div class="offer" id="comparing-and-estimating">
+      <h3>Comparing and estimating</h3>
+      <p class="dates">More, less, about</p>
+      <dl class="rows"><div><dt>The idea</dt><dd>Numbers have an order, and a rough answer is often enough</dd></div><div><dt>Example</dt><dd>48 + 31 is about 50 + 30, so the answer should be near 80. It is 79.</dd></div><div><dt>Why it matters</dt><dd>Estimating catches mistakes, even with a calculator</dd></div></dl>
+    </div>
+    <div class="offer" id="teaching-it">
+      <h3>Teaching it</h3>
+      <p class="dates">What a lesson looks like</p>
+      <dl class="rows"><div><dt>Usually taught with</dt><dd><mark class="unchecked">Blocks, fingers, number lines, dot cards and games</mark></dd></div><div><dt>Common sticking point</dt><dd><mark class="unchecked">Reciting numbers without matching one number to one object</mark></dd></div></dl>
+      <p class="read"><a href="https://www.khanacademy.org/math/early-math" rel="noreferrer">Khan Academy: early math</a></p>
+    </div>
+  </div>
+</div></section>
+<section class="block alt" id="arithmetic"><div class="wrap">
+  <h2>Stage 2: Arithmetic</h2>
+  <div class="two-up deep">
+    <div class="offer" id="the-four-operations">
+      <h3>The four operations</h3>
+      <p class="dates">+ − × ÷</p>
+      <dl class="rows"><div><dt>Adding and subtracting</dt><dd>They undo each other: 8 + 5 = 13, so 13 − 5 = 8</dd></div><div><dt>Multiplying and dividing</dt><dd>So do these: 6 × 7 = 42, so 42 ÷ 7 = 6</dd></div><div><dt>A handy trick</dt><dd>Break numbers up: 14 × 6 = 10 × 6 + 4 × 6 = 60 + 24 = 84</dd></div></dl>
+    </div>
+    <div class="offer" id="long-division">
+      <h3>Long division</h3>
+      <p class="dates">Sharing in steps</p>
+      <dl class="rows"><div><dt>The idea</dt><dd>Share the biggest place first, then pass what is left to the next one</dd></div><div><dt>Example</dt><dd>156 ÷ 12: twelve goes into 15 once, leaving 3. Bring down the 6 to make 36. Twelve goes into 36 three times. Answer: 13.</dd></div><div><dt>Check it</dt><dd>13 × 12 = 156</dd></div></dl>
+    </div>
+    <div class="offer" id="fractions">
+      <h3>Fractions</h3>
+      <p class="dates">Parts of a whole</p>
+      <dl class="rows"><div><dt>Adding</dt><dd>The pieces must be the same size first: 1/2 + 1/3 = 3/6 + 2/6 = 5/6</dd></div><div><dt>Multiplying</dt><dd>Top times top, bottom times bottom: 2/3 × 3/4 = 6/12 = 1/2</dd></div><div><dt>Dividing</dt><dd>How many fit? 3 ÷ 1/2 = 6, because six halves fit into three</dd></div></dl>
+    </div>
+    <div class="offer" id="decimals-and-percents">
+      <h3>Decimals and percents</h3>
+      <p class="dates">Fractions in other clothes</p>
+      <dl class="rows"><div><dt>The link</dt><dd>1/4 = 0.25 = 25%</dd></div><div><dt>Example</dt><dd>15% of 80: ten percent is 8, five percent is 4, so 12</dd></div><div><dt>Watch out</dt><dd>Up 10% then down 10% doesn't bring you back: 100 becomes 110, then 99</dd></div></dl>
+    </div>
+    <div class="offer" id="negative-numbers">
+      <h3>Negative numbers</h3>
+      <p class="dates">Below zero</p>
+      <dl class="rows"><div><dt>The idea</dt><dd>Numbers carry on to the left of zero, like temperatures or debts</dd></div><div><dt>Examples</dt><dd>3 − 8 = −5, and 5 − (−2) = 7</dd></div><div><dt>Why two negatives make a positive</dt><dd>Taking away a debt leaves you better off</dd></div></dl>
+    </div>
+    <div class="offer" id="factors-and-primes">
+      <h3>Factors and primes</h3>
+      <p class="dates">The building blocks</p>
+      <dl class="rows"><div><dt>The idea</dt><dd>A prime is a number above 1 that divides evenly only by 1 and itself: 2, 3, 5, 7, 11, 13 …</dd></div><div><dt>Example</dt><dd>60 = 2 × 2 × 3 × 5. Every whole number above 1 is either prime or breaks into primes in just one way.</dd></div><div><dt>Where it's used</dt><dd>Secure web connections often rely on how hard it is to split very large numbers</dd></div></dl>
+    </div>
+    <div class="offer">
+      <h3>Teaching it</h3>
+      <p class="dates">What a lesson looks like</p>
+      <dl class="rows"><div><dt>Usually taught with</dt><dd><mark class="unchecked">Pictures and blocks first, then written methods, times tables and practice</mark></dd></div><div><dt>Common sticking points</dt><dd><mark class="unchecked">Fractions, and zeros in the middle of long division</mark></dd></div></dl>
+      <p class="read"><a href="https://www.khanacademy.org/math/arithmetic" rel="noreferrer">Khan Academy: arithmetic</a></p>
+    </div>
+  </div>
+</div></section>
+<section class="block" id="pre-algebra"><div class="wrap">
+  <h2>Stage 3: Pre-algebra</h2>
+  <div class="two-up deep">
+    <div class="offer" id="order-of-operations">
+      <h3>Order of operations</h3>
+      <p class="dates">Who goes first</p>
+      <dl class="rows"><div><dt>The rule</dt><dd>Brackets, then powers, then × and ÷ from left to right, then + and − from left to right</dd></div><div><dt>Example</dt><dd>2 + 3 × 4² = 2 + 3 × 16 = 2 + 48 = 50</dd></div><div><dt>Memory aids</dt><dd>BEDMAS, BODMAS and PEMDAS are the same rule with different names</dd></div></dl>
+    </div>
+    <div class="offer" id="ratio-and-proportion">
+      <h3>Ratio and proportion</h3>
+      <p class="dates">Scaling up and down</p>
+      <dl class="rows"><div><dt>The idea</dt><dd>Two amounts that grow together keep the same ratio</dd></div><div><dt>Example</dt><dd>If 2 cups of rice feed 5 people, 20 people need 8 cups, since 20 is 4 times 5</dd></div><div><dt>Where it's used</dt><dd>Recipes, maps, scale models, exchange rates and mixing paint</dd></div></dl>
+    </div>
+    <div class="offer" id="powers-and-roots">
+      <h3>Powers and roots</h3>
+      <p class="dates">Repeated multiplying</p>
+      <dl class="rows"><div><dt>Powers</dt><dd>2⁵ = 2 × 2 × 2 × 2 × 2 = 32</dd></div><div><dt>A useful rule</dt><dd>2³ × 2⁴ = 2⁷, because three twos and four twos make seven</dd></div><div><dt>Roots go backward</dt><dd>√49 = 7, because 7 × 7 = 49</dd></div><div><dt>Scientific notation</dt><dd>300,000,000 = 3 × 10⁸</dd></div></dl>
+    </div>
+    <div class="offer" id="letters-for-numbers">
+      <h3>Letters for numbers</h3>
+      <p class="dates">The first equations</p>
+      <dl class="rows"><div><dt>The idea</dt><dd>A letter holds the place of a number you don't know yet</dd></div><div><dt>Example</dt><dd>x + 9 = 15. Take 9 from both sides: x = 6.</dd></div><div><dt>From words</dt><dd>"Three more than twice a number" becomes 2n + 3</dd></div></dl>
+    </div>
+    <div class="offer">
+      <h3>Teaching it</h3>
+      <p class="dates">What a lesson looks like</p>
+      <dl class="rows"><div><dt>Usually taught with</dt><dd><mark class="unchecked">Word problems, balance scales, and patterns turned into rules</mark></dd></div><div><dt>Common sticking point</dt><dd><mark class="unchecked">Reading the equals sign as "the answer comes next" instead of "both sides are the same"</mark></dd></div></dl>
+      <p class="read"><a href="https://www.khanacademy.org/math/pre-algebra" rel="noreferrer">Khan Academy: pre-algebra</a></p>
+    </div>
+  </div>
+</div></section>
+<section class="block alt" id="algebra"><div class="wrap">
+  <h2>Stage 4: Algebra</h2>
+  <div class="two-up deep">
+    <div class="offer" id="linear-equations">
+      <h3>Linear equations</h3>
+      <p class="dates">One unknown</p>
+      <dl class="rows"><div><dt>The idea</dt><dd>Do the same thing to both sides until the letter is alone</dd></div><div><dt>Example</dt><dd>3x + 5 = 20. Subtract 5: 3x = 15. Divide by 3: x = 5.</dd></div><div><dt>Check it</dt><dd>3 × 5 + 5 = 20</dd></div></dl>
+    </div>
+    <div class="offer" id="straight-line-graphs">
+      <h3>Straight-line graphs</h3>
+      <p class="dates">y = mx + b</p>
+      <dl class="rows"><div><dt>The idea</dt><dd>m is the slope, how steeply the line climbs. b is where it crosses the y-axis.</dd></div><div><dt>Example</dt><dd>A taxi that costs $4 plus $2 a kilometre is y = 2x + 4. Ten kilometres cost $24.</dd></div><div><dt>Why it matters</dt><dd>Slope is the idea that grows into calculus</dd></div></dl>
+    </div>
+    <div class="offer" id="two-equations-at-once">
+      <h3>Two equations at once</h3>
+      <p class="dates">Two unknowns</p>
+      <dl class="rows"><div><dt>The idea</dt><dd>The answer is the point where two lines cross</dd></div><div><dt>Example</dt><dd>x + y = 10 and x − y = 4. Add them: 2x = 14, so x = 7 and y = 3.</dd></div><div><dt>Where it's used</dt><dd>Comparing two phone plans, mixing ingredients, balancing supply and demand</dd></div></dl>
+    </div>
+    <div class="offer" id="quadratics">
+      <h3>Quadratics</h3>
+      <p class="dates">When x is squared</p>
+      <dl class="rows"><div><dt>The shape</dt><dd>A parabola, the curve of a thrown ball</dd></div><div><dt>Factoring</dt><dd>x² − 5x + 6 = 0 becomes (x − 2)(x − 3) = 0, so x = 2 or x = 3</dd></div><div><dt>The formula</dt><dd>For ax² + bx + c = 0, x = (−b ± √(b² − 4ac)) / 2a</dd></div><div><dt>Try it</dt><dd>x² − 5x + 6: b² − 4ac = 25 − 24 = 1, so x = (5 ± 1) / 2, which is 3 or 2</dd></div></dl>
+    </div>
+    <div class="offer" id="functions">
+      <h3>Functions</h3>
+      <p class="dates">One answer for each input</p>
+      <dl class="rows"><div><dt>The idea</dt><dd>A machine: put a number in, get one number out</dd></div><div><dt>Example</dt><dd>If f(x) = x² + 1, then f(3) = 10</dd></div><div><dt>Kinds to know</dt><dd>Straight lines, parabolas, powers, exponentials and roots</dd></div></dl>
+    </div>
+    <div class="offer" id="inequalities">
+      <h3>Inequalities</h3>
+      <p class="dates">More than, less than</p>
+      <dl class="rows"><div><dt>Example</dt><dd>2x + 1 &lt; 9 means x &lt; 4</dd></div><div><dt>Watch out</dt><dd>Multiplying or dividing by a negative flips the sign: −2x &lt; 6 means x > −3</dd></div></dl>
+    </div>
+    <div class="offer">
+      <h3>Teaching it</h3>
+      <p class="dates">What a lesson looks like</p>
+      <dl class="rows"><div><dt>Usually taught with</dt><dd><mark class="unchecked">Step-by-step solving, then linking every equation to its graph</mark></dd></div><div><dt>Common sticking points</dt><dd><mark class="unchecked">Losing a minus sign, and thinking (a + b)² is a² + b². It is a² + 2ab + b².</mark></dd></div></dl>
+      <p class="read"><a href="https://www.khanacademy.org/math/algebra" rel="noreferrer">Khan Academy: algebra</a> · <a href="https://www.desmos.com/calculator" rel="noreferrer">Draw any equation with Desmos</a></p>
+    </div>
+  </div>
+</div></section>
+<section class="block" id="geometry"><div class="wrap">
+  <h2>Stage 5: Geometry</h2>
+  <div class="two-up deep">
+    <div class="offer" id="angles">
+      <h3>Angles</h3>
+      <p class="dates">Turning</p>
+      <dl class="rows"><div><dt>Key facts</dt><dd>A full turn is 360°, a straight line 180°, a right angle 90°</dd></div><div><dt>Triangles</dt><dd>The three angles of a flat triangle always add to 180°</dd></div><div><dt>Example</dt><dd>If two angles are 50° and 60°, the third is 70°</dd></div></dl>
+    </div>
+    <div class="offer" id="area-and-volume">
+      <h3>Area and volume</h3>
+      <p class="dates">How much space</p>
+      <dl class="rows"><div><dt>Flat shapes</dt><dd>Rectangle: length × width. Triangle: half of base × height. Circle: πr².</dd></div><div><dt>Solids</dt><dd>Box: length × width × height. Cylinder: πr²h. Sphere: 4/3 πr³.</dd></div><div><dt>Watch out</dt><dd>Doubling the sides of a square makes its area four times bigger. For a cube, the volume is eight times bigger.</dd></div></dl>
+    </div>
+    <div class="offer" id="pythagoras">
+      <h3>Pythagoras</h3>
+      <p class="dates">Right triangles</p>
+      <dl class="rows"><div><dt>The rule</dt><dd>a² + b² = c², where c is the longest side</dd></div><div><dt>Example</dt><dd>Sides of 3 and 4 give 9 + 16 = 25, so the long side is 5</dd></div><div><dt>Where it's used</dt><dd>Squaring up a building, finding distances on a map, and in every video game</dd></div></dl>
+    </div>
+    <div class="offer" id="pi">
+      <h3>Pi</h3>
+      <p class="dates">Circles</p>
+      <dl class="rows"><div><dt>The idea</dt><dd>Any circle's distance around, divided by its distance across, is π, about 3.14159</dd></div><div><dt>Example</dt><dd>A wheel 70 cm across rolls about 220 cm in one turn</dd></div><div><dt>Strange but true</dt><dd>Its digits go on forever without settling into a repeating pattern</dd></div></dl>
+    </div>
+    <div class="offer" id="same-shape-different-size">
+      <h3>Same shape, different size</h3>
+      <p class="dates">Similarity</p>
+      <dl class="rows"><div><dt>The idea</dt><dd>Similar shapes have the same angles, and their sides are in proportion</dd></div><div><dt>Example</dt><dd>A 2 m stick casts a 3 m shadow. A tree casts a 15 m shadow at the same time, so it is 10 m tall.</dd></div></dl>
+    </div>
+    <div class="offer" id="proof">
+      <h3>Proof</h3>
+      <p class="dates">Knowing for certain</p>
+      <dl class="rows"><div><dt>The idea</dt><dd>Start from facts everyone accepts and show each step must follow</dd></div><div><dt>Example</dt><dd>Draw a line through a triangle's top corner, parallel to its base. The three angles fit together along that line, so they add to 180°.</dd></div><div><dt>Why it matters</dt><dd>Measuring a thousand triangles suggests a rule. A proof covers all of them.</dd></div></dl>
+    </div>
+    <div class="offer">
+      <h3>Teaching it</h3>
+      <p class="dates">What a lesson looks like</p>
+      <dl class="rows"><div><dt>Usually taught with</dt><dd><mark class="unchecked">Drawing, folding and measuring, then reasoning from known facts</mark></dd></div><div><dt>Common sticking point</dt><dd><mark class="unchecked">Proofs, because there is no single recipe to follow</mark></dd></div></dl>
+      <p class="read"><a href="https://www.khanacademy.org/math/geometry" rel="noreferrer">Khan Academy: geometry</a> · <a href="https://www.geogebra.org/" rel="noreferrer">Build shapes with GeoGebra</a></p>
+    </div>
+  </div>
+</div></section>
+<section class="block alt" id="precalculus"><div class="wrap">
+  <h2>Stage 6: Trigonometry and precalculus</h2>
+  <div class="two-up deep">
+    <div class="offer" id="sine-cosine-tangent">
+      <h3>Sine, cosine, tangent</h3>
+      <p class="dates">Ratios in a right triangle</p>
+      <dl class="rows"><div><dt>The ratios</dt><dd>sin = opposite ÷ hypotenuse, cos = adjacent ÷ hypotenuse, tan = opposite ÷ adjacent</dd></div><div><dt>Memory aid</dt><dd>SOH CAH TOA</dd></div><div><dt>Example</dt><dd>Stand 20 m from a tower and look up 45° to its top. tan 45° = 1, so it is 20 m above your eyes.</dd></div></dl>
+    </div>
+    <div class="offer" id="the-unit-circle">
+      <h3>The unit circle</h3>
+      <p class="dates">Beyond triangles</p>
+      <dl class="rows"><div><dt>The idea</dt><dd>Walk around a circle of radius 1. Your position is (cos θ, sin θ).</dd></div><div><dt>The big identity</dt><dd>sin²θ + cos²θ = 1, which is Pythagoras again</dd></div><div><dt>Radians</dt><dd>Angles measured by distance along the circle. 180° is π radians.</dd></div></dl>
+    </div>
+    <div class="offer" id="waves">
+      <h3>Waves</h3>
+      <p class="dates">Things that repeat</p>
+      <dl class="rows"><div><dt>The idea</dt><dd>Plot the height as you go around the circle and you get a sine wave</dd></div><div><dt>Where it's used</dt><dd>Sound, light, tides, radio and the electricity in the wall</dd></div></dl>
+    </div>
+    <div class="offer" id="exponentials">
+      <h3>Exponentials</h3>
+      <p class="dates">Growth that feeds itself</p>
+      <dl class="rows"><div><dt>The idea</dt><dd>Something multiplies by the same amount in each step</dd></div><div><dt>Example</dt><dd>$1,000 growing 7% a year is 1000 × 1.07ⁿ. After 10 years it is about $1,967.</dd></div><div><dt>A shortcut</dt><dd>72 ÷ the percent is roughly the years to double. At 7%, a little over 10.</dd></div></dl>
+    </div>
+    <div class="offer" id="logarithms">
+      <h3>Logarithms</h3>
+      <p class="dates">Exponentials in reverse</p>
+      <dl class="rows"><div><dt>The idea</dt><dd>log₁₀ 1000 = 3, because 10³ = 1000</dd></div><div><dt>Why they helped</dt><dd>They turn multiplying into adding, which slide rules used for centuries</dd></div><div><dt>Where it's used</dt><dd>Earthquake sizes, decibels and pH</dd></div></dl>
+    </div>
+    <div class="offer" id="the-number-e">
+      <h3>The number e</h3>
+      <p class="dates">About 2.71828</p>
+      <dl class="rows"><div><dt>The idea</dt><dd>The natural base for growth. It appears if interest is added every instant instead of once a year.</dd></div><div><dt>Why it matters</dt><dd>In calculus, eˣ is its own rate of change</dd></div></dl>
+    </div>
+    <div class="offer" id="sequences-and-series">
+      <h3>Sequences and series</h3>
+      <p class="dates">Patterns that add up</p>
+      <dl class="rows"><div><dt>Adding evenly</dt><dd>1 + 2 + 3 + … + 100 = 100 × 101 ÷ 2 = 5,050</dd></div><div><dt>An endless sum</dt><dd>1/2 + 1/4 + 1/8 + … gets as close as you like to 1</dd></div></dl>
+    </div>
+    <div class="offer" id="complex-numbers">
+      <h3>Complex numbers</h3>
+      <p class="dates">A root of −1</p>
+      <dl class="rows"><div><dt>The idea</dt><dd>i is a number with i² = −1. It gives every quadratic an answer.</dd></div><div><dt>Example</dt><dd>x² + 9 = 0 has answers 3i and −3i</dd></div><div><dt>Where it's used</dt><dd>Electrical engineering, signals and quantum physics</dd></div></dl>
+    </div>
+    <div class="offer">
+      <h3>Teaching it</h3>
+      <p class="dates">What a lesson looks like</p>
+      <dl class="rows"><div><dt>Usually taught with</dt><dd><mark class="unchecked">Right triangles first, then the unit circle and waves, with a lot of graphing</mark></dd></div><div><dt>Common sticking points</dt><dd><mark class="unchecked">Radians, and logarithm rules learned by heart without the reason</mark></dd></div></dl>
+      <p class="read"><a href="https://www.khanacademy.org/math/trigonometry" rel="noreferrer">Khan Academy: trigonometry</a> · <a href="https://www.khanacademy.org/math/precalculus" rel="noreferrer">Khan Academy: precalculus</a></p>
+    </div>
+  </div>
+</div></section>
+<section class="block" id="calculus"><div class="wrap">
+  <h2>Stage 7: Calculus</h2>
+  <p class="text">Calculus answers two questions: how fast is something changing right now, and how much has built up in total? They turn out to be opposites of each other.</p>
+  <noscript><p class="note">The moving picture needs JavaScript. The ideas are all explained below.</p></noscript>
+  <div class="math-panel" id="math-panel" hidden>
+    <h3>See both ideas on one curve</h3>
+    <p>This is y = x². Move the point to see the slope, and add strips to see the area.</p>
+    <svg id="math-graph" viewBox="0 0 640 400" role="img" aria-label="The curve y equals x squared with a line touching it at one point and strips filling the area under it. The values are written below."></svg>
+    <label for="math-x">Move the point</label>
+    <input type="range" id="math-x" min="0" max="3" step="0.1" value="1.5">
+    <p id="math-slope" aria-live="polite"></p>
+    <label for="math-n">Number of strips</label>
+    <input type="range" id="math-n" min="1" max="60" step="1" value="6">
+    <p id="math-area" aria-live="polite"></p>
+  </div>
+  <div class="two-up deep">
+    <div class="offer" id="limits">
+      <h3>Limits</h3>
+      <p class="dates">Getting as close as you like</p>
+      <dl class="rows"><div><dt>The idea</dt><dd>What value does something approach, even if it never gets there?</dd></div><div><dt>Example</dt><dd>(x² − 1) / (x − 1) has no value at x = 1. Close to 1 it gets close to 2, so the limit is 2.</dd></div><div><dt>Why it matters</dt><dd>It makes "right now" and "infinitely many pieces" exact</dd></div></dl>
+    </div>
+    <div class="offer" id="the-derivative">
+      <h3>The derivative</h3>
+      <p class="dates">How fast, right now</p>
+      <dl class="rows"><div><dt>The idea</dt><dd>The slope of a curve at one point</dd></div><div><dt>From the start</dt><dd>For x², the slope between x and x + h is (2xh + h²) / h = 2x + h. Let h shrink to zero and it is 2x.</dd></div><div><dt>In life</dt><dd>The slope of a distance graph is speed. The slope of a speed graph is acceleration.</dd></div></dl>
+    </div>
+    <div class="offer" id="rules-that-save-time">
+      <h3>Rules that save time</h3>
+      <p class="dates">Derivatives without limits</p>
+      <dl class="rows"><div><dt>Power rule</dt><dd>xⁿ becomes n·xⁿ⁻¹, so x³ becomes 3x²</dd></div><div><dt>Product rule</dt><dd>(fg)′ = f′g + fg′</dd></div><div><dt>Chain rule</dt><dd>For one function inside another, multiply the slopes: (3x + 1)² becomes 2(3x + 1) × 3</dd></div><div><dt>Worth knowing</dt><dd>sin x becomes cos x, eˣ stays eˣ, ln x becomes 1/x</dd></div></dl>
+    </div>
+    <div class="offer" id="finding-the-best">
+      <h3>Finding the best</h3>
+      <p class="dates">Highest and lowest</p>
+      <dl class="rows"><div><dt>The idea</dt><dd>At the top of a smooth hill or the bottom of a valley, the slope is zero</dd></div><div><dt>Example</dt><dd>With 40 m of fence, a rectangle x wide has area x(20 − x) = 20x − x². The slope 20 − 2x is zero at x = 10, so a 10 m square is best, with 100 m².</dd></div><div><dt>Where it's used</dt><dd>Less material, more profit, shorter routes, and training AI models</dd></div></dl>
+    </div>
+    <div class="offer" id="the-integral">
+      <h3>The integral</h3>
+      <p class="dates">Adding up tiny pieces</p>
+      <dl class="rows"><div><dt>The idea</dt><dd>Cut the space under a curve into thin strips and add them. The thinner they are, the closer you get.</dd></div><div><dt>Example</dt><dd>The area under x² from 0 to 3 is 3³ / 3 = 9</dd></div><div><dt>In life</dt><dd>The area under a speed graph is the distance travelled</dd></div></dl>
+    </div>
+    <div class="offer" id="the-fundamental-theorem">
+      <h3>The fundamental theorem</h3>
+      <p class="dates">The two halves meet</p>
+      <dl class="rows"><div><dt>The idea</dt><dd>Integrals undo derivatives. To find an area, find a function whose slope is the curve, and subtract its two end values.</dd></div><div><dt>Example</dt><dd>x³/3 has slope x². From 0 to 3: 27/3 − 0 = 9.</dd></div><div><dt>Why it matters</dt><dd>Hard adding-up problems become short ones</dd></div></dl>
+    </div>
+    <div class="offer" id="ways-to-integrate">
+      <h3>Ways to integrate</h3>
+      <p class="dates">More art than rule</p>
+      <dl class="rows"><div><dt>Substitution</dt><dd>The chain rule in reverse</dd></div><div><dt>By parts</dt><dd>The product rule in reverse</dd></div><div><dt>By computer</dt><dd>Many real integrals have no neat formula, so computers add up strips</dd></div></dl>
+    </div>
+    <div class="offer" id="infinite-series">
+      <h3>Infinite series</h3>
+      <p class="dates">Functions as endless sums</p>
+      <dl class="rows"><div><dt>Example</dt><dd>eˣ = 1 + x + x²/2! + x³/3! + …</dd></div><div><dt>Try it</dt><dd>With x = 1, the first six terms give 2.7167, already close to e</dd></div><div><dt>Where it's used</dt><dd>Computers and calculators often use short sums like these</dd></div></dl>
+    </div>
+    <div class="offer" id="differential-equations">
+      <h3>Differential equations</h3>
+      <p class="dates">Rules about change</p>
+      <dl class="rows"><div><dt>The idea</dt><dd>You know how something changes and want to find the thing itself</dd></div><div><dt>Example</dt><dd>"Grows in proportion to its size" is y′ = ky, and the answer is y = Ceᵏˣ</dd></div><div><dt>Where it's used</dt><dd>Cooling coffee, spreading disease, planets and bridges</dd></div></dl>
+    </div>
+    <div class="offer">
+      <h3>Teaching it</h3>
+      <p class="dates">What a lesson looks like</p>
+      <dl class="rows"><div><dt>Usually taught with</dt><dd><mark class="unchecked">Slope and area as pictures, then rules, then uses such as motion and best shapes</mark></dd></div><div><dt>Common sticking points</dt><dd><mark class="unchecked">Shaky algebra more often than the calculus itself, and choosing which method to use for an integral</mark></dd></div></dl>
+      <p class="read"><a href="https://www.khanacademy.org/math/calculus-1" rel="noreferrer">Khan Academy: calculus 1</a> · <a href="https://www.khanacademy.org/math/calculus-2" rel="noreferrer">Khan Academy: calculus 2</a></p>
+    </div>
+  </div>
+</div></section>
+<section class="block alt" id="advanced"><div class="wrap">
+  <h2>Stage 8: Advanced calculus</h2>
+  <div class="two-up deep">
+    <div class="offer" id="partial-derivatives">
+      <h3>Partial derivatives</h3>
+      <p class="dates">Several inputs</p>
+      <dl class="rows"><div><dt>The idea</dt><dd>On a hillside, the slope depends on which way you face. Change one input and hold the rest still.</dd></div><div><dt>Example</dt><dd>If f = x²y, its slope in the x direction is 2xy, and in the y direction x²</dd></div></dl>
+    </div>
+    <div class="offer" id="the-gradient">
+      <h3>The gradient</h3>
+      <p class="dates">The steepest way up</p>
+      <dl class="rows"><div><dt>The idea</dt><dd>Put the partial derivatives together and they point straight uphill</dd></div><div><dt>Where it's used</dt><dd>AI models learn by taking small steps the opposite way, downhill, to shrink their errors</dd></div></dl>
+    </div>
+    <div class="offer" id="double-and-triple-integrals">
+      <h3>Double and triple integrals</h3>
+      <p class="dates">Adding over areas and solids</p>
+      <dl class="rows"><div><dt>The idea</dt><dd>Strips become little columns or cubes</dd></div><div><dt>Example</dt><dd>Volume under z = xy over a square from 0 to 2 each way: 2 × 2 = 4</dd></div><div><dt>Where it's used</dt><dd>Mass, balance points, and probability with several unknowns</dd></div></dl>
+    </div>
+    <div class="offer" id="vector-fields">
+      <h3>Vector fields</h3>
+      <p class="dates">An arrow at every point</p>
+      <dl class="rows"><div><dt>The idea</dt><dd>Wind, water flow and magnetism all have a strength and a direction everywhere</dd></div><div><dt>Divergence</dt><dd>How much is flowing out from a point</dd></div><div><dt>Curl</dt><dd>How much it swirls there</dd></div></dl>
+    </div>
+    <div class="offer" id="the-great-theorems">
+      <h3>The great theorems</h3>
+      <p class="dates">Green, Stokes and Gauss</p>
+      <dl class="rows"><div><dt>The idea</dt><dd>What happens inside a region can be worked out from its edge</dd></div><div><dt>The family link</dt><dd>They are the fundamental theorem of calculus in more dimensions</dd></div><div><dt>Where it's used</dt><dd>Maxwell's equations for electricity and magnetism are written in this language</dd></div></dl>
+    </div>
+    <div class="offer" id="real-analysis">
+      <h3>Real analysis</h3>
+      <p class="dates">Why calculus works</p>
+      <dl class="rows"><div><dt>The idea</dt><dd>Rebuild calculus with nothing taken on trust</dd></div><div><dt>The key definition</dt><dd>A limit is L if, for any tiny gap ε you choose, there is a distance δ that keeps the function within ε of L</dd></div><div><dt>A surprise</dt><dd>Some curves are unbroken everywhere yet have no slope anywhere</dd></div></dl>
+    </div>
+    <div class="offer" id="complex-analysis">
+      <h3>Complex analysis</h3>
+      <p class="dates">Calculus with i</p>
+      <dl class="rows"><div><dt>The idea</dt><dd>Functions of complex numbers behave far better than ordinary ones</dd></div><div><dt>A famous result</dt><dd>e^(iπ) + 1 = 0 ties together five of the most important numbers</dd></div></dl>
+    </div>
+    <div class="offer" id="what-comes-next">
+      <h3>What comes next</h3>
+      <p class="dates">Past calculus</p>
+      <dl class="rows"><div><dt>Topology</dt><dd>Shape without distance, where a mug and a doughnut are the same</dd></div><div><dt>Abstract algebra</dt><dd>The study of symmetry and structure</dd></div><div><dt>Differential geometry</dt><dd>Curved space, the language of general relativity</dd></div></dl>
+    </div>
+    <div class="offer">
+      <h3>Teaching it</h3>
+      <p class="dates">What a lesson looks like</p>
+      <dl class="rows"><div><dt>Usually taught with</dt><dd><mark class="unchecked">3D graphs and physics examples. The proof side is taught through definitions, theorems and careful writing.</mark></dd></div><div><dt>Common sticking point</dt><dd><mark class="unchecked">The jump from working out answers to proving statements</mark></dd></div></dl>
+      <p class="read"><a href="https://www.khanacademy.org/math/multivariable-calculus" rel="noreferrer">Khan Academy: multivariable calculus</a> · <a href="https://www.khanacademy.org/math/differential-equations" rel="noreferrer">Khan Academy: differential equations</a></p>
+    </div>
+  </div>
+</div></section>
+<section class="block" id="branches"><div class="wrap">
+  <h2>Two branches alongside</h2>
+  <div class="two-up deep">
+    <div class="offer" id="statistics-and-probability">
+      <h3>Statistics and probability</h3>
+      <p class="dates">Making sense of data and chance</p>
+      <dl class="rows"><div><dt>Averages</dt><dd>For 2, 3, 3, 4, 18, the mean is 6 and the median is 3. One big value drags the mean.</dd></div><div><dt>Chance</dt><dd>Two dice give 7 in 6 of the 36 ways, or 1 in 6</dd></div><div><dt>A classic surprise</dt><dd>In a room of 23 people, the odds are just over half that two share a birthday</dd></div><div><dt>Watch out</dt><dd>Two things rising together doesn't show that one causes the other</dd></div></dl>
+      <p class="read"><a href="https://www.khanacademy.org/math/statistics-probability" rel="noreferrer">Khan Academy: statistics and probability</a></p>
+    </div>
+    <div class="offer" id="linear-algebra">
+      <h3>Linear algebra</h3>
+      <p class="dates">Many equations at once</p>
+      <dl class="rows"><div><dt>Vectors</dt><dd>Lists of numbers, or arrows with length and direction</dd></div><div><dt>Matrices</dt><dd>Grids of numbers that turn, stretch or squash space</dd></div><div><dt>Example</dt><dd>Multiplying by the matrix with rows (0, −1) and (1, 0) turns every arrow 90° to the left</dd></div><div><dt>Where it's used</dt><dd>Computer graphics, search engines and nearly all of modern AI</dd></div></dl>
+      <p class="read"><a href="https://www.khanacademy.org/math/linear-algebra" rel="noreferrer">Khan Academy: linear algebra</a></p>
+    </div>
+  </div>
+</div></section>
+<section class="block alt" id="history"><div class="wrap">
+  <h2>A short history</h2>
+  <ul class="events-list">
+    <li><span class="date"><mark class="unchecked">About 1800 BC</mark></span><div><strong>Babylonian tablets</strong><p>Scribes solve quadratic problems and list number triples that fit right triangles</p></div></li>
+    <li><span class="date"><mark class="unchecked">About 1550 BC</mark></span><div><strong>Rhind papyrus</strong><p>An Egyptian scribe copies problems on fractions, areas and sharing bread</p></div></li>
+    <li><span class="date"><mark class="unchecked">About 300 BC</mark></span><div><strong>Euclid's Elements</strong><p>Geometry built step by step from a few starting facts, used as a textbook for some 2,000 years</p></div></li>
+    <li><span class="date"><mark class="unchecked">About 250 BC</mark></span><div><strong>Archimedes</strong><p>Traps π between two close values and finds areas in a way that hints at calculus</p></div></li>
+    <li><span class="date"><mark class="unchecked">About AD 200</mark></span><div><strong>The Nine Chapters in China</strong><p>A collected handbook that includes negative numbers and solving several equations at once</p></div></li>
+    <li><span class="date"><mark class="unchecked">628</mark></span><div><strong>Brahmagupta</strong><p>Writes rules in India for working with zero and negative numbers</p></div></li>
+    <li><span class="date"><mark class="unchecked">About 820</mark></span><div><strong>Al-Khwarizmi</strong><p>His book in Baghdad gives us the word "algebra", and his name gives us "algorithm"</p></div></li>
+    <li><span class="date"><mark class="unchecked">1202</mark></span><div><strong>Fibonacci's Liber Abaci</strong><p>Helps to spread Hindu-Arabic numerals in Europe</p></div></li>
+    <li><span class="date"><mark class="unchecked">About 1400</mark></span><div><strong>Madhava of Kerala</strong><p>He and his school in India find endless series for π, sine and cosine</p></div></li>
+    <li><span class="date"><mark class="unchecked">1614</mark></span><div><strong>Napier's logarithms</strong><p>They save astronomers and navigators years of arithmetic</p></div></li>
+    <li><span class="date"><mark class="unchecked">1637</mark></span><div><strong>Descartes</strong><p>Joins algebra to geometry with coordinates</p></div></li>
+    <li><span class="date"><mark class="unchecked">1660s to 1680s</mark></span><div><strong>Newton and Leibniz</strong><p>Each works out calculus, followed by a bitter argument over who was first</p></div></li>
+    <li><span class="date"><mark class="unchecked">1736</mark></span><div><strong>Euler and the bridges of Königsberg</strong><p>A puzzle about a walk begins the study of networks</p></div></li>
+    <li><span class="date"><mark class="unchecked">1821</mark></span><div><strong>Cauchy</strong><p>Begins to put calculus on a firm footing with limits</p></div></li>
+    <li><span class="date"><mark class="unchecked">1854</mark></span><div><strong>Riemann</strong><p>Describes curved spaces that Einstein later needs</p></div></li>
+    <li><span class="date"><mark class="unchecked">1918</mark></span><div><strong>Emmy Noether</strong><p>Shows that symmetries in physics lie behind laws such as the conservation of energy</p></div></li>
+    <li><span class="date"><mark class="unchecked">1931</mark></span><div><strong>Gödel</strong><p>Proves that any rich enough, consistent system has true statements it can't prove</p></div></li>
+    <li><span class="date"><mark class="unchecked">1936</mark></span><div><strong>Turing</strong><p>Describes an ideal computing machine before real ones exist</p></div></li>
+    <li><span class="date"><mark class="unchecked">1994</mark></span><div><strong>Wiles</strong><p>Finishes the proof of Fermat's Last Theorem, over 350 years after it was stated</p></div></li>
+  </ul>
+</div></section>
+<section class="block" id="uses"><div class="wrap">
+  <h2>Where it gets used</h2>
+  <ul class="facts"><li><strong>Money:</strong> Percents, compound growth, loans and risk</li><li><strong>Building:</strong> Geometry and trigonometry for roofs, ramps and bridges</li><li><strong>Medicine:</strong> Statistics for testing treatments, and integrals inside CT scanners</li><li><strong>Phones and the internet:</strong> Waves for signals, prime numbers and curves for security</li><li><strong>Maps and satellites:</strong> Trigonometry and calculus for finding position and planning orbits</li><li><strong>AI:</strong> Linear algebra, probability and the gradient</li><li><strong>Music and art:</strong> Ratios in harmony, perspective in drawing</li></ul>
+</div></section>
+<section class="block alt" id="relearn"><div class="wrap">
+  <h2>Coming back to math as an adult</h2>
+  <ul class="facts"><li><strong>Start earlier than you think:</strong> Do a quick check of fractions, negatives and basic equations. Filling those gaps makes everything later easier.</li><li><strong>Little and often:</strong> Twenty minutes most days beats one long session a week.</li><li><strong>Do the problems:</strong> Watching a solution feels like learning, but solving one shows whether you have it.</li><li><strong>Say it in words:</strong> If you can explain why a step works, you understand it.</li><li><strong>Draw it:</strong> Nearly every idea up to calculus has a picture.</li><li><strong>Expect to be stuck:</strong> It's a normal part of the work, for mathematicians too.</li></ul>
+  <p class="text">A sensible order from scratch: arithmetic, pre-algebra, algebra, geometry, trigonometry, calculus.</p>
+</div></section>
+<section class="block" id="explore"><div class="wrap">
+  <h2>Learn it free</h2>
+  <ul class="sources">
+    <li><a href="https://www.khanacademy.org/math" rel="noreferrer">Khan Academy</a>: free lessons and practice for every stage here</li>
+    <li><a href="https://www.3blue1brown.com/" rel="noreferrer">3Blue1Brown</a>: beautiful animated explanations, including series on calculus and linear algebra</li>
+    <li><a href="https://www.mathsisfun.com/" rel="noreferrer">Math is Fun</a>: short, plain explanations with pictures</li>
+    <li><a href="https://nrich.maths.org/" rel="noreferrer">NRICH</a>: puzzles and problems for all ages, from the University of Cambridge</li>
+    <li><a href="https://www.desmos.com/calculator" rel="noreferrer">Desmos</a>: a free graphing calculator</li>
+    <li><a href="https://www.geogebra.org/" rel="noreferrer">GeoGebra</a>: free tools for geometry, graphs and 3D</li>
+    <li><a href="https://tutorial.math.lamar.edu/" rel="noreferrer">Paul's Online Math Notes</a>: clear university notes from algebra to differential equations</li>
+    <li><a href="https://openstax.org/details/books/calculus-volume-1" rel="noreferrer">OpenStax Calculus</a>: a full free textbook</li>
+    <li><a href="https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/" rel="noreferrer">MIT: single variable calculus</a>: a whole university course, free</li>
+    <li><a href="https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/" rel="noreferrer">MIT: multivariable calculus</a>: the course that follows it</li>
+    <li><a href="https://mathshistory.st-andrews.ac.uk/" rel="noreferrer">MacTutor</a>: the history of mathematics and its people, from the University of St Andrews</li>
+  </ul>
+  <p class="text">The order and grade levels vary from one school system to another.</p>
+</div></section>
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>© 2026 Active Planet</span>
+    <span><a href="mailto:info@activeplanet.ca">info@activeplanet.ca</a> · <a href="projects/index.html">Projects &amp; experiments</a></span>
+    <span class="footer-credit">Earth imagery: NASA Earth Observatory</span>
+  </div>
+</footer>
+<script src="js/stars.js?v=20261225a"></script>
+<script type="module" src="js/globe3d.js?v=20261225a"></script>
+<script nomodule src="js/globe.js?v=20261225a" defer></script>
+<script src="js/logo.js"></script>
+<script src="js/menu.js?v=20261227g"></script>
+<script src="js/math.js?v=20261231e"></script>
+</body>
+</html>

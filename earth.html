@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The browser itself blocks this page from connecting to anywhere else or submitting anything -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Earth: a planet on the move | Active Planet</title>
+<meta name="description" content="Plate tectonics, oceans, rivers and the ways our planet moves, with a timeline of how the continents joined and broke apart.">
+<link rel="canonical" href="https://activeplanet.ca/earth.html">
+<meta property="og:title" content="Earth: a planet on the move | Active Planet">
+<meta property="og:description" content="Plate tectonics, oceans, rivers and the ways our planet moves, with a timeline of how the continents joined and broke apart.">
+<meta property="og:url" content="https://activeplanet.ca/earth.html">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="css/style.css?v=20261231l">
+<link rel="stylesheet" href="css/weather.css?v=20261227g">
+<link rel="stylesheet" href="css/topics.css?v=20261231l">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="index.html" aria-label="Active Planet home">
+      <span class="logo-mark" aria-hidden="true"></span>
+      <span class="logo-text">Active <span>Planet</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="ai-consulting.html">AI help</a></li>
+        <li><a href="web-design.html">Websites</a></li>
+        <li><a href="insights/index.html">Insights</a></li>
+        <li class="topics here">
+          <button type="button" aria-expanded="false" aria-controls="topics-menu">Topics</button>
+          <ul id="topics-menu">
+            <li><a href="astronomy.html">Astronomy</a></li>
+            <li><a href="astrology.html">Astrology</a></li>
+            <li><a href="biographies.html">Biographies</a></li>
+            <li><a href="culture.html">Culture</a></li>
+            <li><a href="earth.html" aria-current="page">Earth</a></li>
+            <li><a href="geography.html">Geography</a></li>
+            <li><a href="history.html">History</a></li>
+            <li><a href="languages.html">Languages</a></li>
+            <li><a href="mathematics.html">Mathematics</a></li>
+            <li><a href="philosophy.html">Philosophy</a></li>
+            <li><a href="religion.html">Religion</a></li>
+            <li><a href="science.html">Science</a></li>
+            <li><a href="technology.html">Technology</a></li>
+            <li><a href="timeline.html">Timeline</a></li>
+            <li><a href="volcanoes.html">Volcanoes</a></li>
+            <li><a href="weather.html">Weather</a></li>
+            <li><a href="xylophones.html">Xylophones</a></li>
+          </ul>
+        </li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<header class="page-head banner"><div class="wrap">
+  <canvas class="globe mini" id="globe" role="img" aria-label="The Earth turning in space" hidden></canvas>
+  <h1>Earth: a planet on the move</h1>
+  <p class="lede">Plates, oceans and rivers, and how the ground beneath us never stops moving.</p>
+</div></header>
+<section class="block top"><div class="wrap">
+  <p class="flag-key"><mark class="unchecked">Yellow highlight</mark> marks dates, figures and claims we haven't checked against a source yet.</p>
+  <nav class="jump spaced" aria-label="On this page"><a href="#move">Watch the continents move</a><a href="#glance">At a glance</a><a href="#motion">How the planet moves</a><a href="#inside">Inside the Earth</a><a href="#plates">Plate tectonics</a><a href="#discovery">How we found out</a><a href="#time">Continents through time</a><a href="#oceans">Oceans</a><a href="#rivers">Rivers</a><a href="#fire">Mountains, earthquakes and volcanoes</a><a href="#explore">Explore more</a><a href="#more">Read more</a></nav>
+</div></section>
+<section class="block alt" id="move"><div class="wrap">
+  <h2>Watch the continents move</h2>
+  <p class="text">Press Play to run from Pangaea to today, or drag the slider. Turn the globe with your finger or mouse, or switch to a flat map.</p>
+  <noscript><p class="note">The moving map needs JavaScript.</p></noscript>
+  <div class="sky-panel plate-panel" id="plate-panel">
+    <div class="sky-controls">
+      <label><input type="radio" name="sky-view" value="globe" checked> Globe</label>
+      <label><input type="radio" name="sky-view" value="flat"> Flat map</label>
+      <button type="button" id="sky-in" aria-label="Zoom in">+</button>
+      <button type="button" id="sky-out" aria-label="Zoom out">&minus;</button>
+      <button type="button" id="sky-reset">Reset view</button>
+    </div>
+    <div class="plate-stage">
+      <canvas id="sky" tabindex="0" role="img" aria-label="The Earth with its continents at the time shown. Arrow keys turn it, plus and minus zoom. The date and events are described below."></canvas>
+      <canvas id="plate-names" aria-hidden="true"></canvas>
+    </div>
+    <p id="sky-date"></p>
+    <p class="plate-story"><strong id="plate-title"></strong><br><span id="plate-words"></span></p>
+    <input id="sky-time" type="range" step="1" aria-label="Time shown, in millions of years ago">
+    <div class="sky-ends sky-muted"><span>300 million years ago</span><span>Today</span></div>
+    <div class="sky-controls">
+      <button type="button" class="main" id="sky-rewind">&#9664; Back in time</button>
+      <button type="button" class="main" id="sky-play">Play &#9654;</button>
+      <button type="button" id="sky-today">Today</button>
+      <label>Speed <select id="sky-speed"><option value="5">5 million years a second</option><option value="15" selected>15 million years a second</option><option value="40">40 million years a second</option></select></label>
+    </div>
+    <div class="sky-controls">
+      <button type="button" data-step="10">&minus;10 million years</button>
+      <button type="button" data-step="-10">+10 million years</button>
+      <label><input type="checkbox" id="plate-labels" checked> Place names</label>
+      <label><input type="checkbox" id="plate-tint"> Colour the pieces</label>
+    </div>
+    <p class="sky-muted">Jump to a moment:</p>
+    <div class="sky-controls">
+      <button type="button" data-age="250">Pangaea</button>
+      <button type="button" data-age="180">The Atlantic opens</button>
+      <button type="button" data-age="120">Africa and South America part</button>
+      <button type="button" data-age="66">The dinosaurs' last day</button>
+      <button type="button" data-age="50">India meets Asia</button>
+    </div>
+  </div>
+  <img class="plate-plain" id="plate-plain" src="images/earth-day.jpg" width="2048" height="1024" alt="Map of the Earth today" hidden>
+  <h3 class="plate-more">See the real thing</h3>
+  <ul class="sources">
+    <li><a href="https://www.youtube.com/watch?v=gQqQhZp4uG8" rel="noreferrer">A billion years of moving plates</a> (YouTube video): made by the EarthByte group at the University of Sydney, whose published research also sets the positions above</li>
+    <li><a href="https://dinosaurpictures.org/ancient-earth" rel="noreferrer">Ancient Earth globe</a>: a detailed globe with old seas and mountains. Type in a city to see where it was</li>
+  </ul>
+  <p class="note">The movement is real science, simplified: about 290 plates in the model are shown as 24 pieces, and positions between each 10 million years are filled in. Land keeps today's shape and colours all the way back, but real coastlines, seas, ice and mountains changed a great deal. Small gaps and overlaps are where land has since stretched or been squeezed. Times in the captions are rounded and haven't been checked against a source yet.</p>
+  <p class="note">Plate positions: <a href="https://doi.org/10.1016/j.earscirev.2020.103477" rel="noreferrer">Merdith and others, 2021</a> (<a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">CC BY 4.0</a>), simplified for this page, from the <a href="https://gwsdoc.gplates.org/" rel="noreferrer">GPlates Web Service</a>. Land: NASA Blue Marble. It all runs in your browser, and nothing is stored or sent.</p>
+</div></section>
+<section class="block" id="glance"><div class="wrap">
+  <h2>At a glance</h2>
+  <ul class="facts"><li><strong>Age:</strong> About <mark class="unchecked">4.54 billion</mark> years</li><li><strong>Size:</strong> <mark class="unchecked">12,742 km</mark> across on average, and slightly wider at the equator than from pole to pole</li><li><strong>Surface:</strong> About <mark class="unchecked">71 percent</mark> water and <mark class="unchecked">29 percent</mark> land</li><li><strong>Highest point:</strong> Mount Everest, <mark class="unchecked">8,849 m</mark></li><li><strong>Deepest known point:</strong> The Challenger Deep in the Mariana Trench, about <mark class="unchecked">10,900 m</mark> down</li></ul>
+</div></section>
+<section class="block alt" id="motion"><div class="wrap">
+  <h2>How the planet moves</h2>
+  <p class="text">Sitting still, you are moving in several ways at once.</p>
+  <ul class="facts"><li><strong>Spin:</strong> Earth turns once in <mark class="unchecked">23 hours 56 minutes</mark> compared with the stars. At the equator, that is about <mark class="unchecked">1,670 km/h</mark>.</li><li><strong>Orbit:</strong> It travels around the Sun at about <mark class="unchecked">30 km a second</mark>, taking <mark class="unchecked">365.25 days</mark>. The extra quarter day is why we have leap years.</li><li><strong>Tilt:</strong> The axis leans about <mark class="unchecked">23.4 degrees</mark>, which gives us seasons.</li><li><strong>Wobble:</strong> The axis slowly traces a circle over about <mark class="unchecked">26,000 years</mark>, so the North Star changes.</li><li><strong>Long cycles:</strong> Small changes in orbit and tilt over <mark class="unchecked">tens to hundreds of thousands of years</mark> help to time the ice ages.</li><li><strong>With the Sun:</strong> The whole solar system circles the centre of the galaxy about once every <mark class="unchecked">230 million years</mark>.</li></ul>
+  <p class="read"><a href="earth-moon-sun.html">See a year of seasons</a> · <a href="astronomy.html">The planets in motion</a></p>
+</div></section>
+<section class="block" id="inside"><div class="wrap">
+  <h2>Inside the Earth</h2>
+  <div class="two-up deep">
+    <div class="offer" id="crust">
+      <h3>Crust</h3>
+      <p class="dates"><mark class="unchecked">5 to 70 km</mark> thick</p>
+      <dl class="rows"><div><dt>What it is</dt><dd>The thin, solid outer skin</dd></div><div><dt>Two kinds</dt><dd>Thin, dense ocean crust (mostly basalt) and thick, lighter continental crust (including granite)</dd></div></dl>
+    </div>
+    <div class="offer" id="mantle">
+      <h3>Mantle</h3>
+      <p class="dates">Down to about <mark class="unchecked">2,900 km</mark></p>
+      <dl class="rows"><div><dt>What it is</dt><dd>Hot rock that is almost all solid, yet flows very slowly</dd></div><div><dt>Why it matters</dt><dd>Its slow movement goes along with the movement of the plates</dd></div></dl>
+    </div>
+    <div class="offer" id="outer-core">
+      <h3>Outer core</h3>
+      <p class="dates">Down to about <mark class="unchecked">5,150 km</mark></p>
+      <dl class="rows"><div><dt>What it is</dt><dd>Liquid iron and nickel</dd></div><div><dt>Why it matters</dt><dd>Its motion creates the magnetic field, which helps to shield us from the solar wind</dd></div></dl>
+    </div>
+    <div class="offer" id="inner-core">
+      <h3>Inner core</h3>
+      <p class="dates">To the centre, <mark class="unchecked">6,371 km</mark> down</p>
+      <dl class="rows"><div><dt>What it is</dt><dd>Mostly solid iron, kept solid by enormous pressure</dd></div><div><dt>Temperature</dt><dd>Roughly <mark class="unchecked">5,000 to 6,000 °C</mark>, similar to the surface of the Sun</dd></div></dl>
+    </div>
+  </div>
+  <p class="text">Nobody has drilled through the crust. We know the layers mainly from the way earthquake waves bend and bounce as they pass through.</p>
+</div></section>
+<section class="block alt" id="plates"><div class="wrap">
+  <h2>Plate tectonics</h2>
+  <p class="text">Earth's outer shell is broken into about <mark class="unchecked">seven</mark> large plates and many small ones. They move <mark class="unchecked">2 to 10 cm</mark> a year, around the speed that fingernails grow.</p>
+  <ul class="facts"><li><strong>The large plates:</strong> Pacific, North American, Eurasian, African, Antarctic, Indo-Australian (often counted as two) and South American</li><li><strong>What drives them:</strong> Mostly the weight of old, cold ocean floor sinking back into the mantle, helped by the push from mid-ocean ridges</li></ul>
+  <div class="two-up deep">
+    <div class="offer" id="plates-moving-apart">
+      <h3>Plates moving apart</h3>
+      <p class="dates">Divergent boundaries</p>
+      <dl class="rows"><div><dt>What happens</dt><dd>Magma rises and makes new crust</dd></div><div><dt>Where</dt><dd>The Mid-Atlantic Ridge, Iceland and the East African Rift</dd></div></dl>
+    </div>
+    <div class="offer" id="plates-colliding">
+      <h3>Plates colliding</h3>
+      <p class="dates">Convergent boundaries</p>
+      <dl class="rows"><div><dt>What happens</dt><dd>Ocean floor dives under another plate, making trenches and volcanoes. Where two continents meet, mountains rise.</dd></div><div><dt>Where</dt><dd>The Andes, Japan and the Himalayas</dd></div></dl>
+    </div>
+    <div class="offer" id="plates-sliding-past">
+      <h3>Plates sliding past</h3>
+      <p class="dates">Transform boundaries</p>
+      <dl class="rows"><div><dt>What happens</dt><dd>The sides lock, then slip suddenly in earthquakes</dd></div><div><dt>Where</dt><dd>The San Andreas Fault in California and the North Anatolian Fault in Turkey</dd></div></dl>
+    </div>
+    <div class="offer" id="hot-spots">
+      <h3>Hot spots</h3>
+      <p class="dates">Away from the edges</p>
+      <dl class="rows"><div><dt>What happens</dt><dd>Hot material rises from deep down while a plate moves over it, leaving a chain of volcanoes</dd></div><div><dt>Where</dt><dd>Hawaii</dd></div></dl>
+      <p class="read"><a href="https://pubs.usgs.gov/gip/dynamic/dynamic.html" rel="noreferrer">This Dynamic Earth (US Geological Survey)</a> · <a href="https://en.wikipedia.org/wiki/Plate_tectonics" rel="noreferrer">Plate tectonics (Wikipedia)</a></p>
+    </div>
+  </div>
+</div></section>
+<section class="block" id="discovery"><div class="wrap">
+  <h2>How we found out</h2>
+  <ul class="events-list">
+    <li><span class="date"><mark class="unchecked">1596</mark></span><div><strong>A matching coastline</strong><p>Mapmaker Abraham Ortelius notes that the Americas look torn away from Europe and Africa.</p></div></li>
+    <li><span class="date"><mark class="unchecked">1912</mark></span><div><strong>Alfred Wegener</strong><p>He proposes that continents drift, pointing to matching fossils and rocks. He can't explain how, and most geologists reject it.</p></div></li>
+    <li><span class="date"><mark class="unchecked">1950s</mark></span><div><strong>Marie Tharp and Bruce Heezen</strong><p>Their maps of the sea floor reveal a great valley running along the Mid-Atlantic Ridge.</p></div></li>
+    <li><span class="date"><mark class="unchecked">Early 1960s</mark></span><div><strong>Sea-floor spreading</strong><p>Harry Hess suggests that new ocean floor forms at ridges. Magnetic stripes in the rock back him up.</p></div></li>
+    <li><span class="date"><mark class="unchecked">Late 1960s</mark></span><div><strong>Plate tectonics</strong><p>The pieces come together in a single theory.</p></div></li>
+    <li><span class="date"><mark class="unchecked">Today</mark></span><div><strong>Measured from space</strong><p>GPS stations track the plates moving, millimetre by millimetre.</p></div></li>
+  </ul>
+</div></section>
+<section class="block alt" id="time"><div class="wrap">
+  <h2>Continents through time</h2>
+  <p class="text">The further back we look, the less certain the map. Nearly all ocean floor is younger than <mark class="unchecked">200 million years</mark>, so older layouts have to be worked out from rocks on land.</p>
+  <ul class="events-list">
+    <li><span class="date"><mark class="unchecked">About 1.1 billion to 750 million years ago</mark></span><div><strong>Rodinia</strong><p>An early supercontinent forms, then breaks up.</p></div></li>
+    <li><span class="date"><mark class="unchecked">About 720 to 635 million years ago</mark></span><div><strong>Snowball Earth</strong><p>Ice may cover nearly the whole planet.</p></div></li>
+    <li><span class="date"><mark class="unchecked">About 550 million years ago</mark></span><div><strong>Gondwana</strong><p>The southern lands gather: South America, Africa, India, Antarctica and Australia.</p></div></li>
+    <li><span class="date"><mark class="unchecked">About 335 million years ago</mark></span><div><strong>Pangaea</strong><p>Almost all land joins in one supercontinent, surrounded by a single vast ocean, Panthalassa.</p></div></li>
+    <li><span class="date"><mark class="unchecked">About 200 million years ago</mark></span><div><strong>The break-up starts</strong><p>The central Atlantic begins to open.</p></div></li>
+    <li><span class="date"><mark class="unchecked">About 130 million years ago</mark></span><div><strong>The South Atlantic opens</strong><p>South America and Africa pull apart.</p></div></li>
+    <li><span class="date"><mark class="unchecked">About 66 million years ago</mark></span><div><strong>An asteroid strikes</strong><p>Most dinosaurs die out. By now the continents are becoming recognizable.</p></div></li>
+    <li><span class="date"><mark class="unchecked">About 50 million years ago</mark></span><div><strong>India meets Asia</strong><p>The Himalayas start to rise, and are still rising.</p></div></li>
+    <li><span class="date"><mark class="unchecked">About 34 million years ago</mark></span><div><strong>Antarctica freezes</strong><p>It is now cut off by a cold current, and ice sheets grow.</p></div></li>
+    <li><span class="date"><mark class="unchecked">About 6 to 5 million years ago</mark></span><div><strong>The Mediterranean nearly dries up</strong><p>Cut off from the Atlantic, it evaporates, then refills.</p></div></li>
+    <li><span class="date"><mark class="unchecked">About 3 million years ago</mark></span><div><strong>The Americas join</strong><p>The Isthmus of Panama closes, changing ocean currents and letting animals cross.</p></div></li>
+    <li><span class="date"><mark class="unchecked">About 20,000 years ago</mark></span><div><strong>The last ice age at its peak</strong><p>Sea level is about 120 m lower. Land links Siberia to Alaska, and Britain to Europe.</p></div></li>
+    <li><span class="date"><mark class="unchecked">In about 250 million years</mark></span><div><strong>The next supercontinent</strong><p>Most forecasts bring the continents together again. They disagree on how.</p></div></li>
+  </ul>
+</div></section>
+<section class="block" id="oceans"><div class="wrap">
+  <h2>Oceans</h2>
+  <div class="two-up deep">
+    <div class="offer" id="pacific">
+      <h3>Pacific</h3>
+      <p class="dates">About <mark class="unchecked">165 million km²</mark></p>
+      <dl class="rows"><div><dt>Known for</dt><dd>It is the largest and deepest, and bigger than all the land put together</dd></div><div><dt>Changing</dt><dd>It is slowly shrinking, as its floor sinks at the edges</dd></div></dl>
+    </div>
+    <div class="offer" id="atlantic">
+      <h3>Atlantic</h3>
+      <p class="dates">About <mark class="unchecked">85 to 106 million km²</mark></p>
+      <dl class="rows"><div><dt>Known for</dt><dd>The Mid-Atlantic Ridge and the Gulf Stream</dd></div><div><dt>Changing</dt><dd>It widens by <mark class="unchecked">2 to 5 cm</mark> a year</dd></div></dl>
+    </div>
+    <div class="offer" id="indian">
+      <h3>Indian</h3>
+      <p class="dates">About <mark class="unchecked">70 million km²</mark></p>
+      <dl class="rows"><div><dt>Known for</dt><dd>Monsoon winds, which carried traders across it for thousands of years</dd></div></dl>
+    </div>
+    <div class="offer" id="southern">
+      <h3>Southern</h3>
+      <p class="dates">About <mark class="unchecked">20 million km²</mark></p>
+      <dl class="rows"><div><dt>Known for</dt><dd>The strongest current on Earth, which circles Antarctica</dd></div></dl>
+    </div>
+    <div class="offer" id="arctic">
+      <h3>Arctic</h3>
+      <p class="dates">About <mark class="unchecked">14 million km²</mark></p>
+      <dl class="rows"><div><dt>Known for</dt><dd>It is the smallest and shallowest, and its summer sea ice has shrunk a great deal since <mark class="unchecked">1979</mark></dd></div></dl>
+      <p class="read"><a href="https://oceanservice.noaa.gov/" rel="noreferrer">NOAA's National Ocean Service</a> · <a href="https://en.wikipedia.org/wiki/Ocean" rel="noreferrer">Ocean (Wikipedia)</a></p>
+    </div>
+  </div>
+  <ul class="facts"><li><strong>Why it's salty:</strong> Rivers and sea-floor vents have added minerals for billions of years. Sea water is about <mark class="unchecked">3.5 percent</mark> salt.</li><li><strong>Currents:</strong> Winds push the surface. Differences in heat and salt drive a slow, deep circulation that takes about <mark class="unchecked">1,000 years</mark> for a full trip.</li><li><strong>Tides:</strong> The Moon, and to a lesser extent the Sun, pull the water into bulges.</li><li><strong>Life:</strong> Tiny ocean plants make <mark class="unchecked">around half</mark> of the oxygen produced on Earth each year.</li></ul>
+</div></section>
+<section class="block alt" id="rivers"><div class="wrap">
+  <h2>Rivers</h2>
+  <p class="text">Rivers hold a tiny share of the world's water, but they shape valleys, build deltas and made the first cities possible.</p>
+  <ul class="facts"><li><strong>Nile:</strong> About <mark class="unchecked">6,650 km</mark>, often called the longest. It flows north through the desert to the Mediterranean.</li><li><strong>Amazon:</strong> About <mark class="unchecked">6,400 km</mark>. It carries far more water than any other river, and some measurements put it ahead of the Nile in length.</li><li><strong>Yangtze:</strong> About <mark class="unchecked">6,300 km</mark>, the longest in Asia</li><li><strong>Mississippi and Missouri:</strong> About <mark class="unchecked">6,000 km</mark> together, draining much of the United States</li><li><strong>Congo:</strong> The deepest known river, over <mark class="unchecked">200 m</mark> in places. It crosses the equator twice.</li><li><strong>Ganges and Brahmaputra:</strong> They meet in the largest delta in the world, in Bangladesh and India.</li><li><strong>Danube:</strong> It passes through or along <mark class="unchecked">ten</mark> countries, more than any other river.</li><li><strong>How rivers change:</strong> They wander, cut off their own bends, and sometimes switch course. The Yellow River in China has moved its mouth by hundreds of kilometres.</li><li><strong>Carving the land:</strong> The Colorado River has cut most of the Grand Canyon in the last <mark class="unchecked">5 to 6 million years</mark>.</li></ul>
+  <p class="read"><a href="https://en.wikipedia.org/wiki/River" rel="noreferrer">River (Wikipedia)</a></p>
+</div></section>
+<section class="block" id="fire"><div class="wrap">
+  <h2>Mountains, earthquakes and volcanoes</h2>
+  <ul class="facts"><li><strong>Ring of Fire:</strong> The edges of the Pacific have about <mark class="unchecked">75 percent</mark> of the world's active volcanoes and <mark class="unchecked">90 percent</mark> of its earthquakes.</li><li><strong>Strongest earthquake recorded:</strong> Chile, <mark class="unchecked">1960</mark>, magnitude <mark class="unchecked">9.5</mark></li><li><strong>Tsunamis:</strong> When the sea floor jolts, waves can cross an ocean at the speed of a jet, as in the Indian Ocean in <mark class="unchecked">2004</mark>.</li><li><strong>Mountains wear down:</strong> Rain, ice and wind grind them away. The Appalachians may once have been as high as the Alps or higher.</li></ul>
+</div></section>
+<section class="block alt" id="explore"><div class="wrap">
+  <h2>Explore more</h2>
+  <p class="text">Free sites worth a visit.</p>
+  <ul class="sources">
+    <li><a href="https://dinosaurpictures.org/ancient-earth" rel="noreferrer">Ancient Earth globe</a>: spin the planet and see where land and sea were, step by step, over hundreds of millions of years. You can type in a city to see where it was.</li>
+    <li><a href="https://portal.gplates.org/" rel="noreferrer">GPlates Portal</a>: globes built from scientific data, including the age of the sea floor</li>
+    <li><a href="https://oceanexplorer.noaa.gov/" rel="noreferrer">NOAA Ocean Exploration</a>: expeditions, photographs and lessons from the deep sea</li>
+    <li><a href="https://www.nps.gov/subjects/geology/plate-tectonics.htm" rel="noreferrer">Plate tectonics (US National Park Service)</a>: each type of plate boundary, shown through real parks</li>
+  </ul>
+</div></section>
+<section class="block" id="more"><div class="wrap">
+  <h2>Read more</h2>
+  <p class="read"><a href="geography.html">Geography</a> · <a href="science.html#physics">Earth science and physics</a></p>
+</div></section>
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>© 2026 Active Planet</span>
+    <span><a href="mailto:info@activeplanet.ca">info@activeplanet.ca</a> · <a href="projects/index.html">Projects &amp; experiments</a></span>
+    <span class="footer-credit">Earth imagery: NASA Earth Observatory</span>
+  </div>
+</footer>
+<script src="js/stars.js?v=20261225a"></script>
+<script type="module" src="js/globe3d.js?v=20261225a"></script>
+<script nomodule src="js/globe.js?v=20261225a" defer></script>
+<script src="js/logo.js"></script>
+<script src="js/menu.js?v=20261227g"></script>
+<script src="js/plates-data.js?v=20261231e"></script>
+<script src="js/earth-view.js?v=20261231e"></script>
+<script src="js/plates.js?v=20261231e"></script>
+</body>
+</html>

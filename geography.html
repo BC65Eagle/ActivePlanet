@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The browser itself blocks this page from connecting to anywhere else or submitting anything -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Geography | Active Planet</title>
+<meta name="description" content="A clickable world map linking places to topics, plus continents, countries, climate zones and how borders change.">
+<link rel="canonical" href="https://activeplanet.ca/geography.html">
+<meta property="og:title" content="Geography | Active Planet">
+<meta property="og:description" content="A clickable world map linking places to topics, plus continents, countries, climate zones and how borders change.">
+<meta property="og:url" content="https://activeplanet.ca/geography.html">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="css/style.css?v=20261231l">
+<link rel="stylesheet" href="css/weather.css?v=20261227g">
+<link rel="stylesheet" href="css/topics.css?v=20261231l">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="index.html" aria-label="Active Planet home">
+      <span class="logo-mark" aria-hidden="true"></span>
+      <span class="logo-text">Active <span>Planet</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="ai-consulting.html">AI help</a></li>
+        <li><a href="web-design.html">Websites</a></li>
+        <li><a href="insights/index.html">Insights</a></li>
+        <li class="topics here">
+          <button type="button" aria-expanded="false" aria-controls="topics-menu">Topics</button>
+          <ul id="topics-menu">
+            <li><a href="astronomy.html">Astronomy</a></li>
+            <li><a href="astrology.html">Astrology</a></li>
+            <li><a href="biographies.html">Biographies</a></li>
+            <li><a href="culture.html">Culture</a></li>
+            <li><a href="earth.html">Earth</a></li>
+            <li><a href="geography.html" aria-current="page">Geography</a></li>
+            <li><a href="history.html">History</a></li>
+            <li><a href="languages.html">Languages</a></li>
+            <li><a href="mathematics.html">Mathematics</a></li>
+            <li><a href="philosophy.html">Philosophy</a></li>
+            <li><a href="religion.html">Religion</a></li>
+            <li><a href="science.html">Science</a></li>
+            <li><a href="technology.html">Technology</a></li>
+            <li><a href="timeline.html">Timeline</a></li>
+            <li><a href="volcanoes.html">Volcanoes</a></li>
+            <li><a href="weather.html">Weather</a></li>
+            <li><a href="xylophones.html">Xylophones</a></li>
+          </ul>
+        </li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<header class="page-head banner"><div class="wrap">
+  <canvas class="globe mini" id="globe" role="img" aria-label="The Earth turning in space" hidden></canvas>
+  <h1>Geography</h1>
+  <p class="lede">Pick a place on the map to see where the topics on this site happened.</p>
+</div></header>
+<section class="block top"><div class="wrap">
+  <p class="flag-key"><mark class="unchecked">Yellow highlight</mark> marks dates, figures and claims we haven't checked against a source yet.</p>
+  <nav class="jump spaced" aria-label="On this page"><a href="#map">The world map</a><a href="#what">What geography asks</a><a href="#africa">Africa</a><a href="#asia">Asia</a><a href="#europe">Europe</a><a href="#north-america">North America</a><a href="#south-america">South America</a><a href="#oceania">Oceania</a><a href="#antarctica">Antarctica</a><a href="#countries">How many countries are there?</a><a href="#borders">How borders change</a><a href="#climate">Climate zones</a><a href="#explore">Explore more</a><a href="#more">Read more</a></nav>
+</div></section>
+<section class="block alt" id="map"><div class="wrap">
+  <h2>The world map</h2>
+  <p class="text">Choose a continent to jump to its section, or a numbered pin to open a topic. The same links are listed under the map.</p>
+  <div class="map-scroll" tabindex="0" role="region" aria-label="World map">
+    <svg class="world-map" viewBox="0 0 1000 500" role="group" aria-label="World map with links">
+      <image href="images/earth-day.jpg" width="1000" height="500" preserveAspectRatio="none"/>
+      <a class="area" href="#north-america"><title>North America</title><polygon points="41.7,55.6 138.9,52.8 263.9,47.2 322.2,77.8 352.8,119.4 305.6,133.3 277.8,180.6 250.0,166.7 230.6,194.4 258.3,191.7 283.3,227.8 230.6,208.3 194.4,186.1 161.1,152.8 152.8,116.7 111.1,86.1 50.0,97.2"/><text x="216.7" y="111.1">North America</text></a>
+      <a class="area" href="#south-america"><title>South America</title><polygon points="300.0,216.7 327.8,222.2 358.3,238.9 402.8,263.9 386.1,313.9 350.0,347.2 316.7,402.8 294.4,397.2 302.8,300.0 275.0,263.9 283.3,230.6"/><text x="338.9" y="283.3">South America</text></a>
+      <a class="area" href="#europe"><title>Europe</title><polygon points="569.4,52.8 652.8,61.1 661.1,108.3 633.3,119.4 611.1,136.1 575.0,136.1 561.1,150.0 541.7,144.4 525.0,127.8 483.3,150.0 475.0,147.2 475.0,127.8 483.3,111.1 480.6,86.1 433.3,69.4 533.3,66.7"/><text x="561.1" y="94.4">Europe</text></a>
+      <a class="area" href="#africa"><title>Africa</title><polygon points="527.8,147.2 588.9,163.9 619.4,216.7 641.7,219.4 611.1,263.9 611.1,294.4 555.6,347.2 533.3,297.2 525.0,238.9 477.8,236.1 452.8,211.1 466.7,172.2 483.3,150.0"/><text x="555.6" y="241.7">Africa</text></a>
+      <a class="area" href="#asia"><title>Asia</title><polygon points="658.3,61.1 788.9,36.1 997.2,66.7 952.8,83.3 891.7,102.8 891.7,152.8 836.1,188.9 850.0,225.0 833.3,275.0 791.7,266.7 763.9,233.3 750.0,188.9 719.4,230.6 686.1,183.3 661.1,180.6 625.0,213.9 591.7,166.7 580.6,136.1 633.3,133.3 663.9,108.3"/><text x="755.6" y="105.6">Asia</text></a>
+      <a class="area" href="#oceania"><title>Oceania</title><polygon points="863.9,252.8 911.1,266.7 919.4,280.6 927.8,319.4 916.7,355.6 900.0,358.3 869.4,338.9 825.0,347.2 813.9,311.1 863.9,280.6"/><text x="872.2" y="319.4">Oceania</text></a>
+      <a class="area" href="#antarctica"><title>Antarctica</title><polygon points="0.0,444.4 222.2,455.6 338.9,427.8 388.9,463.9 500.0,444.4 638.9,433.3 777.8,433.3 888.9,433.3 1000.0,447.2 1000.0,497.2 0.0,497.2"/><text x="555.6" y="472.2">Antarctica</text></a>
+      <a class="pin" href="history-rome.html"><title>Rome: The republic, the empire and the emperors</title><circle cx="536.1" cy="132.5" r="9"/><text x="536.1" y="136.1">1</text></a>
+      <a class="pin" href="history-carthage.html"><title>Carthage: Hannibal and the Punic Wars</title><circle cx="526.4" cy="150.0" r="9"/><text x="526.4" y="153.6">2</text></a>
+      <a class="pin" href="history-egypt.html"><title>Egypt: Pharaohs and pyramids along the Nile</title><circle cx="586.1" cy="175.0" r="9"/><text x="586.1" y="178.6">3</text></a>
+      <a class="pin" href="history-ottomans.html"><title>Istanbul: The Ottoman Empire</title><circle cx="580.6" cy="136.1" r="9"/><text x="580.6" y="139.7">4</text></a>
+      <a class="pin" href="history-india.html"><title>India: From the Indus Valley to independence</title><circle cx="713.9" cy="200.0" r="9"/><text x="713.9" y="203.6">5</text></a>
+      <a class="pin" href="philosophy-india.html"><title>Ganges plain: The Vedas, the Gita and the Buddha</title><circle cx="730.6" cy="180.6" r="9"/><text x="730.6" y="184.2">6</text></a>
+      <a class="pin" href="history-boer-war.html"><title>South Africa: The Boer War</title><circle cx="575.0" cy="325.0" r="9"/><text x="575.0" y="328.6">7</text></a>
+      <a class="pin" href="history-ww1.html"><title>Western Front: The First World War</title><circle cx="505.6" cy="112.5" r="9"/><text x="505.6" y="116.1">8</text></a>
+      <a class="pin" href="history-ww2.html"><title>Stalingrad: The Second World War</title><circle cx="623.6" cy="114.7" r="9"/><text x="623.6" y="118.3">9</text></a>
+      <a class="pin" href="philosophy.html#socrates"><title>Athens: Socrates, Plato and Aristotle</title><circle cx="565.8" cy="144.4" r="9"/><text x="565.8" y="148.0">10</text></a>
+      <a class="pin" href="philosophy.html#confucius"><title>Qufu, China: The home of Confucius</title><circle cx="825.0" cy="151.1" r="9"/><text x="825.0" y="154.7">11</text></a>
+      <a class="pin" href="religion.html#judaism"><title>Jerusalem: A city holy to Jews, Christians and Muslims</title><circle cx="597.8" cy="161.7" r="9"/><text x="597.8" y="165.3">12</text></a>
+      <a class="pin" href="religion.html#islam"><title>Mecca: The birthplace of Islam</title><circle cx="610.6" cy="190.6" r="9"/><text x="610.6" y="194.2">13</text></a>
+      <a class="pin" href="religion.html#sikhism"><title>Amritsar: The Golden Temple</title><circle cx="708.1" cy="162.2" r="9"/><text x="708.1" y="165.8">14</text></a>
+      <a class="pin" href="languages.html#writing"><title>Uruk, Iraq: Some of the first writing</title><circle cx="626.7" cy="163.1" r="9"/><text x="626.7" y="166.7">15</text></a>
+      <a class="pin" href="technology.html#printing"><title>Mainz, Germany: Gutenberg's printing press</title><circle cx="525.0" cy="109.7" r="9"/><text x="525.0" y="113.3">16</text></a>
+      <a class="pin" href="earth.html#plates"><title>Iceland: Where two plates pull apart</title><circle cx="450.0" cy="69.4" r="9"/><text x="450.0" y="73.0">17</text></a>
+      <a class="pin" href="earth.html#time"><title>Himalayas: Where India meets Asia</title><circle cx="752.8" cy="172.2" r="9"/><text x="752.8" y="175.8">18</text></a>
+      <a class="pin" href="earth.html#rivers"><title>Amazon: The river that carries the most water</title><circle cx="333.3" cy="258.3" r="9"/><text x="333.3" y="261.9">19</text></a>
+      <a class="pin" href="culture.html#customs"><title>Mexico: The Day of the Dead</title><circle cx="225.0" cy="196.1" r="9"/><text x="225.0" y="199.7">20</text></a>
+      <a class="pin" href="culture.html#music"><title>New Orleans: Where jazz grew up</title><circle cx="250.0" cy="166.7" r="9"/><text x="250.0" y="170.3">21</text></a>
+      <a class="pin" href="technology.html#computers"><title>Silicon Valley: Chips, computers and the internet</title><circle cx="161.1" cy="146.1" r="9"/><text x="161.1" y="149.7">22</text></a>
+      <a class="pin" href="weather.html"><title>Greenland: Past weather stored in ice</title><circle cx="388.9" cy="50.0" r="9"/><text x="388.9" y="53.6">23</text></a>
+    </svg>
+  </div>
+  <ol class="map-list">
+    <li><a href="history-rome.html">Rome</a>: The republic, the empire and the emperors</li>
+    <li><a href="history-carthage.html">Carthage</a>: Hannibal and the Punic Wars</li>
+    <li><a href="history-egypt.html">Egypt</a>: Pharaohs and pyramids along the Nile</li>
+    <li><a href="history-ottomans.html">Istanbul</a>: The Ottoman Empire</li>
+    <li><a href="history-india.html">India</a>: From the Indus Valley to independence</li>
+    <li><a href="philosophy-india.html">Ganges plain</a>: The Vedas, the Gita and the Buddha</li>
+    <li><a href="history-boer-war.html">South Africa</a>: The Boer War</li>
+    <li><a href="history-ww1.html">Western Front</a>: The First World War</li>
+    <li><a href="history-ww2.html">Stalingrad</a>: The Second World War</li>
+    <li><a href="philosophy.html#socrates">Athens</a>: Socrates, Plato and Aristotle</li>
+    <li><a href="philosophy.html#confucius">Qufu, China</a>: The home of Confucius</li>
+    <li><a href="religion.html#judaism">Jerusalem</a>: A city holy to Jews, Christians and Muslims</li>
+    <li><a href="religion.html#islam">Mecca</a>: The birthplace of Islam</li>
+    <li><a href="religion.html#sikhism">Amritsar</a>: The Golden Temple</li>
+    <li><a href="languages.html#writing">Uruk, Iraq</a>: Some of the first writing</li>
+    <li><a href="technology.html#printing">Mainz, Germany</a>: Gutenberg's printing press</li>
+    <li><a href="earth.html#plates">Iceland</a>: Where two plates pull apart</li>
+    <li><a href="earth.html#time">Himalayas</a>: Where India meets Asia</li>
+    <li><a href="earth.html#rivers">Amazon</a>: The river that carries the most water</li>
+    <li><a href="culture.html#customs">Mexico</a>: The Day of the Dead</li>
+    <li><a href="culture.html#music">New Orleans</a>: Where jazz grew up</li>
+    <li><a href="technology.html#computers">Silicon Valley</a>: Chips, computers and the internet</li>
+    <li><a href="weather.html">Greenland</a>: Past weather stored in ice</li>
+  </ol>
+</div></section>
+<section class="block" id="what"><div class="wrap">
+  <h2>What geography asks</h2>
+  <ul class="facts"><li><strong>Physical geography:</strong> Land, water, climate, soil and living things</li><li><strong>Human geography:</strong> Where people live, and why: cities, borders, trade, farming and migration</li><li><strong>Maps:</strong> Every flat map of a round world distorts something. The common Mercator map makes Greenland look about as big as Africa, which is really about <mark class="unchecked">14 times</mark> larger.</li><li><strong>Latitude and longitude:</strong> Latitude measures north or south of the equator. Longitude measures east or west of Greenwich, chosen as zero in <mark class="unchecked">1884</mark>.</li></ul>
+</div></section>
+<section class="block alt" id="africa"><div class="wrap">
+  <h2>Africa</h2>
+  <ul class="facts"><li><strong>Size:</strong> About <mark class="unchecked">30.4 million km²</mark>, second largest</li><li><strong>People:</strong> About <mark class="unchecked">1.5 billion</mark>, in <mark class="unchecked">54</mark> countries. It has the youngest population of any continent.</li><li><strong>Landmarks:</strong> The Sahara, the Nile, the Congo rainforest, Kilimanjaro (<mark class="unchecked">5,895 m</mark>) and the Great Rift Valley</li><li><strong>Largest country:</strong> Algeria by area, Nigeria by population</li><li><strong>Worth knowing:</strong> Our species began here <mark class="unchecked">300,000 or so</mark> years ago. About <mark class="unchecked">2,000</mark> languages are spoken.</li></ul>
+  <p class="read"><a href="history-egypt.html">Ancient Egypt</a> · <a href="history-carthage.html">Carthage</a> · <a href="history-boer-war.html">The Boer War</a></p>
+</div></section>
+<section class="block" id="asia"><div class="wrap">
+  <h2>Asia</h2>
+  <ul class="facts"><li><strong>Size:</strong> About <mark class="unchecked">44.6 million km²</mark>, the largest</li><li><strong>People:</strong> About <mark class="unchecked">4.8 billion</mark>, over half of everyone alive, in about <mark class="unchecked">48</mark> countries</li><li><strong>Landmarks:</strong> Mount Everest, the Gobi, the Yangtze, Lake Baikal and the Arabian Desert</li><li><strong>Largest country:</strong> China by area if Russia is counted in Europe, India by population</li><li><strong>Worth knowing:</strong> The world's largest religions all began in Asia, and so did the first cities.</li></ul>
+  <p class="read"><a href="history-india.html">India through history</a> · <a href="history-ottomans.html">The Ottoman Empire</a> · <a href="religion.html">Religions of the world</a></p>
+</div></section>
+<section class="block alt" id="europe"><div class="wrap">
+  <h2>Europe</h2>
+  <ul class="facts"><li><strong>Size:</strong> About <mark class="unchecked">10.2 million km²</mark>. It shares one landmass with Asia, and the border between them is a matter of custom.</li><li><strong>People:</strong> About <mark class="unchecked">745 million</mark>, in <mark class="unchecked">44 to 50</mark> countries, depending on who is counting</li><li><strong>Landmarks:</strong> The Alps, the Danube, the Norwegian fjords and the Mediterranean coast</li><li><strong>Largest country:</strong> Russia, by both area and population, most of it living west of the Urals</li><li><strong>Worth knowing:</strong> It has the world's smallest country, Vatican City, at under <mark class="unchecked">half a square kilometre</mark>.</li></ul>
+  <p class="read"><a href="history-rome.html">Ancient Rome</a> · <a href="history-ww1.html">The First World War</a> · <a href="history-ww2.html">The Second World War</a></p>
+</div></section>
+<section class="block" id="north-america"><div class="wrap">
+  <h2>North America</h2>
+  <ul class="facts"><li><strong>Size:</strong> About <mark class="unchecked">24.7 million km²</mark>, including Central America, the Caribbean and Greenland</li><li><strong>People:</strong> About <mark class="unchecked">610 million</mark>, in <mark class="unchecked">23</mark> countries</li><li><strong>Landmarks:</strong> The Rocky Mountains, the Great Lakes, the Mississippi and the Grand Canyon</li><li><strong>Largest country:</strong> Canada by area, the United States by population</li><li><strong>Worth knowing:</strong> People have lived here for at least <mark class="unchecked">15,000 years</mark>, and probably longer.</li></ul>
+</div></section>
+<section class="block alt" id="south-america"><div class="wrap">
+  <h2>South America</h2>
+  <ul class="facts"><li><strong>Size:</strong> About <mark class="unchecked">17.8 million km²</mark></li><li><strong>People:</strong> About <mark class="unchecked">435 million</mark>, in <mark class="unchecked">12</mark> countries</li><li><strong>Landmarks:</strong> The Andes (the longest mountain range on land), the Amazon, the Atacama Desert and Angel Falls</li><li><strong>Largest country:</strong> Brazil, with about half of the land and the people</li><li><strong>Worth knowing:</strong> The Inca ran an empire along the Andes, linked by about <mark class="unchecked">40,000 km</mark> of roads, without wheeled transport.</li></ul>
+</div></section>
+<section class="block" id="oceania"><div class="wrap">
+  <h2>Oceania</h2>
+  <ul class="facts"><li><strong>Size:</strong> About <mark class="unchecked">8.5 million km²</mark>, mostly Australia</li><li><strong>People:</strong> About <mark class="unchecked">46 million</mark>, in <mark class="unchecked">14</mark> countries</li><li><strong>Landmarks:</strong> The Great Barrier Reef, Uluru, New Zealand's Southern Alps and thousands of Pacific islands</li><li><strong>Worth knowing:</strong> Aboriginal Australians have lived there for <mark class="unchecked">50,000 years or more</mark>. Polynesian sailors settled the far Pacific by reading stars and swells.</li></ul>
+</div></section>
+<section class="block alt" id="antarctica"><div class="wrap">
+  <h2>Antarctica</h2>
+  <ul class="facts"><li><strong>Size:</strong> About <mark class="unchecked">14 million km²</mark>, nearly all under ice about <mark class="unchecked">2 km</mark> thick on average</li><li><strong>People:</strong> No permanent residents, and <mark class="unchecked">1,000 to 5,000</mark> researchers depending on the season</li><li><strong>Countries:</strong> None. The Antarctic Treaty, signed in <mark class="unchecked">1959</mark>, keeps it for peace and science.</li><li><strong>Worth knowing:</strong> It holds about <mark class="unchecked">60 to 70 percent</mark> of the world's fresh water, and it is the largest desert on Earth.</li></ul>
+</div></section>
+<section class="block" id="countries"><div class="wrap">
+  <h2>How many countries are there?</h2>
+  <p class="text">It depends on who is counting. The United Nations has <mark class="unchecked">193</mark> members and <mark class="unchecked">two</mark> observer states, the Vatican and Palestine. Others, such as Kosovo and Taiwan, govern themselves but are recognized by only some countries.</p>
+  <ul class="facts"><li><strong>Largest by area:</strong> Russia, Canada, China, the United States and Brazil</li><li><strong>Largest by population:</strong> India, China, the United States, Indonesia and Pakistan</li><li><strong>Most neighbours:</strong> China and Russia, with <mark class="unchecked">14</mark> each</li><li><strong>Landlocked:</strong> About <mark class="unchecked">44</mark> countries have no coast.</li></ul>
+  <p class="read"><a href="https://www.cia.gov/the-world-factbook/" rel="noreferrer">The World Factbook</a></p>
+</div></section>
+<section class="block alt" id="borders"><div class="wrap">
+  <h2>How borders change</h2>
+  <p class="text">The political map is always changing. A map from <mark class="unchecked">1900</mark> would show fewer than <mark class="unchecked">60</mark> independent countries.</p>
+  <ul class="events-list">
+    <li><span class="date"><mark class="unchecked">1494</mark></span><div><strong>Treaty of Tordesillas</strong><p>Spain and Portugal divide the newly reached lands between them, without asking anyone who lives there.</p></div></li>
+    <li><span class="date"><mark class="unchecked">1648</mark></span><div><strong>Peace of Westphalia</strong><p>It ends the Thirty Years' War and is often used to mark the start of the modern state.</p></div></li>
+    <li><span class="date"><mark class="unchecked">1810s to 1820s</mark></span><div><strong>Latin American independence</strong><p>Spanish and Portuguese colonies become new countries.</p></div></li>
+    <li><span class="date"><mark class="unchecked">1884 to 1885</mark></span><div><strong>Berlin Conference</strong><p>European powers set rules for dividing Africa.</p></div></li>
+    <li><span class="date"><mark class="unchecked">1918 to 1923</mark></span><div><strong>Empires fall</strong><p>The Austro-Hungarian, German, Russian and Ottoman empires break up.</p></div></li>
+    <li><span class="date"><mark class="unchecked">1947</mark></span><div><strong>Partition of India</strong><p>India and Pakistan become separate countries.</p></div></li>
+    <li><span class="date"><mark class="unchecked">1960</mark></span><div><strong>The Year of Africa</strong><p>17 African countries become independent.</p></div></li>
+    <li><span class="date"><mark class="unchecked">1991</mark></span><div><strong>The Soviet Union ends</strong><p>15 countries emerge. Yugoslavia starts to break up too.</p></div></li>
+    <li><span class="date"><mark class="unchecked">2011</mark></span><div><strong>South Sudan</strong><p>It is the newest member of the United Nations.</p></div></li>
+  </ul>
+</div></section>
+<section class="block" id="climate"><div class="wrap">
+  <h2>Climate zones</h2>
+  <ul class="facts"><li><strong>Tropical:</strong> Hot all year, with heavy rain near the equator, and wet and dry seasons further out</li><li><strong>Dry:</strong> Deserts and grasslands, many of them around 30 degrees north and south, where dry air sinks</li><li><strong>Temperate:</strong> Mild winters, often near coasts</li><li><strong>Continental:</strong> Warm summers and cold winters, far from the sea</li><li><strong>Polar:</strong> No month has an average above <mark class="unchecked">10 °C</mark></li></ul>
+  <p class="read"><a href="weather.html">How we know about past weather</a></p>
+</div></section>
+<section class="block alt" id="explore"><div class="wrap">
+  <h2>Explore more</h2>
+  <p class="text">Free sites worth a visit.</p>
+  <ul class="sources">
+    <li><a href="https://historicborders.app/" rel="noreferrer">Historic Borders</a>: 53 world maps of countries, empires and peoples, from early prehistory to 2010. Move along the timeline to watch the borders change.</li>
+    <li><a href="https://dinosaurpictures.org/ancient-earth" rel="noreferrer">Ancient Earth globe</a>: spin the planet and see where land and sea were, step by step, over hundreds of millions of years. You can type in a city to see where it was.</li>
+    <li><a href="https://geacron.com/home-en/" rel="noreferrer">GeaCron</a>: a world atlas you can set to any year since 3000 BC</li>
+  </ul>
+</div></section>
+<section class="block" id="more"><div class="wrap">
+  <h2>Read more</h2>
+  <p class="read"><a href="https://en.wikipedia.org/wiki/Geography" rel="noreferrer">Geography (Wikipedia)</a> · <a href="https://en.wikipedia.org/wiki/Continent" rel="noreferrer">Continent (Wikipedia)</a></p>
+</div></section>
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>© 2026 Active Planet</span>
+    <span><a href="mailto:info@activeplanet.ca">info@activeplanet.ca</a> · <a href="projects/index.html">Projects &amp; experiments</a></span>
+    <span class="footer-credit">Earth imagery: NASA Earth Observatory</span>
+  </div>
+</footer>
+<script src="js/stars.js?v=20261225a"></script>
+<script type="module" src="js/globe3d.js?v=20261225a"></script>
+<script nomodule src="js/globe.js?v=20261225a" defer></script>
+<script src="js/logo.js"></script>
+<script src="js/menu.js?v=20261227g"></script>
+</body>
+</html>

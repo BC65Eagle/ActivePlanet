@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The browser itself blocks this page from connecting to anywhere else or submitting anything -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Volcanoes | Active Planet</title>
+<meta name="description" content="An interactive map of about 1,600 volcanoes, a tour of the biggest eruptions in history, the major volcanoes of the world, and how eruptions work.">
+<link rel="canonical" href="https://activeplanet.ca/volcanoes.html">
+<meta property="og:title" content="Volcanoes | Active Planet">
+<meta property="og:description" content="An interactive map of about 1,600 volcanoes, a tour of the biggest eruptions in history, the major volcanoes of the world, and how eruptions work.">
+<meta property="og:url" content="https://activeplanet.ca/volcanoes.html">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="css/style.css?v=20261231l">
+<link rel="stylesheet" href="css/weather.css?v=20261227g">
+<link rel="stylesheet" href="css/topics.css?v=20261231l">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="index.html" aria-label="Active Planet home">
+      <span class="logo-mark" aria-hidden="true"></span>
+      <span class="logo-text">Active <span>Planet</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="ai-consulting.html">AI help</a></li>
+        <li><a href="web-design.html">Websites</a></li>
+        <li><a href="insights/index.html">Insights</a></li>
+        <li class="topics here">
+          <button type="button" aria-expanded="false" aria-controls="topics-menu">Topics</button>
+          <ul id="topics-menu">
+            <li><a href="astronomy.html">Astronomy</a></li>
+            <li><a href="astrology.html">Astrology</a></li>
+            <li><a href="biographies.html">Biographies</a></li>
+            <li><a href="culture.html">Culture</a></li>
+            <li><a href="earth.html">Earth</a></li>
+            <li><a href="geography.html">Geography</a></li>
+            <li><a href="history.html">History</a></li>
+            <li><a href="languages.html">Languages</a></li>
+            <li><a href="mathematics.html">Mathematics</a></li>
+            <li><a href="philosophy.html">Philosophy</a></li>
+            <li><a href="religion.html">Religion</a></li>
+            <li><a href="science.html">Science</a></li>
+            <li><a href="technology.html">Technology</a></li>
+            <li><a href="timeline.html">Timeline</a></li>
+            <li><a href="volcanoes.html" aria-current="page">Volcanoes</a></li>
+            <li><a href="weather.html">Weather</a></li>
+            <li><a href="xylophones.html">Xylophones</a></li>
+          </ul>
+        </li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<header class="page-head banner"><div class="wrap">
+  <canvas class="globe mini" id="globe" role="img" aria-label="The Earth turning in space" hidden></canvas>
+  <h1>Volcanoes</h1>
+  <p class="lede">Where they are, why they erupt, and the eruptions that changed history.</p>
+</div></header>
+<section class="block top"><div class="wrap">
+  <p class="flag-key"><mark class="unchecked">Yellow highlight</mark> marks dates, figures and claims we haven't checked against a source yet.</p>
+  <nav class="jump spaced" aria-label="On this page"><a href="#map">The volcano map</a><a href="#glance">At a glance</a><a href="#why">Why volcanoes happen</a><a href="#kinds">Kinds of volcano</a><a href="#size">How big is an eruption?</a><a href="#eruptions">The big eruptions, oldest to newest</a><a href="#major">Major volcanoes around the world</a><a href="#dangers">What makes them dangerous</a><a href="#watching">How scientists watch them</a><a href="#good">The good they do</a><a href="#space">Volcanoes beyond Earth</a><a href="#explore">Explore more</a></nav>
+</div></section>
+<section class="block alt" id="map"><div class="wrap">
+  <h2>The volcano map</h2>
+  <p class="text">Every dot is a volcano, about 1,600 in all. The orange band is the Ring of Fire. Tap one to see what it is, or play the tour to visit the big eruptions in order. Turn the globe with your finger or mouse, or switch to a flat map.</p>
+  <noscript><p class="note">The moving map needs JavaScript. The eruptions are all listed below.</p></noscript>
+  <div class="sky-panel plate-panel" id="plate-panel">
+    <div class="sky-controls">
+      <label><input type="radio" name="sky-view" value="globe" checked> Globe</label>
+      <label><input type="radio" name="sky-view" value="flat"> Flat map</label>
+      <button type="button" id="sky-in" aria-label="Zoom in">+</button>
+      <button type="button" id="sky-out" aria-label="Zoom out">&minus;</button>
+      <button type="button" id="sky-reset">Reset view</button>
+      <button type="button" class="main" id="v-ring">Ring of Fire</button>
+    </div>
+    <div class="plate-stage">
+      <canvas id="sky" tabindex="0" role="img" aria-label="The Earth with its volcanoes and plate edges. Arrow keys turn it, plus and minus zoom. The eruption shown is described below, and all of them are listed on this page."></canvas>
+      <canvas id="plate-names" aria-hidden="true"></canvas>
+    </div>
+    <div aria-live="polite">
+      <p id="sky-date"></p>
+      <p class="plate-story"><strong id="plate-title"></strong><br><span id="plate-words"></span></p>
+    </div>
+    <input id="sky-time" type="range" step="1" value="0" aria-label="Eruption shown, oldest to newest">
+    <div class="sky-ends sky-muted"><span>Oldest</span><span>Newest</span></div>
+    <div class="sky-controls">
+      <button type="button" id="sky-rewind">&#9664; Previous</button>
+      <button type="button" class="main" id="sky-play">Play the tour &#9654;</button>
+      <button type="button" id="v-next">Next &#9654;</button>
+      <label>Speed <select id="sky-speed"><option value="9">Slow</option><option value="6" selected>Medium</option><option value="3">Fast</option></select></label>
+    </div>
+    <div class="sky-controls">
+      <label><input type="checkbox" id="v-all" checked> All volcanoes</label>
+      <label><input type="checkbox" id="v-edges" checked> Plate edges</label>
+      <label><input type="checkbox" id="plate-labels"> Place names</label>
+    </div>
+    <p class="sky-muted"><span class="key-item"><span class="key spot"></span>Volcano</span> <span class="key-item"><span class="key big"></span>Big eruption on the tour</span> <span class="key-item"><span class="key dive"></span>Plates meeting, one sinking</span> <span class="key-item"><span class="key ridge"></span>Plates pulling apart</span> <span class="key-item"><span class="key other"></span>Other plate edges</span></p>
+  </div>
+  <img class="plate-plain" id="plate-plain" src="images/earth-day.jpg" width="2048" height="1024" alt="Map of the Earth today" hidden>
+  <p class="note">The dots include volcanoes that haven't erupted for a very long time, and some heights and places are approximate. The list comes from <a href="https://www.wikidata.org/" rel="noreferrer">Wikidata</a> (public domain), for entries with a Smithsonian volcano number. Plate edges: <a href="https://doi.org/10.1016/j.earscirev.2020.103477" rel="noreferrer">Merdith and others, 2021</a> (<a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">CC BY 4.0</a>), simplified, from the <a href="https://gwsdoc.gplates.org/" rel="noreferrer">GPlates Web Service</a>. Land: NASA Blue Marble. Nothing is stored or sent.</p>
+</div></section>
+<section class="block" id="glance"><div class="wrap">
+  <h2>At a glance</h2>
+  <ul class="facts"><li><strong>What a volcano is:</strong> An opening where melted rock, ash and gas reach the surface. Melted rock is called magma underground and lava once it is out.</li><li><strong>How many:</strong> About <mark class="unchecked">1,350</mark> could erupt again, not counting the long chains under the oceans. Around <mark class="unchecked">40 to 50</mark> are erupting at any moment.</li><li><strong>Where:</strong> About <mark class="unchecked">75 percent</mark> of active volcanoes on land are around the Pacific, in the Ring of Fire.</li><li><strong>Living nearby:</strong> Hundreds of millions of people do. Old ash and lava break down into rich soil.</li></ul>
+</div></section>
+<section class="block alt" id="why"><div class="wrap">
+  <h2>Why volcanoes happen</h2>
+  <div class="two-up deep">
+    <div class="offer" id="where-plates-meet">
+      <h3>Where plates meet</h3>
+      <p class="dates">The Ring of Fire</p>
+      <dl class="rows"><div><dt>What happens</dt><dd>Ocean floor sinks under another plate. Water from it helps the hot rock above to melt.</dd></div><div><dt>What it makes</dt><dd>Steep, explosive volcanoes, such as Fuji, Pinatubo and St. Helens</dd></div></dl>
+    </div>
+    <div class="offer" id="where-plates-pull-apart">
+      <h3>Where plates pull apart</h3>
+      <p class="dates">Ridges and rifts</p>
+      <dl class="rows"><div><dt>What happens</dt><dd>The ground opens, pressure drops, and hot rock from below melts as it rises</dd></div><div><dt>What it makes</dt><dd>Most of the lava on Earth, nearly all of it on the sea floor. Iceland and East Africa are places to see it on land.</dd></div></dl>
+    </div>
+    <div class="offer" id="over-a-hot-spot">
+      <h3>Over a hot spot</h3>
+      <p class="dates">Far from plate edges</p>
+      <dl class="rows"><div><dt>What happens</dt><dd>Unusually hot rock rises from deep down while the plate slides over it</dd></div><div><dt>What it makes</dt><dd>Lines of volcanoes that get older as you go along, such as Hawaii. Yellowstone sits over one too.</dd></div></dl>
+      <p class="read"><a href="earth.html#move">Watch the plates move</a></p>
+    </div>
+  </div>
+</div></section>
+<section class="block" id="kinds"><div class="wrap">
+  <h2>Kinds of volcano</h2>
+  <div class="two-up deep">
+    <div class="offer" id="shield">
+      <h3>Shield</h3>
+      <p class="dates">Wide and gentle</p>
+      <dl class="rows"><div><dt>Built by</dt><dd>Runny lava that flows a long way</dd></div><div><dt>Examples</dt><dd>Mauna Loa and Kīlauea in Hawaii</dd></div></dl>
+    </div>
+    <div class="offer" id="stratovolcano">
+      <h3>Stratovolcano</h3>
+      <p class="dates">Tall and steep</p>
+      <dl class="rows"><div><dt>Built by</dt><dd>Layers of ash and thick, sticky lava. These cause many of the deadliest eruptions.</dd></div><div><dt>Examples</dt><dd>Fuji, Vesuvius, Mayon and Cotopaxi</dd></div></dl>
+    </div>
+    <div class="offer" id="cinder-cone">
+      <h3>Cinder cone</h3>
+      <p class="dates">Small and quick to grow</p>
+      <dl class="rows"><div><dt>Built by</dt><dd>Blobs of lava that cool in the air and pile up around one vent</dd></div><div><dt>Examples</dt><dd>Parícutin in Mexico, which grew from a farm field</dd></div></dl>
+    </div>
+    <div class="offer" id="caldera">
+      <h3>Caldera</h3>
+      <p class="dates">A huge bowl</p>
+      <dl class="rows"><div><dt>Built by</dt><dd>The ground falling in after a giant eruption empties the space beneath</dd></div><div><dt>Examples</dt><dd>Toba, Yellowstone and Crater Lake</dd></div></dl>
+    </div>
+    <div class="offer" id="fissure">
+      <h3>Fissure</h3>
+      <p class="dates">A long crack</p>
+      <dl class="rows"><div><dt>Built by</dt><dd>Lava pouring from a line instead of a single hole</dd></div><div><dt>Examples</dt><dd>Laki in Iceland</dd></div></dl>
+    </div>
+    <div class="offer" id="underwater">
+      <h3>Underwater</h3>
+      <p class="dates">Hidden from view</p>
+      <dl class="rows"><div><dt>Built by</dt><dd>Eruptions on the sea floor, some of which grow into islands</dd></div><div><dt>Examples</dt><dd>Surtsey in Iceland, and Hunga Tonga–Hunga Haʻapai</dd></div></dl>
+    </div>
+  </div>
+</div></section>
+<section class="block alt" id="size"><div class="wrap">
+  <h2>How big is an eruption?</h2>
+  <p class="text">The Volcanic Explosivity Index, or VEI, runs from 0 to 8. From 2 upward, each step means about ten times more material thrown out.</p>
+  <ul class="facts"><li><strong>0 to 1:</strong> Gentle lava flows, as often seen in Hawaii</li><li><strong>2 to 3:</strong> Explosive, with ash clouds a few kilometres high. They happen somewhere every year.</li><li><strong>4:</strong> At least a tenth of a cubic kilometre of ash and rock. Eyjafjallajökull in 2010 was <mark class="unchecked">a 4</mark>.</li><li><strong>5:</strong> At least 1 cubic kilometre. St. Helens in 1980.</li><li><strong>6:</strong> At least 10 cubic kilometres. Krakatoa in 1883 and Pinatubo in 1991.</li><li><strong>7:</strong> At least 100 cubic kilometres. Tambora in 1815.</li><li><strong>8:</strong> At least 1,000 cubic kilometres, often called a supereruption. Toba, about 74,000 years ago.</li></ul>
+  <p class="text">The scale measures size, not harm. A small eruption near a town can kill far more people than a giant one in the wild.</p>
+</div></section>
+<section class="block" id="eruptions"><div class="wrap">
+  <h2>The big eruptions, oldest to newest</h2>
+  <p class="text">These are the stops on the map's tour.</p>
+  <ul class="events-list">
+    <li data-lat="67" data-lon="90" data-vei="8"><span class="date">About 252 million years ago</span><div><strong>Siberian Traps</strong><p>Lava floods a huge part of Siberia over about two million years. Most scientists link it to the worst extinction known.</p><a class="tag" href="https://en.wikipedia.org/wiki/Siberian_Traps" rel="noreferrer">Read more</a> </div></li>
+    <li data-lat="18.85" data-lon="73.72" data-vei="8"><span class="date"><mark class="unchecked">About 66 million years ago</mark></span><div><strong>Deccan Traps</strong><p>Lava flows pile up more than 2 km thick in western India. They erupted around the time an asteroid ended the age of dinosaurs, and how much each mattered is still debated.</p><a class="tag" href="https://en.wikipedia.org/wiki/Deccan_Traps" rel="noreferrer">Read more</a> </div></li>
+    <li data-lat="44.4" data-lon="-110.7" data-vei="8"><span class="date"><mark class="unchecked">About 640,000 years ago</mark></span><div><strong>Yellowstone</strong><p>The latest of three giant eruptions leaves a caldera across the northwestern United States. Steam and geysers still rise there.</p><a class="tag" href="https://en.wikipedia.org/wiki/Yellowstone_Caldera" rel="noreferrer">Read more</a> </div></li>
+    <li data-lat="2.68" data-lon="98.88" data-vei="8"><span class="date">About 74,000 years ago</span><div><strong>Toba</strong><p>The largest known explosive eruption of the last two million years or more. It leaves the basin that now holds Lake Toba in Sumatra.</p><a class="tag" href="https://en.wikipedia.org/wiki/Youngest_Toba_eruption" rel="noreferrer">Read more</a> </div></li>
+    <li data-lat="40.83" data-lon="14.14" data-vei="7"><span class="date"><mark class="unchecked">About 40,000 years ago</mark></span><div><strong>Campi Flegrei</strong><p>The biggest explosive eruption in Europe for 200,000 years, beside today's Naples. The ground there still rises and falls.</p><a class="tag" href="https://en.wikipedia.org/wiki/Campanian_Ignimbrite_eruption" rel="noreferrer">Read more</a> </div></li>
+    <li data-lat="42.93" data-lon="-122.12" data-vei="7"><span class="date"><mark class="unchecked">About 5700 BC</mark></span><div><strong>Mount Mazama</strong><p>The mountain collapses and leaves Crater Lake, the deepest lake in the United States. Stories of the Klamath people describe the event.</p><a class="tag" href="https://en.wikipedia.org/wiki/Mount_Mazama" rel="noreferrer">Read more</a> </div></li>
+    <li data-lat="36.41" data-lon="25.4" data-vei="7"><span class="date">About 1600 BC</span><div><strong>Santorini (Thera)</strong><p>It buries the Minoan town of Akrotiri and sends waves across the Aegean Sea. The exact date is still argued over.</p><a class="tag" href="https://en.wikipedia.org/wiki/Minoan_eruption" rel="noreferrer">Read more</a> </div></li>
+    <li data-lat="40.82" data-lon="14.44" data-vei="5"><span class="date">79</span><div><strong>Vesuvius</strong><p>Ash and fast, burning clouds bury Pompeii and Herculaneum. Pliny the Younger's letters give us an eyewitness account.</p><a class="tag" href="https://en.wikipedia.org/wiki/Eruption_of_Mount_Vesuvius_in_79_AD" rel="noreferrer">Read more</a> </div></li>
+    <li data-lat="-38.82" data-lon="175.92" data-vei="7"><span class="date">About 232</span><div><strong>Taupō</strong><p>The most recent major eruption of this New Zealand volcano, whose basin holds the country's largest lake.</p><a class="tag" href="https://en.wikipedia.org/wiki/Hatepe_eruption" rel="noreferrer">Read more</a> </div></li>
+    <li data-lat="13.67" data-lon="-89.05" data-vei="6"><span class="date">About 431</span><div><strong>Ilopango</strong><p>The largest eruption in El Salvador in historic times covers Maya lands in ash.</p><a class="tag" href="https://en.wikipedia.org/wiki/Tierra_Blanca_Joven_eruption" rel="noreferrer">Read more</a> </div></li>
+    <li data-lat="41.99" data-lon="128.08" data-vei="6"><span class="date">946</span><div><strong>Paektu</strong><p>The "Millennium Eruption" on the border of China and North Korea drops ash as far as Japan.</p><a class="tag" href="https://en.wikipedia.org/wiki/946_eruption_of_Mount_Paektu" rel="noreferrer">Read more</a> </div></li>
+    <li data-lat="-8.41" data-lon="116.41" data-vei="7"><span class="date">1257</span><div><strong>Samalas, Lombok</strong><p>One of the largest eruptions of the last 10,000 years. Scientists knew it from ash in polar ice long before they worked out, <mark class="unchecked">in 2013</mark>, which volcano it was.</p><a class="tag" href="https://en.wikipedia.org/wiki/1257_Samalas_eruption" rel="noreferrer">Read more</a> </div></li>
+    <li data-lat="-16.62" data-lon="-70.85" data-vei="6"><span class="date">1600</span><div><strong>Huaynaputina</strong><p>The largest eruption recorded in South America. Cold summers follow, and <mark class="unchecked">a famine in Russia</mark> has been linked to it.</p><a class="tag" href="https://en.wikipedia.org/wiki/Huaynaputina" rel="noreferrer">Read more</a> </div></li>
+    <li data-lat="40.82" data-lon="14.43" data-vei="4"><span class="date">1631</span><div><strong>Vesuvius</strong><p>Its deadliest eruption since Roman times kills <mark class="unchecked">3,000 to 6,000</mark> people.</p><a class="tag" href="https://en.wikipedia.org/wiki/1631_eruption_of_Mount_Vesuvius" rel="noreferrer">Read more</a> </div></li>
+    <li data-lat="35.36" data-lon="138.73" data-vei="5"><span class="date">1707</span><div><strong>Mount Fuji</strong><p>Fuji's last confirmed eruption covers the land to the east, including Edo (now Tokyo), in ash.</p><a class="tag" href="https://en.wikipedia.org/wiki/H%C5%8Dei_eruption" rel="noreferrer">Read more</a> </div></li>
+    <li data-lat="64.06" data-lon="-18.23" data-vei="4"><span class="date">1783 to 1784</span><div><strong>Laki</strong><p>A crack in Iceland pours out lava and poisonous gas for eight months. <mark class="unchecked">About a fifth</mark> of Iceland's people die in the famine that follows.</p><a class="tag" href="https://en.wikipedia.org/wiki/Laki" rel="noreferrer">Read more</a> </div></li>
+    <li data-lat="32.8" data-lon="130.3" data-vei="2"><span class="date">1792</span><div><strong>Mount Unzen</strong><p>Part of the mountain collapses into the sea. The landslide and the waves it makes kill about 15,000 people, Japan's worst volcanic disaster.</p><a class="tag" href="https://en.wikipedia.org/wiki/1792_Unzen_landslide_and_tsunami" rel="noreferrer">Read more</a> </div></li>
+    <li data-lat="-8.25" data-lon="118" data-vei="7"><span class="date">1815</span><div><strong>Tambora</strong><p>The most powerful eruption in recorded history. So much haze reaches the upper air that 1816 becomes the "Year Without a Summer", with failed harvests in many countries.</p><a class="tag" href="https://en.wikipedia.org/wiki/1815_eruption_of_Mount_Tambora" rel="noreferrer">Read more</a> </div></li>
+    <li data-lat="-6.1" data-lon="105.42" data-vei="6"><span class="date">1883</span><div><strong>Krakatoa</strong><p>The island blows apart. The sound is heard about 4,800 km away, and giant waves cause most of the <mark class="unchecked">36,000 or more</mark> deaths.</p><a class="tag" href="https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa" rel="noreferrer">Read more</a> </div></li>
+    <li data-lat="-38.23" data-lon="176.51" data-vei="5"><span class="date">1886</span><div><strong>Mount Tarawera</strong><p>A 17 km rift opens in New Zealand, killing an estimated 120 people. The famous Pink and White Terraces are lost.</p><a class="tag" href="https://en.wikipedia.org/wiki/1886_eruption_of_Mount_Tarawera" rel="noreferrer">Read more</a> </div></li>
+    <li data-lat="14.81" data-lon="-61.17" data-vei="4"><span class="date">1902</span><div><strong>Mount Pelée</strong><p>A burning cloud destroys the town of Saint-Pierre in Martinique within minutes. <mark class="unchecked">About 28,000</mark> people die.</p><a class="tag" href="https://en.wikipedia.org/wiki/1902_eruption_of_Mount_Pel%C3%A9e" rel="noreferrer">Read more</a> </div></li>
+    <li data-lat="58.27" data-lon="-155.16" data-vei="6"><span class="date">1912</span><div><strong>Novarupta</strong><p>The largest eruption of the 20th century, in a part of Alaska so remote that <mark class="unchecked">nobody is known to have died</mark>.</p><a class="tag" href="https://en.wikipedia.org/wiki/Novarupta" rel="noreferrer">Read more</a> </div></li>
+    <li data-lat="19.49" data-lon="-102.25" data-vei="4"><span class="date">1943 to 1952</span><div><strong>Parícutin</strong><p>A new volcano rises in a Mexican farmer's cornfield and grows to 424 m. Scientists watch one from birth to end for the first time.</p><a class="tag" href="https://en.wikipedia.org/wiki/Par%C3%ADcutin" rel="noreferrer">Read more</a> </div></li>
+    <li data-lat="-8.95" data-lon="148.15" data-vei="4"><span class="date">1951</span><div><strong>Mount Lamington</strong><p>Few people knew that this forested mountain in Papua New Guinea was a volcano. Nearly 3,000 die.</p><a class="tag" href="https://en.wikipedia.org/wiki/1951_eruption_of_Mount_Lamington" rel="noreferrer">Read more</a> </div></li>
+    <li data-lat="63.3" data-lon="-20.61" data-vei="3"><span class="date">1963 to 1967</span><div><strong>Surtsey</strong><p>A new island rises from the sea off Iceland. Biologists still study how life moves in.</p><a class="tag" href="https://en.wikipedia.org/wiki/Surtsey" rel="noreferrer">Read more</a> </div></li>
+    <li data-lat="63.43" data-lon="-20.25" data-vei="3"><span class="date">1973</span><div><strong>Eldfell</strong><p>It opens without warning beside a fishing town on Heimaey, Iceland. People <mark class="unchecked">spray the lava with seawater</mark> to help save the harbour.</p><a class="tag" href="https://en.wikipedia.org/wiki/Eldfell" rel="noreferrer">Read more</a> </div></li>
+    <li data-lat="46.2" data-lon="-122.19" data-vei="5"><span class="date">1980</span><div><strong>Mount St. Helens</strong><p>The north side of the mountain collapses in a giant landslide, and the blast flattens forests for kilometres. <mark class="unchecked">57</mark> people die.</p><a class="tag" href="https://en.wikipedia.org/wiki/1980_eruption_of_Mount_St._Helens" rel="noreferrer">Read more</a> </div></li>
+    <li data-lat="4.9" data-lon="-75.32" data-vei="3"><span class="date">1985</span><div><strong>Nevado del Ruiz</strong><p>A fairly small eruption melts ice at the top. Mudflows bury the town of Armero, Colombia, and about 23,000 people die despite earlier warnings.</p><a class="tag" href="https://en.wikipedia.org/wiki/Armero_tragedy" rel="noreferrer">Read more</a> </div></li>
+    <li data-lat="6.44" data-lon="10.3" data-vei="1"><span class="date">1986</span><div><strong>Lake Nyos</strong><p>No lava at all: a lake in a Cameroon crater suddenly releases carbon dioxide, which smothers more than 1,700 people. Pipes now let the gas out safely.</p><a class="tag" href="https://en.wikipedia.org/wiki/Lake_Nyos_disaster" rel="noreferrer">Read more</a> </div></li>
+    <li data-lat="15.14" data-lon="120.35" data-vei="6"><span class="date">1991</span><div><strong>Pinatubo</strong><p>The second-largest eruption of the 20th century. Scientists' warnings get <mark class="unchecked">tens of thousands</mark> of people out in time. The haze cools the world by <mark class="unchecked">about 0.5 °C</mark> for a year or so.</p><a class="tag" href="https://en.wikipedia.org/wiki/1991_eruption_of_Mount_Pinatubo" rel="noreferrer">Read more</a> </div></li>
+    <li data-lat="16.72" data-lon="-62.18" data-vei="3"><span class="date">1995 to 2013</span><div><strong>Soufrière Hills</strong><p>It buries Plymouth, the capital of Montserrat. About two thirds of the people leave the island.</p><a class="tag" href="https://en.wikipedia.org/wiki/Soufri%C3%A8re_Hills" rel="noreferrer">Read more</a> </div></li>
+    <li data-lat="63.6" data-lon="-19.6" data-vei="4"><span class="date">2010</span><div><strong>Eyjafjallajökull</strong><p>Ash from Iceland closes much of Europe's airspace for six days.</p><a class="tag" href="https://en.wikipedia.org/wiki/2010_eruptions_of_Eyjafjallaj%C3%B6kull" rel="noreferrer">Read more</a> </div></li>
+    <li data-lat="19.46" data-lon="-154.9" data-vei="3"><span class="date">2018</span><div><strong>Kīlauea</strong><p>Two dozen cracks open in a neighbourhood in Hawaii. Lava destroys <mark class="unchecked">about 700</mark> homes.</p><a class="tag" href="https://en.wikipedia.org/wiki/2018_lower_Puna_eruption" rel="noreferrer">Read more</a> </div></li>
+    <li data-lat="14.47" data-lon="-90.88" data-vei="3"><span class="date">2018</span><div><strong>Volcán de Fuego</strong><p>Fast, hot flows reach villages in Guatemala and kill about 200 people.</p><a class="tag" href="https://en.wikipedia.org/wiki/2018_Volc%C3%A1n_de_Fuego_eruption" rel="noreferrer">Read more</a> </div></li>
+    <li data-lat="-37.52" data-lon="177.18" data-vei="2"><span class="date">2019</span><div><strong>Whakaari / White Island</strong><p>The New Zealand island erupts while 47 people are on it, many of them tourists. Twenty-two die.</p><a class="tag" href="https://en.wikipedia.org/wiki/2019_Whakaari_/_White_Island_eruption" rel="noreferrer">Read more</a> </div></li>
+    <li data-lat="28.61" data-lon="-17.87" data-vei="3"><span class="date">2021</span><div><strong>Cumbre Vieja</strong><p>Lava flows through towns on La Palma in the Canary Islands for 85 days. About 7,000 people are moved out.</p><a class="tag" href="https://en.wikipedia.org/wiki/2021_Cumbre_Vieja_volcanic_eruption" rel="noreferrer">Read more</a> </div></li>
+    <li data-lat="-20.55" data-lon="-175.39" data-vei="5"><span class="date">2022</span><div><strong>Hunga Tonga–Hunga Haʻapai</strong><p>An undersea volcano in Tonga makes the largest explosion in the air ever recorded by modern instruments. The pressure wave circles the globe.</p><a class="tag" href="https://en.wikipedia.org/wiki/2022_Hunga_Tonga%E2%80%93Hunga_Ha%CA%BBapai_eruption_and_tsunami" rel="noreferrer">Read more</a> </div></li>
+  </ul>
+</div></section>
+<section class="block alt" id="major"><div class="wrap">
+  <h2>Major volcanoes around the world</h2>
+  <p class="text">Heights are from Wikidata unless marked in yellow.</p>
+  <div class="two-up deep">
+    <div class="offer" id="africa-and-the-middle-east">
+      <h3>Africa and the Middle East</h3>
+      <p class="dates">Rifts and giants</p>
+      <dl class="rows"><div><dt>Kilimanjaro, Tanzania</dt><dd>5,895 m. Africa's highest mountain, made of three volcanoes.</dd></div><div><dt>Nyiragongo, DR Congo</dt><dd>3,470 m. Its lava is unusually runny, and it threatens the city of Goma.</dd></div><div><dt>Erta Ale, Ethiopia</dt><dd>613 m. It has had a lava lake <mark class="unchecked">for much of the last century</mark>.</dd></div><div><dt>Ol Doinyo Lengai, Tanzania</dt><dd>2,960 m. The only active volcano known to erupt cool, black carbonatite lava.</dd></div><div><dt>Damavand, Iran</dt><dd><mark class="unchecked">5,609 m</mark>. The highest peak in the Middle East.</dd></div></dl>
+    </div>
+    <div class="offer" id="asia">
+      <h3>Asia</h3>
+      <p class="dates">The busiest stretch of the ring</p>
+      <dl class="rows"><div><dt>Fuji, Japan</dt><dd>3,777 m. Japan's highest mountain and a sacred place.</dd></div><div><dt>Sakurajima, Japan</dt><dd>1,117 m. It erupts very often, across the bay from the city of Kagoshima.</dd></div><div><dt>Klyuchevskaya Sopka, Russia</dt><dd>About 4,800 m. The highest active volcano in Asia.</dd></div><div><dt>Merapi, Indonesia</dt><dd>2,968 m. One of the most dangerous, close to the city of Yogyakarta.</dd></div><div><dt>Mayon, Philippines</dt><dd>2,462 m. Known for its almost perfect cone.</dd></div></dl>
+    </div>
+    <div class="offer" id="europe-and-the-atlantic">
+      <h3>Europe and the Atlantic</h3>
+      <p class="dates">Home of the word "volcano"</p>
+      <dl class="rows"><div><dt>Etna, Italy</dt><dd>3,403 m. Europe's highest active volcano, with records going back <mark class="unchecked">over 2,500 years</mark>.</dd></div><div><dt>Stromboli, Italy</dt><dd>926 m. It has thrown up small bursts of lava for so long that it is called the lighthouse of the Mediterranean.</dd></div><div><dt>Vesuvius, Italy</dt><dd>1,281 m. Its last eruption was in <mark class="unchecked">1944</mark>, and <mark class="unchecked">about 600,000</mark> people live in the danger zone.</dd></div><div><dt>Hekla, Iceland</dt><dd>1,491 m. People in the Middle Ages called it a gateway to hell.</dd></div><div><dt>Teide, Spain</dt><dd><mark class="unchecked">3,715 m</mark>. The highest point in Spain, on Tenerife.</dd></div></dl>
+    </div>
+    <div class="offer" id="the-americas">
+      <h3>The Americas</h3>
+      <p class="dates">From Alaska to the Andes</p>
+      <dl class="rows"><div><dt>Popocatépetl, Mexico</dt><dd>5,393 m. It rises near Mexico City and has been active since <mark class="unchecked">1994</mark>.</dd></div><div><dt>Cotopaxi, Ecuador</dt><dd>5,897 m. Its glaciers could cause huge mudflows.</dd></div><div><dt>Ojos del Salado, Argentina and Chile</dt><dd>6,893 m. The highest volcano on Earth.</dd></div><div><dt>Villarrica, Chile</dt><dd><mark class="unchecked">2,847 m</mark>. One of the few with a lava lake.</dd></div><div><dt>Rainier, United States</dt><dd>4,389 m. It holds more ice than any other peak in the lower 48 states.</dd></div></dl>
+    </div>
+    <div class="offer" id="pacific-and-antarctica">
+      <h3>Pacific and Antarctica</h3>
+      <p class="dates">Hot spots and ice</p>
+      <dl class="rows"><div><dt>Mauna Loa, United States</dt><dd><mark class="unchecked">4,169 m</mark>. Often called the largest active volcano on Earth. Its last eruption was in <mark class="unchecked">2022</mark>.</dd></div><div><dt>Mauna Kea, United States</dt><dd>4,207 m above the sea. Measured from its base on the sea floor it is over <mark class="unchecked">10,000 m</mark>, taller than Everest.</dd></div><div><dt>Ruapehu, New Zealand</dt><dd>2,797 m, with a warm lake in its crater</dd></div><div><dt>Yasur, Vanuatu</dt><dd>361 m. It has been erupting <mark class="unchecked">for centuries</mark>.</dd></div><div><dt>Erebus, Antarctica</dt><dd>3,794 m. The southernmost active volcano, with a lava lake in the ice.</dd></div></dl>
+    </div>
+  </div>
+</div></section>
+<section class="block" id="dangers"><div class="wrap">
+  <h2>What makes them dangerous</h2>
+  <ul class="facts"><li><strong>Pyroclastic flows:</strong> Clouds of hot gas, ash and rock that race downhill at <mark class="unchecked">100 km/h or much more</mark>. Nobody can outrun one.</li><li><strong>Mudflows (lahars):</strong> Ash mixed with rain or melted ice. They can bury towns far from the volcano, as at Armero.</li><li><strong>Ash:</strong> It collapses roofs, ruins crops, harms lungs and stops aircraft engines.</li><li><strong>Gas:</strong> Carbon dioxide and sulphur gases can suffocate people or poison their animals.</li><li><strong>Waves:</strong> Collapses and undersea blasts can cause tsunamis, as at Krakatoa.</li><li><strong>Cooling:</strong> Sulphur from big eruptions makes a haze high in the air that dims the Sun for a year or more.</li><li><strong>Lava:</strong> It destroys whatever it reaches, but usually moves slowly enough to walk away from.</li></ul>
+</div></section>
+<section class="block alt" id="watching"><div class="wrap">
+  <h2>How scientists watch them</h2>
+  <ul class="facts"><li><strong>Earthquakes:</strong> Moving magma makes small tremors, often in swarms.</li><li><strong>Swelling ground:</strong> GPS, tilt meters and satellites notice when a volcano puffs up by even a few centimetres.</li><li><strong>Gas:</strong> More sulphur dioxide can mean that fresh magma is rising.</li><li><strong>Heat:</strong> Satellites spot warm patches, even on remote islands.</li><li><strong>Old layers:</strong> Past ash and lava show how often a volcano erupts and how far its flows can reach.</li></ul>
+  <p class="text">Scientists can often tell that an eruption is becoming more likely. They can't usually say the exact day or how big it will be.</p>
+</div></section>
+<section class="block" id="good"><div class="wrap">
+  <h2>The good they do</h2>
+  <ul class="facts"><li><strong>New land:</strong> Hawaii, Iceland and many other islands exist because of volcanoes.</li><li><strong>Soil:</strong> Farmers have worked volcanic soils for thousands of years, from Java to Naples.</li><li><strong>Heat and power:</strong> Iceland heats most of its homes with hot water from the ground.</li><li><strong>Air and water:</strong> Gas from early volcanoes helped to form the atmosphere and the oceans.</li></ul>
+</div></section>
+<section class="block alt" id="space"><div class="wrap">
+  <h2>Volcanoes beyond Earth</h2>
+  <ul class="facts"><li><strong>Olympus Mons, Mars:</strong> About 21 km high, roughly two and a half times the height of Everest</li><li><strong>Io, a moon of Jupiter:</strong> The most volcanically active place known, with <mark class="unchecked">over 400</mark> active volcanoes</li><li><strong>Venus:</strong> Thousands of volcanoes, and signs that some may still be active</li><li><strong>Enceladus, a moon of Saturn:</strong> Jets of icy water instead of lava</li></ul>
+  <p class="read"><a href="astronomy.html">The planets in motion</a></p>
+</div></section>
+<section class="block" id="explore"><div class="wrap">
+  <h2>Explore more</h2>
+  <p class="text">Free sites worth a visit.</p>
+  <ul class="sources">
+    <li><a href="https://volcano.si.edu/" rel="noreferrer">Smithsonian Global Volcanism Program</a>: the main reference on the world's volcanoes, with a weekly report of what is erupting</li>
+    <li><a href="https://www.usgs.gov/programs/VHP" rel="noreferrer">USGS Volcano Hazards Program</a>: live alerts, webcams and clear explanations</li>
+    <li><a href="https://www.nps.gov/subjects/volcanoes/index.htm" rel="noreferrer">Volcanoes (US National Park Service)</a>: types of volcano and eruption, with photographs</li>
+    <li><a href="https://en.wikipedia.org/wiki/Volcano" rel="noreferrer">Volcano (Wikipedia)</a>: a good overview with links to each one</li>
+  </ul>
+</div></section>
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>© 2026 Active Planet</span>
+    <span><a href="mailto:info@activeplanet.ca">info@activeplanet.ca</a> · <a href="projects/index.html">Projects &amp; experiments</a></span>
+    <span class="footer-credit">Earth imagery: NASA Earth Observatory</span>
+  </div>
+</footer>
+<script src="js/stars.js?v=20261225a"></script>
+<script type="module" src="js/globe3d.js?v=20261225a"></script>
+<script nomodule src="js/globe.js?v=20261225a" defer></script>
+<script src="js/logo.js"></script>
+<script src="js/menu.js?v=20261227g"></script>
+<script src="js/plates-data.js?v=20261231e"></script>
+<script src="js/volcanoes-data.js?v=20261231e"></script>
+<script src="js/earth-view.js?v=20261231e"></script>
+<script src="js/volcanoes.js?v=20261231e"></script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+/* Topic pages (History, Mathematics, Philosophy, Science, Volcanoes, Xylophones): small additions to weather.css */
+.back-steps.first { margin-top: 0; }
+/* Yellow flag for dates and facts not checked against a source yet. Once checked, remove the <mark> around the text */
+mark.unchecked { background: #ffe98a; color: var(--navy); padding: 0.05em 0.3em; border-radius: 4px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.flag-key { max-width: 42rem; margin-bottom: 2rem; }
+.offer .dates { font-weight: 700; font-size: 0.95rem; margin-bottom: 0.5rem; }
+.offer .dates + p { margin-top: 0; }
+.offer .read { font-size: 0.95rem; margin-top: 0.8rem; }
+.jump { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2.5rem; }
+.jump.spaced { margin: 1.5rem 0 0; }
+.jump a { font-size: 0.9rem; font-weight: 600; text-decoration: none; color: var(--navy); background: var(--sky-light); border-radius: 999px; padding: 0.35rem 0.85rem; }
+.jump a:hover { background: var(--navy); color: var(--white); }
+.back-steps > li, .offer { scroll-margin-top: 110px; }
+.back-steps h3 { margin: 1.5rem 0 0.4rem; }
+.facts { padding-left: 1.2rem; max-width: 46rem; }
+.facts li { margin-top: 0.5rem; }
+.facts li::marker { color: var(--green); }
+.facts.events { list-style: none; padding-left: 0; }
+.offer h4 { color: var(--navy); margin: 1rem 0 0; }
+.offer .facts { margin-top: 0.3rem; }
+.deep { align-items: start; }
+.offer .ask { margin-top: 1rem; padding: 0.7rem 0.9rem; background: #f4f9fe; border-left: 4px solid var(--sky); border-radius: 0 10px 10px 0; color: var(--text); }
+.offer .unit { color: var(--green-dark); font-weight: 700; font-size: 0.9rem; }
+.offer .unit + h3 { margin-top: 0.1rem; }
+.year { font-size: 1.3rem; margin: 2.5rem 0 1rem; }
+.section-head + .year { margin-top: 0; }
+.two-up + .read { margin-top: 1.5rem; }
+@media (max-width: 700px) { .back-steps > li, .offer { scroll-margin-top: 130px; } }
+/* History and Philosophy sub-pages, built by tools/build_topic_pages.py */
+section.block.top { padding-bottom: 2rem; }
+section.block[id] { scroll-margin-top: 60px; }
+.text { max-width: 46rem; margin-top: 1rem; }
+h2 + .facts, .text + .facts, .events-list + .facts { margin-top: 1rem; }
+.events-list { list-style: none; max-width: 54rem; margin-top: 1rem; }
+.events-list li { display: grid; grid-template-columns: 13rem 1fr; gap: 0.2rem 1.25rem; padding: 0.8rem 0; border-bottom: 1px solid #dbe6f1; }
+.events-list .date { font-weight: 700; font-size: 0.92rem; }
+.events-list strong { color: var(--navy); }
+.text + .two-up, h2 + .two-up { margin-top: 1.5rem; }
+.rows div { margin-top: 0.6rem; }
+.rows dt { font-weight: 700; font-size: 0.85rem; color: var(--green-dark); }
+.wrap > .read { margin-top: 1.25rem; }
+.tile { display: block; text-decoration: none; }
+.tile:hover h3 { color: var(--green-dark); }
+#go-deeper .grid { margin-top: 1.5rem; }
+@media (max-width: 700px) { .events-list li { grid-template-columns: 1fr; } section.block[id] { scroll-margin-top: 90px; } }
+/* Timeline: one line down the left, a dot for each entry (js/timeline.js adds the filter buttons) */
+.events-list.line { border-left: 3px solid var(--sky); padding-left: 1.4rem; margin-left: 0.5rem; }
+.events-list.line li { position: relative; }
+.events-list.line li::before { content: ""; position: absolute; left: calc(-1.4rem - 9px); top: 1.15rem; width: 15px; height: 15px; box-sizing: border-box; border-radius: 50%; background: var(--green); border: 3px solid var(--white); }
+.events-list.line li[hidden], section[hidden], .jump a[hidden] { display: none; }
+.tag { display: inline-block; margin-top: 0.4rem; padding: 0.15rem 0.7rem; border-radius: 999px; background: var(--sky-light); color: var(--navy); font-size: 0.85rem; font-weight: 600; text-decoration: none; }
+.tag:hover { background: var(--navy); color: var(--white); }
+.filters { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.filters button { font: inherit; font-size: 0.9rem; font-weight: 600; color: var(--navy); background: var(--white); border: 2px solid var(--sky); border-radius: 999px; padding: 0.35rem 0.85rem; cursor: pointer; }
+.filters button:hover { background: var(--sky-light); }
+.filters button[aria-pressed="true"] { background: var(--green); border-color: var(--green); }
+/* Geography: clickable world map */
+.map-scroll { margin-top: 1.5rem; overflow-x: auto; border-radius: var(--radius); }
+.world-map { display: block; width: 100%; min-width: 760px; height: auto; }
+.world-map .area polygon { fill: #fff; fill-opacity: 0; stroke: #fff; stroke-opacity: 0.45; stroke-width: 1; }
+.world-map .area:hover polygon, .world-map .area:focus polygon { fill-opacity: 0.25; stroke-opacity: 1; }
+.world-map .area text { fill: #fff; font-size: 15px; font-weight: 700; text-anchor: middle; paint-order: stroke; stroke: #0b1f3a; stroke-width: 4px; }
+.world-map .pin circle { fill: #2fbf71; stroke: #fff; stroke-width: 1.5; }
+.world-map .pin text { fill: #0b1f3a; font-size: 10px; font-weight: 800; text-anchor: middle; }
+.world-map .pin:hover circle, .world-map .pin:focus circle { fill: #ffe98a; }
+.world-map a:focus { outline: none; }
+.map-list { columns: 2; column-gap: 2.5rem; margin-top: 1.5rem; padding-left: 1.6rem; }
+.map-list li { break-inside: avoid; margin-bottom: 0.5rem; }
+@media (max-width: 700px) { .map-list { columns: 1; } }
+/* Earth: moving continents (js/plates.js). The panel itself uses the Astronomy page's .sky-panel styles */
+.plate-panel { margin-top: 1.5rem; }
+.plate-panel[hidden], .plate-plain[hidden] { display: none; }
+.plate-stage { position: relative; margin: 0.8rem 0; }
+.plate-stage #sky { margin: 0; }
+.plate-stage.flat #sky { height: auto; min-height: 0; aspect-ratio: 2 / 1; }
+#plate-names { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.plate-story { min-height: 4.6em; }
+.sky-controls button:disabled { opacity: 0.45; cursor: default; }
+.plate-plain { display: block; width: 100%; height: auto; margin-top: 1.5rem; border-radius: var(--radius); }
+.plate-more { margin-top: 2rem; }
+
+/* Volcanoes: map key, and the tour's buttons in the eruption list (js/volcanoes.js) */
+button.tag { border: 0; font-family: inherit; cursor: pointer; margin-right: 0.5rem; }
+button.tag:hover { background: #bfe2fb; }
+.key { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 0.4rem; background: #ffb347; }
+.key-item { display: inline-block; margin-right: 1rem; }
+.key.big { background: #ff5040; border: 2px solid #fff; box-sizing: content-box; }
+.key.dive, .key.ridge, .key.other { width: 20px; height: 3px; border-radius: 2px; vertical-align: middle; background: #ff6b5e; }
+.key.ridge { background: #7cc4ff; }
+.key.other { background: #a9b3c4; }
+
+/* Mathematics: slope and area (js/math.js) */
+.math-panel { background: #fff; border: 1px solid #dbe6f1; border-radius: var(--radius); box-shadow: var(--shadow); padding: clamp(1rem, 3vw, 1.75rem); margin: 1.5rem 0; max-width: 44rem; }
+.math-panel[hidden] { display: none; }
+.math-panel svg { display: block; width: 100%; height: auto; margin: 0.8rem 0; }
+.math-panel svg text { font-size: 16px; fill: var(--navy-soft); }
+.math-panel label { font-weight: 600; }
+.math-panel input { display: block; width: 100%; margin: 0.3rem 0; accent-color: var(--green); }
+.math-panel .strip { fill: #bfe2fb; stroke: #6aa9d8; stroke-width: 1; }
+.math-panel .axis { stroke: var(--navy-soft); stroke-width: 1.5; }
+.math-panel .curve { fill: none; stroke: var(--navy); stroke-width: 4; }
+.math-panel .touch { stroke: #d9480f; stroke-width: 3; }
+.math-panel .spot { fill: #d9480f; stroke: #fff; stroke-width: 2; }
+
+/* Links on the dark map panels */
+.plate-story a { color: #9fd3ff; }

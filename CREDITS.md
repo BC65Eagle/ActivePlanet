@@ -33,3 +33,15 @@ Positions and season dates on the Astronomy, Astrology, Flying Star, and Earth, 
 ## Three.js
 
 The 3D globe is drawn with [Three.js](https://threejs.org/) 0.187.0, MIT licence. The licence is in `js/vendor/three/LICENSE`.
+
+## Moving continents (Earth page)
+
+Plate positions: Merdith, A.S. and others (2021), "Extending full-plate tectonic models into deep time: Linking the Neoproterozoic and the Phanerozoic", Earth-Science Reviews, https://doi.org/10.1016/j.earscirev.2020.103477. Licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Simplified for this site: about 290 plates grouped into 24 pieces, sampled every 10 million years. Obtained through the GPlates Web Service. Land shapes and colours: NASA Blue Marble.
+
+## Volcano map (Volcanoes page)
+
+Volcano names, places and heights: Wikidata (https://www.wikidata.org/), CC0 public domain, entries with a Smithsonian volcano number. Plate edges: Merdith and others (2021), CC BY 4.0, as above, simplified. Land: NASA Blue Marble.
+
+## Political map (Timeline page)
+
+Borders: Cliopatria, from the Seshat Global History Databank (https://github.com/Seshat-Global-History-Databank/cliopatria), licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Paper: Bennett, J. S. and others (2025), "Cliopatria - A geospatial database of world-wide political entities from 3400BCE to 2024CE", Scientific Data, 12(1), https://doi.org/10.1038/s41597-025-04516-9. Changed for this site: drawn at lower detail, as 172 snapshots, and fitted to the coastline. Land: NASA Blue Marble.
